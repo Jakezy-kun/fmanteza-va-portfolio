@@ -82,8 +82,6 @@ export function ProjectCover({
     return () => clearInterval(t);
   }, [multi, paused, reducedMotion, total]);
 
-  const sizes = "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw";
-
   return (
     <div
       className="relative w-full aspect-video overflow-hidden touch-pan-y select-none"
@@ -112,55 +110,7 @@ export function ProjectCover({
         </div>
       )}
 
-      {images.map((src, i) => {
-        const active = i === idx;
-        // Slide 1 of a photo project is the SVG title cover; the rest are
-        // screenshots (or, for title-only projects, every image is a cover).
-        const isCover = !titleSlide || i === 0;
-        return (
-          <div
-            key={src}
-            aria-hidden={!active}
-            className={`absolute inset-0 transition-opacity duration-700 ${
-              active ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            {isCover ? (
-              <Image
-                src={src}
-                alt={active ? `${title} project cover${multi ? ` — slide ${i + 1} of ${total}` : ""}` : ""}
-                fill
-                sizes={sizes}
-                className="object-cover group-hover:scale-105 group-active:scale-105 transition-transform duration-500"
-                priority={false}
-              />
-            ) : (
-              <>
-                {/* Blurred copy fills the frame so the contained shot never
-                    leaves empty bars — adapts to any image aspect ratio. */}
-                <Image
-                  src={src}
-                  alt=""
-                  aria-hidden
-                  fill
-                  sizes={sizes}
-                  className="object-cover scale-110 blur-2xl opacity-60"
-                  priority={false}
-                />
-                <div className="absolute inset-0 bg-black/15" aria-hidden />
-                <Image
-                  src={src}
-                  alt={active ? `${title} screenshot${multi ? ` — slide ${i + 1} of ${total}` : ""}` : ""}
-                  fill
-                  sizes={sizes}
-                  className="object-contain"
-                  priority={false}
-                />
-              </>
-            )}
-          </div>
-        );
-      })}
+      <ProjectSlides images={images} title={title} active={idx} titleSlide={titleSlide} />
       <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" aria-hidden />
 
       <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-black/45 text-white glass border border-white/20">
@@ -209,5 +159,89 @@ export function ProjectCover({
         </>
       )}
     </div>
+  );
+}
+
+const GRID_SIZES = "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw";
+
+/**
+ * The stacked, crossfading slides of a project cover. Shared by the grid card
+ * (ProjectCover) and the looping Featured row, which drives `active` from its
+ * own clock so the original and cloned halves of the loop always match.
+ * Needs a `group` ancestor for the hover zoom.
+ */
+export function ProjectSlides({
+  images,
+  title,
+  active: activeIndex,
+  titleSlide = false,
+  sizes = GRID_SIZES,
+  eagerFirst = false,
+}: {
+  images: string[];
+  title: string;
+  active: number;
+  titleSlide?: boolean;
+  sizes?: string;
+  /** Load the first slide immediately (the rest stay lazy). */
+  eagerFirst?: boolean;
+}) {
+  const total = images.length;
+  const multi = total > 1;
+
+  return (
+    <>
+      {images.map((src, i) => {
+        const active = i === activeIndex;
+        // Slide 1 of a photo project is the SVG title cover; the rest are
+        // screenshots (or, for title-only projects, every image is a cover).
+        const isCover = !titleSlide || i === 0;
+        const loading = eagerFirst && i === 0 ? "eager" : undefined;
+        return (
+          <div
+            key={src}
+            aria-hidden={!active}
+            className={`absolute inset-0 transition-opacity duration-700 ${
+              active ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            {isCover ? (
+              <Image
+                src={src}
+                alt={active ? `${title} project cover${multi ? ` — slide ${i + 1} of ${total}` : ""}` : ""}
+                fill
+                sizes={sizes}
+                loading={loading}
+                className="object-cover group-hover:scale-105 group-active:scale-105 transition-transform duration-500"
+                priority={false}
+              />
+            ) : (
+              <>
+                {/* Blurred copy fills the frame so the contained shot never
+                    leaves empty bars — adapts to any image aspect ratio. */}
+                <Image
+                  src={src}
+                  alt=""
+                  aria-hidden
+                  fill
+                  sizes={sizes}
+                  className="object-cover scale-110 blur-2xl opacity-60"
+                  priority={false}
+                />
+                <div className="absolute inset-0 bg-black/15" aria-hidden />
+                <Image
+                  src={src}
+                  alt={active ? `${title} screenshot${multi ? ` — slide ${i + 1} of ${total}` : ""}` : ""}
+                  fill
+                  sizes={sizes}
+                  className="object-contain"
+                  priority={false}
+                />
+              </>
+            )}
+          </div>
+        );
+      })}
+    </>
   );
 }

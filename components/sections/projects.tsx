@@ -1,7 +1,7 @@
 "use client"
 
-import { useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { useEffect, useState } from "react"
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
 import {
   Layers,
   PenTool,
@@ -10,11 +10,18 @@ import {
   ShieldCheck,
   MonitorSmartphone,
   ExternalLink,
+  ArrowDown,
+  Images,
+  Pause,
+  Play,
+  Rocket,
+  Star,
   type LucideIcon,
 } from "lucide-react"
 import { SectionHeading } from "@/components/ui/section-heading"
 import { TiltCard } from "@/components/ui/tilt-card"
-import { ProjectCover } from "@/components/ui/project-cover"
+import { ProjectCover, ProjectSlides } from "@/components/ui/project-cover"
+import { CardMarquee } from "@/components/ui/card-marquee"
 
 type Discipline = "Full Stack" | "Frontend" | "Mobile Dev" | "Game Dev" | "UI/UX Design" | "QA"
 
@@ -71,6 +78,8 @@ interface Project {
   //    carousel (crossfades every 3s, with dots + arrows + pause on hover).
   //    Leave empty [] to show a branded gradient cover instead.
   images: string[]
+  // featured: adds the amber "Featured" badge. Every project below shows up in
+  // the looping Featured carousel regardless of this flag.
   featured: boolean
   // LIVE SITE: replace the "#" placeholder with the deployed URL
   // (e.g. "https://primera-ai.vercel.app"). The tap-to-visit icon only
@@ -86,6 +95,9 @@ interface Project {
   accent?: string
 }
 
+// TO ADD A PROJECT: add one entry to this array (newest first reads best).
+// It joins the looping Featured carousel and the filterable grid automatically,
+// and the project count updates by itself.
 const projects: Project[] = [
   {
     title: "Socorra",
@@ -266,9 +278,16 @@ const projects: Project[] = [
     description:
       "An administrative workflow system for the College of Computer Studies Dean's Office at UIC, connecting to the OSAD Digital Hub. It replaces paper forms, Google Forms, and spreadsheets for student requests and equipment borrowing: student officers book equipment and write event activity plans in a built-in document editor with templates, e-signature, and PDF export; assistants and the Dean review and approve, reject, or return requests; staff track inventory, mark items returned or overdue, and process walk-in checkouts. Role-based access covers the Dean, admin assistants, and student officers, with status dashboards and notifications.",
     tags: ["Web", "QA", "Collaboration", "Education", "Laravel", "MySQL"],
-    images: ["/projects/effici-admin.svg"],
+    images: [
+      "/projects/effici-admin.svg",
+      "/projects/effici-admin/Login Page.webp",
+      "/projects/effici-admin/Reviewer Dashboard Page.webp",
+      "/projects/effici-admin/Student Officer Dashboard Page.webp",
+    ],
     featured: false,
     url: "#",
+    titleSlide: true,
+    accent: "from-red-700 via-red-600 to-rose-500",
   },
   {
     title: "CLINI-GUIDE",
@@ -321,10 +340,30 @@ function matchesFilter(project: Project, active: Filter): boolean {
   return project.tags.some((t) => TAG_TO_FILTER[t.toLowerCase()] === active)
 }
 
+/** Stable DOM id per project, so a carousel card can jump to its full card in the grid. */
+const projectId = (p: Project) => `project-${p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`
+
 export function ProjectsSection() {
   const [active, setActive] = useState<Filter>("All")
+  const [flash, setFlash] = useState<string | null>(null)
 
   const visible = projects.filter((p) => matchesFilter(p, active))
+
+  // Carousel card → reveal that project's full card in the grid below.
+  const jumpTo = (p: Project) => {
+    const go = () => {
+      const el = document.getElementById(projectId(p))
+      if (!el) return
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" })
+      setFlash(projectId(p))
+      window.setTimeout(() => setFlash(null), 2200)
+    }
+    if (active !== "All") {
+      setActive("All") // the card may be filtered out; wait for the grid to re-layout
+      window.setTimeout(go, 450)
+    } else go()
+  }
 
   return (
     <section id="projects" className="relative py-20 md:py-28 px-4 bg-gray-50 dark:bg-gray-900 overflow-hidden">
@@ -334,8 +373,27 @@ export function ProjectsSection() {
           eyebrow="Portfolio"
           title="Featured"
           highlight="projects"
-          description="Organized by discipline — filter to see my Full Stack, UI/UX, QA, and mobile work."
+          description="Everything I've built, on a loop — then filter the full list by Full Stack, UI/UX, QA, and mobile work."
         />
+
+        {/* Featured: every project, looping. Same marquee system as Skills & Certificates. */}
+        <FeaturedProjects onOpen={jumpTo} />
+
+        {/* Full list */}
+        <div className="mt-14 md:mt-20 flex items-center gap-3 mb-6">
+          <span className="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-blue-600 via-violet-600 to-fuchsia-600 flex items-center justify-center shadow-md">
+            <Layers className="w-5 h-5 text-white" />
+          </span>
+          <div className="min-w-0">
+            <h3 className="font-display text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
+              All projects
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300">
+                {projects.length}
+              </span>
+            </h3>
+            <p className="text-sm text-gray-500 dark:text-gray-400 truncate">Filter by discipline.</p>
+          </div>
+        </div>
 
         {/* Filters — horizontally swipeable snap row on mobile, wrapped grid on desktop */}
         <div className="mb-10 -mx-4 px-4 md:mx-0 md:px-0 overflow-x-auto md:overflow-visible scrollbar-none" role="group" aria-label="Filter projects by discipline">
@@ -369,14 +427,17 @@ export function ProjectsSection() {
                   <motion.article
                     layout
                     key={project.title}
+                    id={projectId(project)}
                     initial={{ opacity: 0, scale: 0.94 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.94 }}
                     transition={{ duration: 0.35 }}
                     className={`group flex flex-col h-full overflow-hidden rounded-2xl bg-white dark:bg-gray-950 border shadow-lg hover:shadow-2xl active:shadow-xl hover:-translate-y-1.5 active:translate-y-0 active:scale-[0.98] touch-manipulation transition-all ${
-                      isHighlighted
-                        ? "border-violet-400/70 dark:border-violet-400/40 ring-2 ring-violet-500/40 dark:ring-violet-400/30 shadow-violet-500/20 hover:shadow-violet-500/30"
-                        : "border-black/10 dark:border-white/10"
+                      flash === projectId(project)
+                        ? "border-amber-400 ring-4 ring-amber-400/60 shadow-amber-500/30"
+                        : isHighlighted
+                          ? "border-violet-400/70 dark:border-violet-400/40 ring-2 ring-violet-500/40 dark:ring-violet-400/30 shadow-violet-500/20 hover:shadow-violet-500/30"
+                          : "border-black/10 dark:border-white/10"
                     }`}
                   >
                     {/* Cover: title slide + screenshots = 3s auto carousel */}
@@ -442,5 +503,188 @@ export function ProjectsSection() {
         </p>
       </div>
     </section>
+  )
+}
+
+const SLIDE_MS = 3000 // same cadence as the grid covers
+
+/**
+ * The looping Featured row. One shared clock (`tick`) picks every card's slide,
+ * so the original and cloned halves of the loop always show the same image at the
+ * seam, and only this row re-renders. Cards are offset from each other so they
+ * don't all flip at once. Pauses with the carousel (hover, button) and for
+ * reduced-motion visitors.
+ */
+function FeaturedProjects({ onOpen }: { onOpen: (p: Project) => void }) {
+  const reduced = useReducedMotion()
+  const [paused, setPaused] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const [tick, setTick] = useState(0)
+
+  useEffect(() => {
+    if (paused || hovered || reduced) return
+    const t = setInterval(() => setTick((n) => n + 1), SLIDE_MS)
+    return () => clearInterval(t)
+  }, [paused, hovered, reduced])
+
+  return (
+    <>
+      <div
+        className="-mx-4 sm:mx-0 -mt-2"
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
+      >
+        <CardMarquee
+          items={projects}
+          keyOf={projectId}
+          tileClassName="w-[82vw] max-w-[420px] sm:w-[400px] lg:w-[420px]"
+          paused={paused}
+          secondsPerItem={9}
+          renderCard={(project, duplicate) => (
+            <ProjectTile
+              project={project}
+              duplicate={duplicate}
+              slide={(tick + projects.indexOf(project)) % Math.max(1, project.images.length)}
+              onOpen={() => onOpen(project)}
+            />
+          )}
+        />
+      </div>
+
+      <div className="mt-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-4">
+        <button
+          type="button"
+          onClick={() => setPaused((p) => !p)}
+          aria-pressed={paused}
+          className="marquee-toggle inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-gray-600 dark:text-gray-300 bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 hover:text-gray-900 dark:hover:text-white hover:border-violet-500/40 active:scale-95 touch-manipulation transition-all"
+        >
+          {paused ? <Play size={14} /> : <Pause size={14} />}
+          {paused ? "Resume carousel" : "Pause carousel"}
+        </button>
+
+        <div className="flex items-center gap-3 text-sm">
+          <span className="w-8 h-8 shrink-0 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center">
+            <Rocket size={15} className="text-white" />
+          </span>
+          <p className="text-gray-500 dark:text-gray-400">
+            <span className="font-semibold text-gray-900 dark:text-white">{projects.length} projects</span> · tap a card for the full story
+          </p>
+        </div>
+      </div>
+    </>
+  )
+}
+
+/** Compact card for the looping Featured row. The whole card jumps to the full project card below. */
+function ProjectTile({
+  project,
+  duplicate,
+  slide,
+  onOpen,
+}: {
+  project: Project
+  duplicate: boolean
+  /** Index of the cover slide to show (driven by the row's shared clock). */
+  slide: number
+  onOpen: () => void
+}) {
+  const meta = DISCIPLINE_META[project.discipline]
+  const total = project.images.length
+  const screens = project.titleSlide ? total - 1 : 0
+  const liveUrl = project.url && project.url !== "#" ? project.url : undefined
+  const shownTags = project.tags.slice(0, 4)
+  const extraTags = project.tags.length - shownTags.length
+  const tabIndex = duplicate ? -1 : undefined
+
+  return (
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white dark:bg-gray-950 border border-black/10 dark:border-white/10 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-violet-500/30 select-none transition-[transform,box-shadow,border-color] duration-300">
+      <div className="relative aspect-video overflow-hidden bg-gray-100 dark:bg-gray-800">
+        {total > 0 ? (
+          <ProjectSlides
+            images={project.images}
+            title={project.title}
+            active={slide}
+            titleSlide={project.titleSlide}
+            sizes="(min-width: 1024px) 420px, (min-width: 640px) 400px, 82vw"
+            eagerFirst
+          />
+        ) : (
+          <div className={`absolute inset-0 flex items-center justify-center p-6 bg-gradient-to-br ${project.accent ?? "from-blue-600 via-violet-600 to-fuchsia-600"}`}>
+            <span className="font-display text-xl font-bold text-center text-white/95 drop-shadow">{project.title}</span>
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" aria-hidden />
+
+        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-black/45 text-white glass border border-white/20">
+          {project.year}
+        </span>
+        {project.featured && (
+          <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-md">
+            <Star size={11} className="fill-current" />
+            Featured
+          </span>
+        )}
+        {total > 1 && (
+          <span className="absolute bottom-3.5 left-3 flex items-center gap-1.5" aria-hidden>
+            {project.images.map((src, i) => (
+              <span key={src} className={`h-1.5 rounded-full transition-all duration-500 ${i === slide ? "w-5 bg-white" : "w-1.5 bg-white/55"}`} />
+            ))}
+          </span>
+        )}
+        {screens > 0 && (
+          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-semibold bg-black/50 text-white glass border border-white/20">
+            <Images size={12} aria-hidden />
+            {screens} screens
+          </span>
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        <span className={`inline-flex w-fit items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${meta.pill}`}>
+          <meta.icon size={13} />
+          {project.discipline}
+        </span>
+        <h4 className="mt-2.5 font-display text-lg font-bold leading-snug text-gray-900 dark:text-white truncate">{project.title}</h4>
+        <p className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-gradient-brand line-clamp-1">{project.role}</p>
+        <p className="mt-2.5 flex-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400 line-clamp-3">{project.description}</p>
+
+        <div className="mt-3 flex flex-wrap gap-1.5 max-h-[26px] overflow-hidden">
+          {shownTags.map((tag) => (
+            <span key={tag} className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300">
+              {tag}
+            </span>
+          ))}
+          {extraTags > 0 && (
+            <span className="px-2 py-0.5 rounded-md text-[11px] font-medium text-gray-400 dark:text-gray-500">+{extraTags}</span>
+          )}
+        </div>
+
+        <div className="mt-4 flex items-center justify-between gap-3">
+          {/* stretched button: the whole card is the click target */}
+          <button
+            type="button"
+            tabIndex={tabIndex}
+            onClick={onOpen}
+            aria-label={`See the full ${project.title} project`}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-violet-600 dark:text-violet-400 after:absolute after:inset-0 after:content-[''] touch-manipulation"
+          >
+            View project
+            <ArrowDown size={15} className="transition-transform group-hover:translate-y-0.5" />
+          </button>
+          {liveUrl && (
+            <a
+              href={liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={tabIndex}
+              aria-label={`Open the live ${project.title} site in a new tab`}
+              className="relative z-10 shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full border border-black/10 dark:border-white/15 bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 hover:text-white hover:bg-gradient-to-r hover:from-blue-600 hover:via-violet-600 hover:to-fuchsia-600 hover:border-transparent transition-all"
+            >
+              <ExternalLink size={15} />
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
   )
 }

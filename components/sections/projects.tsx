@@ -20,7 +20,7 @@ import {
 } from "lucide-react"
 import { SectionHeading } from "@/components/ui/section-heading"
 import { TiltCard } from "@/components/ui/tilt-card"
-import { ProjectCover, ProjectSlides } from "@/components/ui/project-cover"
+import { ProjectCover, ProjectSlides, MAX_DOTS } from "@/components/ui/project-cover"
 import { CardMarquee } from "@/components/ui/card-marquee"
 
 type Discipline = "Full Stack" | "Frontend" | "Mobile Dev" | "Game Dev" | "UI/UX Design" | "QA"
@@ -100,6 +100,33 @@ interface Project {
 // and the project count updates by itself.
 const projects: Project[] = [
   {
+    title: "ScrollQ",
+    year: "2026",
+    discipline: "Game Dev",
+    role: "UI/UX Designer and Game Developer",
+    description:
+      "A mobile-first progressive web app (PWA) game that trains students to spend their attention wisely. Players start with 100 attention coins and scroll a feed of 12 posts, a mix of genuinely useful study and money tips and traps such as clickbait, rage bait, fake news, and time-wasters. Opening a post costs coins after a confirm step, idling drains them, and skipping or flagging the wrong post costs more. Each round ends with a Scroll Quotient score, a breakdown of where the coins went, a reveal of which posts were worth it, and a private reflection. Players can pick a vertical, gallery, or timeline feed style.",
+    tags: ["Web", "Mobile", "PWA", "Game Dev", "UI/UX", "Education", "Digital Literacy"],
+    images: [
+      "/projects/scrollq.svg",
+      "/projects/scrollq/Start Page.webp",
+      "/projects/scrollq/How to Play Page.webp",
+      "/projects/scrollq/Spot the Traps Page.webp",
+      "/projects/scrollq/Pick Feed Page.webp",
+      "/projects/scrollq/Feed Page.webp",
+      "/projects/scrollq/Feed Post Page.webp",
+      "/projects/scrollq/Open Post Confirm Page.webp",
+      "/projects/scrollq/Reader Page.webp",
+      "/projects/scrollq/Results Page.webp",
+      "/projects/scrollq/Reveal Page.webp",
+      "/projects/scrollq/Reflection Page.webp",
+    ],
+    featured: true,
+    url: "https://project-scrollq-learning-game-902.magicpatterns.app",
+    titleSlide: true,
+    accent: "from-indigo-950 via-violet-900 to-rose-600",
+  },
+  {
     title: "Socorra",
     year: "2026",
     discipline: "Full Stack",
@@ -149,10 +176,22 @@ const projects: Project[] = [
     description:
       "A mobile dog-breeds directory where users browse breeds by group, search and filter by name or country, and save favourites. It is backed by a custom PHP/MySQL REST API with full CRUD and bearer-token auth, and live dog photos come from the Dog CEO API. Accounts, profiles, and synced favourites run on Supabase with email sign-in and a guest mode that stores favourites on the device — and it works without any API keys by falling back to bundled sample breeds.",
     tags: ["Mobile", "Full Stack", "Flutter", "REST API", "Supabase", "PHP", "MySQL"],
-    images: ["/projects/pawpedia.svg"],
+    images: [
+      "/projects/pawpedia.svg",
+      "/projects/pawpedia/Onboarding Page.webp",
+      "/projects/pawpedia/Login Page.webp",
+      "/projects/pawpedia/Explore Page.webp",
+      "/projects/pawpedia/Breed Details Page.webp",
+      "/projects/pawpedia/Search Page.webp",
+      "/projects/pawpedia/Favorites Page.webp",
+      "/projects/pawpedia/Profile Page.webp",
+    ],
     featured: true,
-    url: "#",
+    // Published prototype (opens straight into the app, no sign-in needed).
+    url: "https://c9bbb87b-4a82-4cde-b812-888ccfafbfce-render.magicpatterns.app/",
     highlight: true,
+    titleSlide: true,
+    accent: "from-amber-500 via-orange-500 to-amber-600",
   },
   {
     title: "Lamdag LMS",
@@ -317,9 +356,29 @@ const projects: Project[] = [
     description:
       "A second-hand tech marketplace concept (formerly ReBooted) that gives old gadgets a second life instead of sending them to landfills as e-waste. Users list and sell used tech and complete transactions through in-app chat, a map-based feature guides users to nearby e-waste collection points, and local meetups for green tech let buyers and sellers trade in person. The rollout plan is a niche launch, then trust building, then expansion into more product categories.",
     tags: ["Mobile", "Concept", "Sustainability", "UI/UX", "Product"],
-    images: ["/projects/reboot.svg"],
+    images: [
+      "/projects/reboot.svg",
+      "/projects/reboot/Splash Page.webp",
+      "/projects/reboot/Onboarding Page.webp",
+      "/projects/reboot/Login Page.webp",
+      "/projects/reboot/Home Page.webp",
+      "/projects/reboot/Phones Page.webp",
+      "/projects/reboot/Search and Filter Page.webp",
+      "/projects/reboot/Sell Item Page.webp",
+      "/projects/reboot/Chats Page.webp",
+      "/projects/reboot/Chat Page.webp",
+      "/projects/reboot/Safety Notice Page.webp",
+      "/projects/reboot/Settings Page.webp",
+      "/projects/reboot/Account Page.webp",
+      "/projects/reboot/About Reboot Page.webp",
+      "/projects/reboot/Help and Support Page.webp",
+      "/projects/reboot/E-Waste Map List Page.webp",
+      "/projects/reboot/E-Waste Map Page.webp",
+    ],
     featured: false,
     url: "#",
+    titleSlide: true,
+    accent: "from-emerald-600 via-green-600 to-teal-500",
   },
   {
     title: "Hotel Management",
@@ -459,18 +518,7 @@ export function ProjectsSection() {
                         <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white">
                           {project.title}
                         </h3>
-                        {project.url && (
-                          <a
-                            href={project.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`Open the live ${project.title} site in a new tab`}
-                            title="View live site"
-                            className="shrink-0 inline-flex items-center justify-center w-10 h-10 -mt-1 rounded-full border border-black/10 dark:border-white/15 bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 hover:text-white hover:bg-gradient-to-r hover:from-blue-600 hover:via-violet-600 hover:to-fuchsia-600 hover:border-transparent active:scale-90 transition-all touch-manipulation"
-                          >
-                            <ExternalLink size={16} />
-                          </a>
-                        )}
+                        {project.url && <LiveLink project={project} className="-mt-1" />}
                       </div>
                       <p className="mt-1 text-xs font-bold uppercase tracking-wider text-gradient-brand">{project.role}</p>
                       <p className="mt-3 text-sm text-gray-600 dark:text-gray-400 leading-relaxed flex-1">
@@ -591,7 +639,6 @@ function ProjectTile({
   const meta = DISCIPLINE_META[project.discipline]
   const total = project.images.length
   const screens = project.titleSlide ? total - 1 : 0
-  const liveUrl = project.url && project.url !== "#" ? project.url : undefined
   const shownTags = project.tags.slice(0, 4)
   const extraTags = project.tags.length - shownTags.length
   const tabIndex = duplicate ? -1 : undefined
@@ -624,13 +671,18 @@ function ProjectTile({
             Featured
           </span>
         )}
-        {total > 1 && (
-          <span className="absolute bottom-3.5 left-3 flex items-center gap-1.5" aria-hidden>
-            {project.images.map((src, i) => (
-              <span key={src} className={`h-1.5 rounded-full transition-all duration-500 ${i === slide ? "w-5 bg-white" : "w-1.5 bg-white/55"}`} />
-            ))}
-          </span>
-        )}
+        {total > 1 &&
+          (total > MAX_DOTS ? (
+            <span className="absolute bottom-3 left-3 px-2 py-1 rounded-full text-[11px] font-semibold tabular-nums bg-black/50 text-white glass border border-white/20" aria-hidden>
+              {slide + 1} / {total}
+            </span>
+          ) : (
+            <span className="absolute bottom-3.5 left-3 flex items-center gap-1.5" aria-hidden>
+              {project.images.map((src, i) => (
+                <span key={src} className={`h-1.5 rounded-full transition-all duration-500 ${i === slide ? "w-5 bg-white" : "w-1.5 bg-white/55"}`} />
+              ))}
+            </span>
+          ))}
         {screens > 0 && (
           <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-semibold bg-black/50 text-white glass border border-white/20">
             <Images size={12} aria-hidden />
@@ -671,20 +723,48 @@ function ProjectTile({
             View project
             <ArrowDown size={15} className="transition-transform group-hover:translate-y-0.5" />
           </button>
-          {liveUrl && (
-            <a
-              href={liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              tabIndex={tabIndex}
-              aria-label={`Open the live ${project.title} site in a new tab`}
-              className="relative z-10 shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full border border-black/10 dark:border-white/15 bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 hover:text-white hover:bg-gradient-to-r hover:from-blue-600 hover:via-violet-600 hover:to-fuchsia-600 hover:border-transparent transition-all"
-            >
-              <ExternalLink size={15} />
-            </a>
+          {hasRealLink(project) && (
+            <LiveLink project={project} tabIndex={tabIndex} className="relative z-10" size="w-9 h-9" iconSize={15} />
           )}
         </div>
       </div>
     </article>
+  )
+}
+
+/** A project has a real external link once `url` is something other than the "#" placeholder. */
+const hasRealLink = (p: Project) => Boolean(p.url) && p.url !== "#"
+
+/**
+ * The "open live site in a new tab" icon. When the project has a real external
+ * link it gently breathes (scale + a soft expanding ring, see `.link-breathe`
+ * in globals.css) so visitors notice it is clickable; placeholder "#" links
+ * stay still. Hovering or focusing the icon calms the animation.
+ */
+function LiveLink({
+  project,
+  className = "",
+  tabIndex,
+  size = "w-10 h-10",
+  iconSize = 16,
+}: {
+  project: Project
+  className?: string
+  tabIndex?: number
+  size?: string
+  iconSize?: number
+}) {
+  return (
+    <a
+      href={project.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={tabIndex}
+      aria-label={`Open the live ${project.title} site in a new tab`}
+      title="View live site"
+      className={`${hasRealLink(project) ? "link-breathe " : ""}shrink-0 inline-flex items-center justify-center ${size} rounded-full border border-black/10 dark:border-white/15 bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 hover:text-white hover:bg-gradient-to-r hover:from-blue-600 hover:via-violet-600 hover:to-fuchsia-600 hover:border-transparent active:scale-90 transition-all touch-manipulation ${className}`}
+    >
+      <ExternalLink size={iconSize} />
+    </a>
   )
 }

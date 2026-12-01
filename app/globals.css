@@ -200,6 +200,20 @@
   .marquee-track[data-reverse="true"] {
     animation-direction: reverse;
   }
+  /* Project "open live site" icon: a calm breathing pulse so it reads as clickable. */
+  .link-breathe {
+    animation: link-breathe 2.4s ease-in-out infinite;
+  }
+  .link-breathe:hover,
+  .link-breathe:focus-visible {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .link-breathe {
+      animation: none !important;
+    }
+  }
+
   .marquee:hover .marquee-track,
   .marquee:has(:focus-visible) .marquee-track,
   .marquee[data-paused="true"] .marquee-track {
@@ -246,6 +260,23 @@
     .marquee-toggle {
       display: none !important;
     }
+  }
+}
+
+/* Scale up while a soft ring expands and fades, then settle back. The ring is
+   hidden behind the icon at 0%/100%, so the loop restarts seamlessly. */
+@keyframes link-breathe {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgb(139 92 246 / 0.55);
+  }
+  55% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 12px rgb(139 92 246 / 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 12px rgb(139 92 246 / 0);
   }
 }
 

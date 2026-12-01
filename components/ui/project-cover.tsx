@@ -5,6 +5,8 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const AUTOPLAY_MS = 3000;
+/** Above this many slides the dot row would overflow the card, so a "3 / 17" counter is shown instead. */
+export const MAX_DOTS = 8;
 
 interface ProjectCoverProps {
   images: string[];
@@ -138,6 +140,15 @@ export function ProjectCover({
           >
             <ChevronRight size={18} />
           </button>
+          {total > MAX_DOTS ? (
+            // Too many slides for tap-dots to fit the card: show a compact counter instead.
+            <span
+              className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[11px] font-semibold tabular-nums text-white bg-black/50 glass border border-white/20"
+              aria-hidden
+            >
+              {idx + 1} / {total}
+            </span>
+          ) : (
           <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-2 px-2 py-1" role="group" aria-label={`${title} slides`}>
             {Array.from({ length: total }).map((_, i) => (
               <button
@@ -156,6 +167,7 @@ export function ProjectCover({
               </button>
             ))}
           </div>
+          )}
         </>
       )}
     </div>

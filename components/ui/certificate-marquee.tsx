@@ -20,6 +20,7 @@ export function CertificateMarquee({ items, onOpen, paused = false }: Certificat
       keyOf={(c) => c.slug}
       tileClassName="w-[76vw] max-w-[400px] sm:w-[380px] lg:w-[400px]"
       paused={paused}
+      staticBelow={3}
       renderCard={(cert, duplicate) => <CertTile cert={cert} duplicate={duplicate} onOpen={() => onOpen(cert)} />}
     />
   )

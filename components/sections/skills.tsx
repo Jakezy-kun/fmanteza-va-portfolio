@@ -65,17 +65,16 @@ interface Category {
   title: string
   icon: LucideIcon
   tier?: string
-  level?: number
   gradient: string
 }
 
 const categories: Category[] = [
-  { id: "frontend", chip: "Frontend", title: "Frontend Development", icon: CodeXml, tier: "Advanced", level: 90, gradient: "from-blue-500 to-cyan-400" },
-  { id: "backend", chip: "Backend", title: "Backend Development", icon: Server, tier: "Proficient", level: 82, gradient: "from-emerald-500 to-teal-400" },
-  { id: "databases", chip: "Databases", title: "Databases", icon: Database, tier: "Proficient", level: 85, gradient: "from-violet-500 to-fuchsia-400" },
-  { id: "mobile", chip: "Mobile & Game", title: "Mobile & Game Dev", icon: Smartphone, tier: "Proficient", level: 78, gradient: "from-orange-500 to-rose-500" },
-  { id: "cloud", chip: "Cloud", title: "Cloud & Deployment", icon: Cloud, tier: "Proficient", level: 80, gradient: "from-indigo-500 to-blue-400" },
-  { id: "design", chip: "Design & Product", title: "Design & Product", icon: Palette, tier: "Advanced", level: 88, gradient: "from-pink-500 to-fuchsia-500" },
+  { id: "frontend", chip: "Frontend", title: "Frontend Development", icon: CodeXml, tier: "Advanced", gradient: "from-blue-500 to-cyan-400" },
+  { id: "backend", chip: "Backend", title: "Backend Development", icon: Server, tier: "Proficient", gradient: "from-emerald-500 to-teal-400" },
+  { id: "databases", chip: "Databases", title: "Databases", icon: Database, tier: "Proficient", gradient: "from-violet-500 to-fuchsia-400" },
+  { id: "mobile", chip: "Mobile & Game", title: "Mobile & Game Dev", icon: Smartphone, tier: "Proficient", gradient: "from-orange-500 to-rose-500" },
+  { id: "cloud", chip: "Cloud", title: "Cloud & Deployment", icon: Cloud, tier: "Proficient", gradient: "from-indigo-500 to-blue-400" },
+  { id: "design", chip: "Design & Product", title: "Design & Product", icon: Palette, tier: "Advanced", gradient: "from-pink-500 to-fuchsia-500" },
   { id: "tools", chip: "Dev Tools", title: "Dev Tools", icon: Wrench, tier: "Daily drivers", gradient: "from-gray-600 to-gray-800" },
 ]
 
@@ -215,21 +214,6 @@ export function SkillsSection() {
                   </p>
                 </div>
 
-                {current?.level !== undefined && (
-                  <div className="flex items-center gap-3 sm:ml-auto sm:w-56">
-                    <div className="h-1.5 flex-1 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: `${current.level}%` }}
-                        transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
-                        className={`h-full rounded-full bg-gradient-to-r ${current.gradient}`}
-                      />
-                    </div>
-                    <span className="font-display text-xs font-bold tabular-nums text-gray-600 dark:text-gray-300">
-                      {current.level}%
-                    </span>
-                  </div>
-                )}
               </div>
             </motion.div>
           </AnimatePresence>

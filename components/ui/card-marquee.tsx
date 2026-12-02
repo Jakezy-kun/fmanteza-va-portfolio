@@ -18,6 +18,11 @@ interface CardMarqueeProps<T> {
   secondsPerItem?: number
   /** Pad the group up to this many cards so it always overflows wide screens. */
   minItems?: number
+  /**
+   * When a filter leaves this many cards or fewer, show them as a static centered
+   * row instead of looping (a loop of one or two cards would repeat them).
+   */
+  staticBelow?: number
 }
 
 /**
@@ -35,7 +40,20 @@ export function CardMarquee<T>({
   paused = false,
   secondsPerItem = 8,
   minItems = 8,
+  staticBelow = 0,
 }: CardMarqueeProps<T>) {
+  if (items.length > 0 && items.length <= staticBelow) {
+    return (
+      <ul className="flex flex-wrap justify-center items-stretch gap-3 md:gap-4 py-4">
+        {items.map((item) => (
+          <li key={keyOf(item)} className={`shrink-0 ${tileClassName}`}>
+            {renderCard(item, false)}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
   const padCount = items.length ? Math.max(0, minItems - items.length) : 0
   const padded = [
     ...items.map((item) => ({ item, pad: false })),

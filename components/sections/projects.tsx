@@ -1,6 +1,7 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import { createPortal } from "react-dom"
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
 import {
   Layers,
@@ -10,18 +11,21 @@ import {
   ShieldCheck,
   MonitorSmartphone,
   ExternalLink,
-  ArrowDown,
+  Expand,
   Images,
   Pause,
   Play,
   Rocket,
   Star,
+  X,
+  ChevronLeft,
+  ChevronRight,
   type LucideIcon,
 } from "lucide-react"
 import { SectionHeading } from "@/components/ui/section-heading"
-import { TiltCard } from "@/components/ui/tilt-card"
 import { ProjectCover, ProjectSlides, MAX_DOTS } from "@/components/ui/project-cover"
 import { CardMarquee } from "@/components/ui/card-marquee"
+import { SearchField, ResultsBar, EmptyState } from "@/components/ui/browse-controls"
 
 type Discipline = "Full Stack" | "Frontend" | "Mobile Dev" | "Game Dev" | "UI/UX Design" | "QA"
 
@@ -136,8 +140,8 @@ const projects: Project[] = [
     tags: ["Web", "Full Stack", "AI", "Education", "Supabase", "Ollama", "React", "TypeScript"],
     images: [
       "/projects/socorra.svg",
-      "/projects/socorra/Onboarding Page.png",
-      "/projects/socorra/Login Page.png",
+      "/projects/socorra/Onboarding Page.webp",
+      "/projects/socorra/Login Page.webp",
     ],
     featured: true,
     url: "https://frontend-production-3738.up.railway.app/",
@@ -155,12 +159,12 @@ const projects: Project[] = [
     tags: ["Web", "Full Stack", "AI", "RAG", "Education", "Laravel", "Gemini", "Supabase"],
     images: [
       "/projects/primera-ai.svg",
-      "/projects/primera-ai/Onboarding Page.png",
-      "/projects/primera-ai/Login Page.png",
-      "/projects/primera-ai/Student Dashboard Page.png",
-      "/projects/primera-ai/Teacher Dashboard Page.png",
-      "/projects/primera-ai/Parent Dashboard Page.png",
-      "/projects/primera-ai/Admin Dashboard Page.png",
+      "/projects/primera-ai/Onboarding Page.webp",
+      "/projects/primera-ai/Login Page.webp",
+      "/projects/primera-ai/Student Dashboard Page.webp",
+      "/projects/primera-ai/Teacher Dashboard Page.webp",
+      "/projects/primera-ai/Parent Dashboard Page.webp",
+      "/projects/primera-ai/Admin Dashboard Page.webp",
     ],
     featured: true,
     url: "https://primeraai-production.up.railway.app/",
@@ -203,8 +207,8 @@ const projects: Project[] = [
     tags: ["Web", "Frontend", "AI", "LMS", "Education", "Next.js", "Supabase"],
     images: [
       "/projects/lamdag-lms.svg",
-      "/projects/lamdag-lms/Screenshot 2026-10-12 165405.png",
-      "/projects/lamdag-lms/Screenshot 2026-10-12 165434.png",
+      "/projects/lamdag-lms/Screenshot 2026-10-12 165405.webp",
+      "/projects/lamdag-lms/Screenshot 2026-10-12 165434.webp",
     ],
     featured: false,
     url: "#",
@@ -221,8 +225,8 @@ const projects: Project[] = [
     tags: ["UI/UX", "Product Design", "Study", "AI", "Figma"],
     images: [
       "/projects/recall-lab.svg",
-      "/projects/recall-lab/Login Page.png",
-      "/projects/recall-lab/Dashboard Page.png",
+      "/projects/recall-lab/Login Page.webp",
+      "/projects/recall-lab/Dashboard Page.webp",
     ],
     featured: false,
     url: "#",
@@ -239,10 +243,10 @@ const projects: Project[] = [
     tags: ["ML", "Python", "scikit-learn", "Research", "Figma", "UI/UX"],
     images: [
       "/projects/lumina-mind.svg",
-      "/projects/lumina-mind/Question-1.png",
-      "/projects/lumina-mind/Mild Result.png",
-      "/projects/lumina-mind/Moderate Result.png",
-      "/projects/lumina-mind/Severe Result.png",
+      "/projects/lumina-mind/Question-1.webp",
+      "/projects/lumina-mind/Mild Result.webp",
+      "/projects/lumina-mind/Moderate Result.webp",
+      "/projects/lumina-mind/Severe Result.webp",
     ],
     featured: false,
     url: "#",
@@ -259,9 +263,9 @@ const projects: Project[] = [
     tags: ["Web", "Full Stack", "Productivity", "PHP", "MySQL"],
     images: [
       "/projects/grindset.svg",
-      "/projects/grindset/Login Page.png",
-      "/projects/grindset/Admin Page.png",
-      "/projects/grindset/User Page.png",
+      "/projects/grindset/Login Page.webp",
+      "/projects/grindset/Admin Page.webp",
+      "/projects/grindset/User Page.webp",
     ],
     featured: false,
     url: "#",
@@ -278,10 +282,10 @@ const projects: Project[] = [
     tags: ["Desktop", "Frontend", "Productivity", "Java", "MySQL"],
     images: [
       "/projects/chrono-list.svg",
-      "/projects/chrono-list/Landing Page.png",
-      "/projects/chrono-list/Home Page.png",
-      "/projects/chrono-list/Home Screen.png",
-      "/projects/chrono-list/Landing Page (1).png",
+      "/projects/chrono-list/Landing Page.webp",
+      "/projects/chrono-list/Home Page.webp",
+      "/projects/chrono-list/Home Screen.webp",
+      "/projects/chrono-list/Landing Page (1).webp",
     ],
     featured: false,
     url: "#",
@@ -298,11 +302,11 @@ const projects: Project[] = [
     tags: ["Mobile", "Game Dev", "UI/UX", "Educational", "Flutter", "Firebase"],
     images: [
       "/projects/palitab.svg",
-      "/projects/palitab/Onboarding Page.png",
-      "/projects/palitab/Onboarding 2 Page.png",
-      "/projects/palitab/Login Page.jpg",
-      "/projects/palitab/Student Dashboard.png",
-      "/projects/palitab/Parent&Teacher Dashboard.png",
+      "/projects/palitab/Onboarding Page.webp",
+      "/projects/palitab/Onboarding 2 Page.webp",
+      "/projects/palitab/Login Page.webp",
+      "/projects/palitab/Student Dashboard.webp",
+      "/projects/palitab/Parent&Teacher Dashboard.webp",
     ],
     featured: true,
     url: "#",
@@ -338,10 +342,10 @@ const projects: Project[] = [
     tags: ["Mobile", "UI/UX", "Research", "Healthcare", "Accessibility", "Figma"],
     images: [
       "/projects/clini-guide.svg",
-      "/projects/clini-guide/Welcome Page.png",
-      "/projects/clini-guide/Login Page.png",
-      "/projects/clini-guide/Patient Dashboard Page.png",
-      "/projects/clini-guide/Doctor Dashboard Page.png",
+      "/projects/clini-guide/Welcome Page.webp",
+      "/projects/clini-guide/Login Page.webp",
+      "/projects/clini-guide/Patient Dashboard Page.webp",
+      "/projects/clini-guide/Doctor Dashboard Page.webp",
     ],
     featured: false,
     url: "#",
@@ -393,35 +397,35 @@ const projects: Project[] = [
   },
 ]
 
+/** Stable DOM id per project. */
+const projectId = (p: Project) => `project-${p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`
+
 function matchesFilter(project: Project, active: Filter): boolean {
   if (active === "All") return true
   if (project.discipline === active) return true
   return project.tags.some((t) => TAG_TO_FILTER[t.toLowerCase()] === active)
 }
 
-/** Stable DOM id per project, so a carousel card can jump to its full card in the grid. */
-const projectId = (p: Project) => `project-${p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`
+function matchesQuery(project: Project, query: string): boolean {
+  const needle = query.trim().toLowerCase()
+  if (!needle) return true
+  return [project.title, project.role, project.discipline, project.year, project.description, ...project.tags]
+    .join(" ")
+    .toLowerCase()
+    .includes(needle)
+}
 
 export function ProjectsSection() {
   const [active, setActive] = useState<Filter>("All")
-  const [flash, setFlash] = useState<string | null>(null)
+  const [query, setQuery] = useState("")
+  // The viewer browses the list that was on screen when the card was opened.
+  const [viewer, setViewer] = useState<{ items: Project[]; index: number } | null>(null)
 
-  const visible = projects.filter((p) => matchesFilter(p, active))
-
-  // Carousel card → reveal that project's full card in the grid below.
-  const jumpTo = (p: Project) => {
-    const go = () => {
-      const el = document.getElementById(projectId(p))
-      if (!el) return
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" })
-      setFlash(projectId(p))
-      window.setTimeout(() => setFlash(null), 2200)
-    }
-    if (active !== "All") {
-      setActive("All") // the card may be filtered out; wait for the grid to re-layout
-      window.setTimeout(go, 450)
-    } else go()
+  const visible = projects.filter((p) => matchesFilter(p, active) && matchesQuery(p, query))
+  const filtering = active !== "All" || query.trim() !== ""
+  const reset = () => {
+    setActive("All")
+    setQuery("")
   }
 
   return (
@@ -432,30 +436,21 @@ export function ProjectsSection() {
           eyebrow="Portfolio"
           title="Featured"
           highlight="projects"
-          description="Everything I've built, on a loop — then filter the full list by Full Stack, UI/UX, QA, and mobile work."
+          description="Everything I've built, on a loop — search or filter, then tap any card for the full project."
         />
 
-        {/* Featured: every project, looping. Same marquee system as Skills & Certificates. */}
-        <FeaturedProjects onOpen={jumpTo} />
-
-        {/* Full list */}
-        <div className="mt-14 md:mt-20 flex items-center gap-3 mb-6">
-          <span className="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-blue-600 via-violet-600 to-fuchsia-600 flex items-center justify-center shadow-md">
-            <Layers className="w-5 h-5 text-white" />
-          </span>
-          <div className="min-w-0">
-            <h3 className="font-display text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
-              All projects
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300">
-                {projects.length}
-              </span>
-            </h3>
-            <p className="text-sm text-gray-500 dark:text-gray-400 truncate">Filter by discipline.</p>
-          </div>
+        {/* Search + discipline filters narrow the Featured row below */}
+        <div className="mb-4">
+          <SearchField
+            value={query}
+            onChange={setQuery}
+            label="Search projects"
+            placeholder="Search by name, tech, or role…"
+            className="max-w-xl mx-auto"
+          />
         </div>
 
-        {/* Filters — horizontally swipeable snap row on mobile, wrapped grid on desktop */}
-        <div className="mb-10 -mx-4 px-4 md:mx-0 md:px-0 overflow-x-auto md:overflow-visible scrollbar-none" role="group" aria-label="Filter projects by discipline">
+        <div className="mb-5 -mx-4 px-4 md:mx-0 md:px-0 overflow-x-auto md:overflow-visible scrollbar-none" role="group" aria-label="Filter projects by discipline">
           <div className="flex md:flex-wrap md:justify-center gap-2 w-max md:w-auto snap-x snap-mandatory md:snap-none pb-1">
             {filters.map((f) => (
               <motion.button
@@ -464,84 +459,37 @@ export function ProjectsSection() {
                 onClick={() => setActive(f)}
                 whileTap={{ scale: 0.92 }}
                 transition={{ type: "spring", stiffness: 500, damping: 22 }}
-                className={`snap-start shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all border min-h-[44px] touch-manipulation active:scale-95 ${
+                className={`snap-start shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-all border min-h-[44px] touch-manipulation active:scale-95 ${
                   active === f
                     ? "text-white bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-600 border-transparent shadow-lg shadow-violet-600/30"
                     : "bg-white dark:bg-white/5 text-gray-600 dark:text-gray-300 border-black/10 dark:border-white/10 hover:border-violet-500/40 active:border-violet-500/60"
                 }`}
               >
                 {f}
+                <span
+                  className={`text-[11px] font-bold tabular-nums px-1.5 rounded-full ${
+                    active === f ? "bg-white/25 text-white" : "bg-black/5 dark:bg-white/10 text-gray-500 dark:text-gray-400"
+                  }`}
+                >
+                  {projects.filter((p) => matchesFilter(p, f)).length}
+                </span>
               </motion.button>
             ))}
           </div>
         </div>
 
-        <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-          <AnimatePresence mode="popLayout">
-            {visible.map((project) => {
-              const meta = DISCIPLINE_META[project.discipline]
-              const isHighlighted = Boolean(project.highlight)
-              return (
-                <TiltCard key={project.title} maxTilt={5} className="h-full rounded-2xl">
-                  <motion.article
-                    layout
-                    key={project.title}
-                    id={projectId(project)}
-                    initial={{ opacity: 0, scale: 0.94 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.94 }}
-                    transition={{ duration: 0.35 }}
-                    className={`group flex flex-col h-full overflow-hidden rounded-2xl bg-white dark:bg-gray-950 border shadow-lg hover:shadow-2xl active:shadow-xl hover:-translate-y-1.5 active:translate-y-0 active:scale-[0.98] touch-manipulation transition-all ${
-                      flash === projectId(project)
-                        ? "border-amber-400 ring-4 ring-amber-400/60 shadow-amber-500/30"
-                        : isHighlighted
-                          ? "border-violet-400/70 dark:border-violet-400/40 ring-2 ring-violet-500/40 dark:ring-violet-400/30 shadow-violet-500/20 hover:shadow-violet-500/30"
-                          : "border-black/10 dark:border-white/10"
-                    }`}
-                  >
-                    {/* Cover: title slide + screenshots = 3s auto carousel */}
-                    <ProjectCover
-                      images={project.images}
-                      title={project.title}
-                      year={project.year}
-                      featured={project.featured}
-                      accent={project.accent}
-                      titleSlide={project.titleSlide}
-                    />
+        <ResultsBar shown={visible.length} total={projects.length} noun="projects" filtering={filtering} onReset={reset} />
 
-                    <div className="flex flex-col flex-1 p-5 md:p-6">
-                      <span className={`inline-flex w-fit items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${meta.pill}`}>
-                        <meta.icon size={13} />
-                        {project.discipline}
-                      </span>
-                      <div className="mt-2.5 flex items-start justify-between gap-3">
-                        <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white">
-                          {project.title}
-                        </h3>
-                        {project.url && <LiveLink project={project} className="-mt-1" />}
-                      </div>
-                      <p className="mt-1 text-xs font-bold uppercase tracking-wider text-gradient-brand">{project.role}</p>
-                      <p className="mt-3 text-sm text-gray-600 dark:text-gray-400 leading-relaxed flex-1">
-                        {project.description}
-                      </p>
-
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {project.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="px-2 py-1 rounded-md text-[11px] font-medium bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </motion.article>
-                </TiltCard>
-              )
-            })}
-          </AnimatePresence>
-        </motion.div>
+        {/* Featured: the matching projects, looping. Same marquee system as Skills & Certificates. */}
+        {visible.length === 0 ? (
+          <EmptyState noun="projects" onReset={reset} />
+        ) : (
+          <FeaturedProjects
+            items={visible}
+            onOpen={(p) => setViewer({ items: visible, index: visible.indexOf(p) })}
+            paused={viewer !== null}
+          />
+        )}
 
         <p className="text-center mt-10 text-sm text-gray-500 dark:text-gray-400">
           Want the full story behind a build?{" "}
@@ -550,7 +498,174 @@ export function ProjectsSection() {
           </a>
         </p>
       </div>
+
+      <AnimatePresence>
+        {viewer && (
+          <ProjectViewer
+            items={viewer.items}
+            index={viewer.index}
+            onIndex={(i) => setViewer((v) => (v ? { ...v, index: i } : v))}
+            onClose={() => setViewer(null)}
+          />
+        )}
+      </AnimatePresence>
     </section>
+  )
+}
+
+/**
+ * Full project viewer, the same pattern as the certificate viewer: opens from a
+ * Featured card, ← → (or the buttons) move through the projects, Esc or the
+ * backdrop closes, and focus returns to the card that opened it.
+ */
+function ProjectViewer({
+  items,
+  index,
+  onIndex,
+  onClose,
+}: {
+  items: Project[]
+  index: number
+  onIndex: (i: number) => void
+  onClose: () => void
+}) {
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const project = items[index]
+  const many = items.length > 1
+  const go = (dir: 1 | -1) => onIndex((index + dir + items.length) % items.length)
+
+  // scroll lock + focus return
+  useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null
+    closeRef.current?.focus()
+    const { overflow } = document.body.style
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.body.style.overflow = overflow
+      previous?.focus?.()
+    }
+  }, [])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose()
+      else if (e.key === "ArrowRight" && many) onIndex((index + 1) % items.length)
+      else if (e.key === "ArrowLeft" && many) onIndex((index - 1 + items.length) % items.length)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [index, items.length, many, onClose, onIndex])
+
+  return createPortal(
+    <motion.div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="project-viewer-title"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+      className="fixed inset-0 z-[100] flex justify-center p-3 sm:p-6 bg-gray-950/85 backdrop-blur-md overflow-y-auto"
+    >
+      <button
+        ref={closeRef}
+        type="button"
+        onClick={onClose}
+        aria-label="Close project viewer"
+        className="fixed top-3 right-3 sm:top-5 sm:right-5 z-10 w-11 h-11 rounded-full flex items-center justify-center bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors"
+      >
+        <X size={20} />
+      </button>
+
+      <div className="relative w-full max-w-2xl my-auto">
+        {/* keyed so each project fades in; no exit animation to wait for, so ← → feels instant */}
+        <motion.div
+          key={project.title}
+          initial={{ opacity: 0, y: 10, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.2 }}
+        >
+          <ProjectFullCard project={project} />
+        </motion.div>
+
+        {many && (
+          <div className="mt-4 flex items-center justify-center gap-4 text-white">
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Previous project"
+              className="w-11 h-11 rounded-full flex items-center justify-center bg-gray-950/70 hover:bg-gray-900 border border-white/15 shadow-lg transition-colors"
+            >
+              <ChevronLeft size={22} />
+            </button>
+            <span className="min-w-[4.5rem] text-center text-xs font-semibold tabular-nums text-white/60">
+              {index + 1} / {items.length}
+            </span>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Next project"
+              className="w-11 h-11 rounded-full flex items-center justify-center bg-gray-950/70 hover:bg-gray-900 border border-white/15 shadow-lg transition-colors"
+            >
+              <ChevronRight size={22} />
+            </button>
+          </div>
+        )}
+        {many && <p className="mt-3 text-center text-[11px] text-white/40 hidden lg:block">Tip: use ← → to browse, Esc to close.</p>}
+      </div>
+    </motion.div>,
+    document.body,
+  )
+}
+
+/** The full project card: cover carousel, discipline, role, description, tags and live link. */
+function ProjectFullCard({ project }: { project: Project }) {
+  const meta = DISCIPLINE_META[project.discipline]
+  return (
+    <article
+      className={`flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-gray-950 border shadow-2xl shadow-black/50 ${
+        project.highlight
+          ? "border-violet-400/70 dark:border-violet-400/40 ring-2 ring-violet-500/40 dark:ring-violet-400/30"
+          : "border-black/10 dark:border-white/10"
+      }`}
+    >
+      {/* Cover: title slide + screenshots = 3s auto carousel */}
+      <ProjectCover
+        images={project.images}
+        title={project.title}
+        year={project.year}
+        featured={project.featured}
+        accent={project.accent}
+        titleSlide={project.titleSlide}
+      />
+
+      <div className="flex flex-col p-5 md:p-6">
+        <span className={`inline-flex w-fit items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${meta.pill}`}>
+          <meta.icon size={13} />
+          {project.discipline}
+        </span>
+        <div className="mt-2.5 flex items-start justify-between gap-3">
+          <h3 id="project-viewer-title" className="font-display text-xl md:text-2xl font-bold text-gray-900 dark:text-white">
+            {project.title}
+          </h3>
+          {hasRealLink(project) && <LiveLink project={project} className="-mt-1" />}
+        </div>
+        <p className="mt-1 text-xs font-bold uppercase tracking-wider text-gradient-brand">{project.role}</p>
+        <p className="mt-3 text-sm md:text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">{project.description}</p>
+
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              className="px-2 py-1 rounded-md text-[11px] font-medium bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    </article>
   )
 }
 
@@ -563,17 +678,27 @@ const SLIDE_MS = 3000 // same cadence as the grid covers
  * don't all flip at once. Pauses with the carousel (hover, button) and for
  * reduced-motion visitors.
  */
-function FeaturedProjects({ onOpen }: { onOpen: (p: Project) => void }) {
+function FeaturedProjects({
+  items,
+  onOpen,
+  paused: viewerOpen = false,
+}: {
+  items: Project[]
+  onOpen: (p: Project) => void
+  paused?: boolean
+}) {
   const reduced = useReducedMotion()
   const [paused, setPaused] = useState(false)
   const [hovered, setHovered] = useState(false)
   const [tick, setTick] = useState(0)
+  // the row also freezes while the project viewer is open (same as the certificate carousel)
+  const frozen = paused || viewerOpen
 
   useEffect(() => {
-    if (paused || hovered || reduced) return
+    if (frozen || hovered || reduced) return
     const t = setInterval(() => setTick((n) => n + 1), SLIDE_MS)
     return () => clearInterval(t)
-  }, [paused, hovered, reduced])
+  }, [frozen, hovered, reduced])
 
   return (
     <>
@@ -583,11 +708,12 @@ function FeaturedProjects({ onOpen }: { onOpen: (p: Project) => void }) {
         onPointerLeave={() => setHovered(false)}
       >
         <CardMarquee
-          items={projects}
+          items={items}
           keyOf={projectId}
           tileClassName="w-[82vw] max-w-[420px] sm:w-[400px] lg:w-[420px]"
-          paused={paused}
+          paused={frozen}
           secondsPerItem={9}
+          staticBelow={3}
           renderCard={(project, duplicate) => (
             <ProjectTile
               project={project}
@@ -599,23 +725,26 @@ function FeaturedProjects({ onOpen }: { onOpen: (p: Project) => void }) {
         />
       </div>
 
-      <div className="mt-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-4">
-        <button
-          type="button"
-          onClick={() => setPaused((p) => !p)}
-          aria-pressed={paused}
-          className="marquee-toggle inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-gray-600 dark:text-gray-300 bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 hover:text-gray-900 dark:hover:text-white hover:border-violet-500/40 active:scale-95 touch-manipulation transition-all"
-        >
-          {paused ? <Play size={14} /> : <Pause size={14} />}
-          {paused ? "Resume carousel" : "Pause carousel"}
-        </button>
+      <div className={`mt-6 flex flex-col-reverse sm:flex-row items-center gap-4 ${items.length <= 3 ? "justify-center" : "justify-between"}`}>
+        {/* a short filtered result is a static row, so there is nothing to pause */}
+        {items.length > 3 && (
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            aria-pressed={paused}
+            className="marquee-toggle inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold text-gray-600 dark:text-gray-300 bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 hover:text-gray-900 dark:hover:text-white hover:border-violet-500/40 active:scale-95 touch-manipulation transition-all"
+          >
+            {paused ? <Play size={14} /> : <Pause size={14} />}
+            {paused ? "Resume carousel" : "Pause carousel"}
+          </button>
+        )}
 
         <div className="flex items-center gap-3 text-sm">
           <span className="w-8 h-8 shrink-0 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center">
             <Rocket size={15} className="text-white" />
           </span>
           <p className="text-gray-500 dark:text-gray-400">
-            <span className="font-semibold text-gray-900 dark:text-white">{projects.length} projects</span> · tap a card for the full story
+            <span className="font-semibold text-gray-900 dark:text-white">{items.length} {items.length === 1 ? "project" : "projects"}</span> · tap a card for the full story
           </p>
         </div>
       </div>
@@ -623,7 +752,7 @@ function FeaturedProjects({ onOpen }: { onOpen: (p: Project) => void }) {
   )
 }
 
-/** Compact card for the looping Featured row. The whole card jumps to the full project card below. */
+/** Compact card for the looping Featured row. The whole card opens the full project viewer. */
 function ProjectTile({
   project,
   duplicate,
@@ -721,7 +850,7 @@ function ProjectTile({
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-violet-600 dark:text-violet-400 after:absolute after:inset-0 after:content-[''] touch-manipulation"
           >
             View project
-            <ArrowDown size={15} className="transition-transform group-hover:translate-y-0.5" />
+            <Expand size={14} className="transition-transform group-hover:scale-110" />
           </button>
           {hasRealLink(project) && (
             <LiveLink project={project} tabIndex={tabIndex} className="relative z-10" size="w-9 h-9" iconSize={15} />

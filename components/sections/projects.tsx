@@ -21,8 +21,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Sparkle,
-  type LucideIcon,
-} from "lucide-react"
+  type AppIcon,
+} from "@/components/ui/icons"
 import { SectionHeading } from "@/components/ui/section-heading"
 import { ProjectCover, ProjectSlides } from "@/components/ui/project-cover"
 import { CardMarquee } from "@/components/ui/card-marquee"
@@ -30,7 +30,7 @@ import { SearchField, ResultsBar, EmptyState } from "@/components/ui/browse-cont
 
 type Discipline = "Full Stack" | "Frontend" | "Mobile Dev" | "Game Dev" | "UI/UX Design" | "QA"
 
-const DISCIPLINE_META: Record<Discipline, { icon: LucideIcon; pill: string }> = {
+const DISCIPLINE_META: Record<Discipline, { icon: AppIcon; pill: string }> = {
   "Full Stack": {
     icon: Layers,
     pill: "bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/25",

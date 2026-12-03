@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "@/components/ui/icons";
 
 const AUTOPLAY_MS = 3000;
 /** Above this many slides the dot row would overflow the card, so a "3 / 17" counter is shown instead. */

@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
-import { Award, Building2, Layers, Pause, Play, Star } from "lucide-react"
+import { Award, Building2, Layers, Pause, Play, Star } from "@/components/ui/icons"
 import { SectionHeading } from "@/components/ui/section-heading"
 import { CertificateLightbox } from "@/components/ui/certificate-lightbox"
 import { CertificateMarquee } from "@/components/ui/certificate-marquee"

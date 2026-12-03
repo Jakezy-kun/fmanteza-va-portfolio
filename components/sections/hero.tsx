@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Mail, FolderGit2, ChevronDown, Sparkles, MapPin } from "lucide-react"
+import { Mail, FolderGit2, ChevronDown, Sparkles, MapPin } from "@/components/ui/icons"
 import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons"
 import { Magnetic } from "@/components/ui/magnetic"
 import { ProfileCard } from "@/components/ui/profile-card"

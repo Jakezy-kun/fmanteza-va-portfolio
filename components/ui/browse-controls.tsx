@@ -1,6 +1,6 @@
 "use client"
 
-import { Search, SearchX, X } from "lucide-react"
+import { Search, SearchX, X } from "@/components/ui/icons"
 
 /**
  * Shared controls for the Featured carousels (Projects, Certificates): a search

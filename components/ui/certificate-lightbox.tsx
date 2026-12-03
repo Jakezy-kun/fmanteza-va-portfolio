@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react"
 import { createPortal } from "react-dom"
 import Image from "next/image"
 import { AnimatePresence, motion } from "framer-motion"
-import { X, ChevronLeft, ChevronRight, CalendarDays, Building2, MapPin, ExternalLink, Expand, UserRound } from "lucide-react"
+import { X, ChevronLeft, ChevronRight, CalendarDays, Building2, MapPin, ExternalLink, Expand, UserRound } from "@/components/ui/icons"
 import {
   CERTIFICATE_CATEGORIES,
   certificateSrc,

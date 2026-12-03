@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Mail, MapPin, Download, ArrowUpRight, Copy, Check, Pause, Play } from "lucide-react"
+import { Mail, MapPin, Download, ArrowUpRight, Copy, Check, Pause, Play } from "@/components/ui/icons"
 import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons"
 import { useState } from "react"
 import { SectionHeading } from "@/components/ui/section-heading"

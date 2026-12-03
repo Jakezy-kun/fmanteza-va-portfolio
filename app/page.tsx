@@ -12,7 +12,7 @@ import { BackToTop } from "@/components/ui/back-to-top"
 import { SectionDivider } from "@/components/ui/section-divider"
 import { Magnetic } from "@/components/ui/magnetic"
 import { SpotlightTracker } from "@/components/ui/spotlight-tracker"
-import { Mail, ArrowUp } from "lucide-react"
+import { Mail, ArrowUp } from "@/components/ui/icons"
 import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons"
 
 export default function Home() {

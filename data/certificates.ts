@@ -1,5 +1,5 @@
-import type { LucideIcon } from "lucide-react"
-import { BadgeCheck, Mic, Presentation, Trophy, HeartHandshake } from "lucide-react"
+import type { AppIcon } from "@/components/ui/icons"
+import { BadgeCheck, Mic, Presentation, Trophy, HeartHandshake } from "@/components/ui/icons"
 
 /* ------------------------------------------------------------------
  * Certificates
@@ -20,7 +20,7 @@ export interface CategoryInfo {
   label: string
   short: string
   blurb: string
-  icon: LucideIcon
+  icon: AppIcon
   gradient: string
   chip: string
 }

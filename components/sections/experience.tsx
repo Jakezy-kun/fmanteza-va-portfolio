@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Briefcase, Calendar, CheckCircle2 } from "lucide-react"
+import { Briefcase, Calendar, CheckCircle2 } from "@/components/ui/icons"
 import { SectionHeading } from "@/components/ui/section-heading"
 
 const experiences = [

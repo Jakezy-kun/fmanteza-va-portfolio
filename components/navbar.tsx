@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Menu, X, Clock } from "lucide-react"
+import { Menu, X, Clock } from "@/components/ui/icons"
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 

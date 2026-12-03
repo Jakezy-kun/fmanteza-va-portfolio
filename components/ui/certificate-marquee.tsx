@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { CalendarDays, Star, ZoomIn } from "lucide-react"
+import { CalendarDays, Star, ZoomIn } from "@/components/ui/icons"
 import { CERTIFICATE_CATEGORIES, certificateSrc, formatCertDate, type Certificate } from "@/data/certificates"
 import { CardMarquee } from "@/components/ui/card-marquee"
 

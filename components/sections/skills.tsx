@@ -19,38 +19,35 @@ import {
   Shapes,
   ShieldCheck,
   Gamepad2,
-  type LucideIcon,
-} from "lucide-react"
+  type AppIcon,
+} from "@/components/ui/icons"
+// marks with no colour version stay single-colour, so they can follow the theme
+import { SiShadcnui, SiCloudinary, SiVercel, SiRailway, SiGithub } from "react-icons/si"
 import {
-  SiHtml5,
-  SiJavascript,
-  SiTypescript,
-  SiReact,
-  SiVuedotjs,
-  SiShadcnui,
-  SiPhp,
-  SiNodedotjs,
-  SiPython,
-  SiMysql,
-  SiPostgresql,
-  SiMongodb,
-  SiSupabase,
-  SiFlutter,
-  SiDart,
-  SiFirebase,
-  SiCloudinary,
-  SiVercel,
-  SiDocker,
-  SiRailway,
-  SiFigma,
-  SiGit,
-  SiGithub,
-  SiIntellijidea,
-  SiAndroidstudio,
-} from "react-icons/si"
-import { BiLogoCss3 } from "react-icons/bi"
-import { FaJava } from "react-icons/fa"
-import { VscVscode } from "react-icons/vsc"
+  Html5Logo,
+  Css3Logo,
+  JavaScriptLogo,
+  TypeScriptLogo,
+  ReactLogo,
+  VueLogo,
+  JavaLogo,
+  PhpLogo,
+  NodeLogo,
+  PythonLogo,
+  MySqlLogo,
+  PostgreSqlLogo,
+  MongoDbLogo,
+  SupabaseLogo,
+  FlutterLogo,
+  DartLogo,
+  FirebaseLogo,
+  DockerLogo,
+  FigmaLogo,
+  GitLogo,
+  VsCodeLogo,
+  IntelliJLogo,
+  AndroidStudioLogo,
+} from "@/components/ui/tech-logos"
 import { SectionHeading } from "@/components/ui/section-heading"
 import { LogoMarquee, type MarqueeLogo } from "@/components/ui/logo-marquee"
 import { MagicPatternsIcon } from "@/components/ui/brand-icons"
@@ -63,7 +60,7 @@ interface Category {
   id: CategoryId
   chip: string
   title: string
-  icon: LucideIcon
+  icon: AppIcon
   tier?: string
   gradient: string
 }
@@ -82,40 +79,40 @@ const MONO = { light: "#111827", dark: "#F9FAFB" }
 
 const tools: Record<CategoryId, MarqueeLogo[]> = {
   frontend: [
-    { name: "HTML5", icon: SiHtml5, light: "#E34F26" },
-    { name: "CSS3", icon: BiLogoCss3, light: "#1572B6", dark: "#3B9BE0" },
-    { name: "JavaScript", icon: SiJavascript, light: "#E8C600", dark: "#F7DF1E" },
-    { name: "TypeScript", icon: SiTypescript, light: "#3178C6", dark: "#4E94E0" },
-    { name: "React", icon: SiReact, light: "#087EA4", dark: "#61DAFB" },
-    { name: "Vue.js", icon: SiVuedotjs, light: "#42B883" },
+    { name: "HTML5", icon: Html5Logo, light: "#E34F26" },
+    { name: "CSS3", icon: Css3Logo, light: "#1572B6", dark: "#3B9BE0" },
+    { name: "JavaScript", icon: JavaScriptLogo, light: "#E8C600", dark: "#F7DF1E" },
+    { name: "TypeScript", icon: TypeScriptLogo, light: "#3178C6", dark: "#4E94E0" },
+    { name: "React", icon: ReactLogo, light: "#087EA4", dark: "#61DAFB" },
+    { name: "Vue.js", icon: VueLogo, light: "#42B883" },
     { name: "shadcn/ui", icon: SiShadcnui, ...MONO },
   ],
   backend: [
-    { name: "Java", icon: FaJava, light: "#E76F00", dark: "#F89820" },
-    { name: "PHP", icon: SiPhp, light: "#777BB4", dark: "#9A9ED6" },
-    { name: "Node.js", icon: SiNodedotjs, light: "#5FA04E", dark: "#7CC36A" },
-    { name: "Python", icon: SiPython, light: "#3776AB", dark: "#FFD43B" },
+    { name: "Java", icon: JavaLogo, light: "#E76F00", dark: "#F89820" },
+    { name: "PHP", icon: PhpLogo, light: "#777BB4", dark: "#9A9ED6" },
+    { name: "Node.js", icon: NodeLogo, light: "#5FA04E", dark: "#7CC36A" },
+    { name: "Python", icon: PythonLogo, light: "#3776AB", dark: "#FFD43B" },
   ],
   databases: [
-    { name: "MySQL", icon: SiMysql, light: "#4479A1", dark: "#6BA3CF" },
-    { name: "PostgreSQL", icon: SiPostgresql, light: "#4169E1", dark: "#6E8EF0" },
-    { name: "MongoDB", icon: SiMongodb, light: "#47A248", dark: "#5FBF5F" },
-    { name: "Supabase", icon: SiSupabase, light: "#3ECF8E" },
+    { name: "MySQL", icon: MySqlLogo, light: "#4479A1", dark: "#6BA3CF" },
+    { name: "PostgreSQL", icon: PostgreSqlLogo, light: "#4169E1", dark: "#6E8EF0" },
+    { name: "MongoDB", icon: MongoDbLogo, light: "#47A248", dark: "#5FBF5F" },
+    { name: "Supabase", icon: SupabaseLogo, light: "#3ECF8E" },
   ],
   mobile: [
-    { name: "Flutter", icon: SiFlutter, light: "#02569B", dark: "#54C5F8" },
-    { name: "Dart", icon: SiDart, light: "#0175C2", dark: "#2CB7F6" },
+    { name: "Flutter", icon: FlutterLogo, light: "#02569B", dark: "#54C5F8" },
+    { name: "Dart", icon: DartLogo, light: "#0175C2", dark: "#2CB7F6" },
     { name: "Mobile Game Dev", icon: Gamepad2, light: "#EA580C", dark: "#FB923C" },
   ],
   cloud: [
-    { name: "Firebase", icon: SiFirebase, light: "#F59E0B", dark: "#FFCA28" },
+    { name: "Firebase", icon: FirebaseLogo, light: "#F59E0B", dark: "#FFCA28" },
     { name: "Cloudinary", icon: SiCloudinary, light: "#3448C5", dark: "#6B7FF0" },
     { name: "Vercel", icon: SiVercel, ...MONO },
-    { name: "Docker", icon: SiDocker, light: "#2496ED" },
+    { name: "Docker", icon: DockerLogo, light: "#2496ED" },
     { name: "Railway", icon: SiRailway, ...MONO },
   ],
   design: [
-    { name: "Figma", icon: SiFigma, light: "#F24E1E" },
+    { name: "Figma", icon: FigmaLogo, light: "#F24E1E" },
     { name: "Magic Patterns", icon: MagicPatternsIcon, light: "#8B78C4", dark: "#A390CB" },
     { name: "UI/UX Design", icon: PenTool, light: "#DB2777", dark: "#F472B6" },
     { name: "User Research", icon: ScanSearch, light: "#C026D3", dark: "#E879F9" },
@@ -123,11 +120,11 @@ const tools: Record<CategoryId, MarqueeLogo[]> = {
     { name: "QA Testing", icon: ShieldCheck, light: "#E11D48", dark: "#FB7185" },
   ],
   tools: [
-    { name: "Git", icon: SiGit, light: "#F05032" },
+    { name: "Git", icon: GitLogo, light: "#F05032" },
     { name: "GitHub", icon: SiGithub, ...MONO },
-    { name: "VS Code", icon: VscVscode, light: "#007ACC", dark: "#3EA7F5" },
-    { name: "IntelliJ IDEA", icon: SiIntellijidea, ...MONO },
-    { name: "Android Studio", icon: SiAndroidstudio, light: "#1FA463", dark: "#3DDC84" },
+    { name: "VS Code", icon: VsCodeLogo, light: "#007ACC", dark: "#3EA7F5" },
+    { name: "IntelliJ IDEA", icon: IntelliJLogo, ...MONO },
+    { name: "Android Studio", icon: AndroidStudioLogo, light: "#1FA463", dark: "#3DDC84" },
   ],
 }
 

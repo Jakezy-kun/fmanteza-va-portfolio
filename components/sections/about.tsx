@@ -9,8 +9,8 @@ import {
   Lightbulb,
   Award,
   MapPin,
-  type LucideIcon,
-} from "lucide-react"
+  type AppIcon,
+} from "@/components/ui/icons"
 import { SectionHeading } from "@/components/ui/section-heading"
 
 /* ---------- logos ---------- */
@@ -123,7 +123,7 @@ function SealCoin({
   )
 }
 
-function CardHeader({ icon: Icon, title, accent, aside }: { icon: LucideIcon; title: string; accent: string; aside?: string }) {
+function CardHeader({ icon: Icon, title, accent, aside }: { icon: AppIcon; title: string; accent: string; aside?: string }) {
   return (
     <div className="flex items-center gap-3 mb-6">
       <span className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${accent} flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform`}>

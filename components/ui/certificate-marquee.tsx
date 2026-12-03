@@ -35,9 +35,15 @@ function CertTile({ cert, duplicate, onOpen }: { cert: Certificate; duplicate: b
       tabIndex={duplicate ? -1 : undefined}
       onClick={onOpen}
       aria-label={`View certificate: ${cert.title}`}
-      className="group relative flex h-full w-full flex-col text-left rounded-2xl overflow-hidden bg-white dark:bg-white/[0.035] border border-black/10 dark:border-white/10 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-violet-500/30 touch-manipulation select-none transition-[transform,box-shadow,border-color] duration-300"
+      className="group card-glass relative flex h-full w-full flex-col text-left rounded-3xl overflow-hidden p-2 hover:shadow-xl hover:-translate-y-1 hover:border-violet-500/40 touch-manipulation select-none transition-[transform,box-shadow,border-color] duration-300"
     >
-      <div className="relative aspect-[1.414] overflow-hidden bg-gray-100 dark:bg-gray-800">
+      {/* ambient colour taken from the certificate itself */}
+      <span
+        className="absolute inset-x-0 bottom-0 h-1/2 bg-cover bg-center blur-2xl opacity-25 dark:opacity-30"
+        style={{ backgroundImage: `url(${cert.image.blur})` }}
+        aria-hidden
+      />
+      <div className="relative aspect-[1.414] overflow-hidden rounded-2xl bg-gray-100 dark:bg-gray-800">
         <Image
           src={certificateSrc(cert, true)}
           alt=""
@@ -65,8 +71,8 @@ function CertTile({ cert, duplicate, onOpen }: { cert: Certificate; duplicate: b
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 truncate">{cert.issuer}</p>
+      <div className="relative flex flex-1 flex-col p-3 pt-3.5">
+        <p className="text-xs font-semibold text-gray-600 dark:text-gray-300 truncate">{cert.issuer}</p>
         <h4 className="mt-1 font-display font-bold text-[15px] leading-snug text-gray-900 dark:text-white line-clamp-2 min-h-[2.5rem]">
           {cert.title}
         </h4>

@@ -1,0 +1,157 @@
+/* Holographic profile card. Pointer position arrives as --px/--py (0-100%)
+   and the tilt as --rx/--ry, all set by profile-card.tsx.
+
+   Contrast rules the colours follow:
+   - text only ever sits on near-black navy (top scrim, bottom bar), above the
+     moving sheen and glare, so no animation frame can wash it out;
+   - a light halo sits behind the head, so dark hair does not melt into the card. */
+
+.wrap {
+  --px: 50%;
+  --py: 40%;
+  --rx: 0deg;
+  --ry: 0deg;
+  --ink: #060a1c;
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  perspective: 900px;
+}
+
+/* soft light behind the card that follows the cursor */
+.glow {
+  position: absolute;
+  inset: -6%;
+  border-radius: 48px;
+  filter: blur(44px);
+  opacity: 0.5;
+  background:
+    radial-gradient(circle at var(--px) var(--py), #5b8def 0%, transparent 55%),
+    linear-gradient(145deg, rgb(37 99 235 / 0.6), rgb(124 58 237 / 0.45));
+  transition: opacity 0.4s;
+}
+.wrap[data-active="true"] .glow {
+  opacity: 0.8;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 18 / 25;
+  container-type: inline-size;
+  border-radius: 30px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: var(--ink);
+  box-shadow: 0 24px 60px -24px rgb(10 5 30 / 0.85);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wrap[data-active="true"] .card {
+  transition-duration: 0.12s;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* studio-portrait halo, centred on the head */
+.base {
+  background: radial-gradient(
+    ellipse 84% 54% at 50% 43%,
+    #9cc2ff 0%,
+    #6a93e6 30%,
+    #31499c 58%,
+    #131d4a 80%,
+    var(--ink) 100%
+  );
+}
+
+/* drifting iridescent sheen, behind the portrait so skin tones stay true */
+.holo {
+  mix-blend-mode: color-dodge;
+  opacity: 0.2;
+  background-image:
+    repeating-linear-gradient(115deg, transparent 0%, rgb(255 255 255 / 0.25) 6%, transparent 12%),
+    repeating-linear-gradient(0deg, #1d4ed8 0%, #6d28d9 8%, #a21caf 16%, #0891b2 24%, #1d4ed8 32%);
+  background-size: 220% 220%, 100% 280%;
+  background-position: var(--px) var(--py), 0 var(--py);
+  animation: drift 16s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from {
+    filter: hue-rotate(-18deg) brightness(0.75) saturate(0.8);
+  }
+  to {
+    filter: hue-rotate(22deg) brightness(0.95) saturate(1.05);
+  }
+}
+
+/* keeps the area behind the name dark, whatever the sheen is doing */
+.scrim {
+  background: linear-gradient(180deg, var(--ink) 0%, rgb(6 10 28 / 0.92) 21%, transparent 28%);
+}
+
+.glare {
+  z-index: 2;
+  mix-blend-mode: overlay;
+  opacity: 0.18;
+  background: radial-gradient(circle at var(--px) var(--py), rgb(214 228 255 / 0.9), transparent 55%);
+  transition: opacity 0.4s;
+}
+.wrap[data-active="true"] .glare {
+  opacity: 0.4;
+}
+
+.heading {
+  position: absolute;
+  inset: 7% 4% auto;
+  z-index: 3;
+  text-align: center;
+}
+.name {
+  font-size: 9.6cqw;
+  line-height: 1.15;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #fff 35%, #cfdcff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.role {
+  margin-top: 0.15rem;
+  font-size: 4.1cqw;
+  font-weight: 600;
+  color: #dbe5ff;
+}
+
+/* cut-out portrait rising from the bottom edge (the card clips the shoulders) */
+.portrait {
+  position: absolute;
+  bottom: -1px;
+  left: -4%;
+  z-index: 1;
+  width: 108%;
+  height: auto;
+  max-width: none;
+  /* cool rim light separates the blue gown from the navy edges */
+  filter: drop-shadow(0 0 14px rgb(156 194 255 / 0.55));
+  user-select: none;
+}
+
+/* grounds the portrait where it meets the bottom edge */
+.fade {
+  z-index: 1;
+  background: linear-gradient(to top, rgb(6 10 28 / 0.75), transparent 18%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transform: none;
+  }
+  .holo {
+    animation: none;
+  }
+}

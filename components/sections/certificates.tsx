@@ -53,6 +53,7 @@ export function CertificatesSection() {
   return (
     <section id="certificates" className="relative py-20 md:py-28 px-4 bg-white dark:bg-gray-950 overflow-hidden">
       <div className="absolute inset-0 bg-mesh-bold opacity-40" aria-hidden />
+      <div className="absolute inset-0 bg-aurora" aria-hidden />
       <div className="relative max-w-6xl mx-auto">
         <SectionHeading
           eyebrow="Certificates"
@@ -89,7 +90,7 @@ export function CertificatesSection() {
           <div
             role="group"
             aria-label="Filter certificates by category"
-            className="flex w-max mx-auto gap-1.5 p-1.5 rounded-full bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 shadow-sm"
+            className="flex w-max mx-auto gap-1.5 p-1.5 rounded-full card-glass glass"
           >
             <Tab label="All" count={sorted.length} selected={active === "all"} onClick={() => setActive("all")} />
             {categories.map((c) => (
@@ -231,7 +232,7 @@ function Tab({ label, count, selected, onClick }: { label: string; count: number
 
 function Stat({ icon: Icon, value, label }: { icon: typeof Star; value: number; label: string }) {
   return (
-    <li className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 dark:bg-white/[0.05] border border-black/10 dark:border-white/10 text-sm shadow-sm">
+    <li className="inline-flex items-center gap-2 px-4 py-2 rounded-full card-glass glass text-sm">
       <Icon size={15} className="text-violet-500" aria-hidden />
       <span className="font-display font-bold tabular-nums text-gray-900 dark:text-white">{value}</span>
       <span className="text-gray-500 dark:text-gray-400">{label}</span>

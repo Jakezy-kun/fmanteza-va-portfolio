@@ -189,6 +189,7 @@ export function ProjectSlides({
   titleSlide = false,
   sizes = GRID_SIZES,
   eagerFirst = false,
+  containAll = false,
 }: {
   images: string[];
   title: string;
@@ -197,6 +198,8 @@ export function ProjectSlides({
   sizes?: string;
   /** Load the first slide immediately (the rest stay lazy). */
   eagerFirst?: boolean;
+  /** Show every slide whole (no cropped cover slide). */
+  containAll?: boolean;
 }) {
   const total = images.length;
   const multi = total > 1;
@@ -207,7 +210,7 @@ export function ProjectSlides({
         const active = i === activeIndex;
         // Slide 1 of a photo project is the SVG title cover; the rest are
         // screenshots (or, for title-only projects, every image is a cover).
-        const isCover = !titleSlide || i === 0;
+        const isCover = !containAll && (!titleSlide || i === 0);
         const loading = eagerFirst && i === 0 ? "eager" : undefined;
         return (
           <div
@@ -247,6 +250,7 @@ export function ProjectSlides({
                   fill
                   sizes={sizes}
                   className="object-contain"
+                  loading={loading}
                   priority={false}
                 />
               </>

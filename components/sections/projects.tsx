@@ -20,10 +20,11 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  Sparkle,
   type LucideIcon,
 } from "lucide-react"
 import { SectionHeading } from "@/components/ui/section-heading"
-import { ProjectCover, ProjectSlides, MAX_DOTS } from "@/components/ui/project-cover"
+import { ProjectCover, ProjectSlides } from "@/components/ui/project-cover"
 import { CardMarquee } from "@/components/ui/card-marquee"
 import { SearchField, ResultsBar, EmptyState } from "@/components/ui/browse-controls"
 
@@ -430,7 +431,6 @@ export function ProjectsSection() {
 
   return (
     <section id="projects" className="relative py-20 md:py-28 px-4 bg-gray-50 dark:bg-gray-900 overflow-hidden">
-      <div className="absolute inset-0 bg-dot-grid opacity-40 [mask-image:radial-gradient(60%_50%_at_50%_0%,black,transparent)]" aria-hidden />
       <div className="relative max-w-6xl mx-auto">
         <SectionHeading
           eyebrow="Portfolio"
@@ -710,7 +710,7 @@ function FeaturedProjects({
         <CardMarquee
           items={items}
           keyOf={projectId}
-          tileClassName="w-[82vw] max-w-[420px] sm:w-[400px] lg:w-[420px]"
+          tileClassName="w-[78vw] max-w-[340px] sm:w-[330px] lg:w-[340px]"
           paused={frozen}
           secondsPerItem={9}
           staticBelow={3}
@@ -718,7 +718,7 @@ function FeaturedProjects({
             <ProjectTile
               project={project}
               duplicate={duplicate}
-              slide={(tick + projects.indexOf(project)) % Math.max(1, project.images.length)}
+              slide={tick + projects.indexOf(project)}
               onOpen={() => onOpen(project)}
             />
           )}
@@ -752,7 +752,10 @@ function FeaturedProjects({
   )
 }
 
-/** Compact card for the looping Featured row. The whole card opens the full project viewer. */
+/**
+ * Poster card for the looping Featured row: portrait, tinted with the project's
+ * own accent, centred title. The whole card opens the full project viewer.
+ */
 function ProjectTile({
   project,
   duplicate,
@@ -761,99 +764,83 @@ function ProjectTile({
 }: {
   project: Project
   duplicate: boolean
-  /** Index of the cover slide to show (driven by the row's shared clock). */
+  /** Running slide counter from the row's shared clock. */
   slide: number
   onOpen: () => void
 }) {
   const meta = DISCIPLINE_META[project.discipline]
-  const total = project.images.length
-  const screens = project.titleSlide ? total - 1 : 0
-  const shownTags = project.tags.slice(0, 4)
+  // the poster already names the project, so skip the title-card slide and show real screens
+  const screens = project.titleSlide && project.images.length > 1 ? project.images.slice(1) : project.images
+  const total = screens.length
+  const active = total ? slide % total : 0
+  const shownTags = project.tags.slice(0, 3)
   const extraTags = project.tags.length - shownTags.length
   const tabIndex = duplicate ? -1 : undefined
+  const accent = project.accent ?? "from-blue-600 via-violet-600 to-fuchsia-600"
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white dark:bg-gray-950 border border-black/10 dark:border-white/10 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-violet-500/30 select-none transition-[transform,box-shadow,border-color] duration-300">
-      <div className="relative aspect-video overflow-hidden bg-gray-100 dark:bg-gray-800">
-        {total > 0 ? (
-          <ProjectSlides
-            images={project.images}
-            title={project.title}
-            active={slide}
-            titleSlide={project.titleSlide}
-            sizes="(min-width: 1024px) 420px, (min-width: 640px) 400px, 82vw"
-            eagerFirst
-          />
-        ) : (
-          <div className={`absolute inset-0 flex items-center justify-center p-6 bg-gradient-to-br ${project.accent ?? "from-blue-600 via-violet-600 to-fuchsia-600"}`}>
-            <span className="font-display text-xl font-bold text-center text-white/95 drop-shadow">{project.title}</span>
-          </div>
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" aria-hidden />
+    <article className="group relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] bg-gray-950 text-white border border-white/10 shadow-lg hover:shadow-2xl hover:-translate-y-1.5 select-none transition-[transform,box-shadow] duration-300">
+      {/* full-bleed accent, darkened towards the text for contrast */}
+      <div className={`absolute inset-0 -z-10 bg-gradient-to-br ${accent}`} aria-hidden />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-gray-950/25 via-gray-950/55 to-gray-950/90" aria-hidden />
 
-        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-black/45 text-white glass border border-white/20">
-          {project.year}
-        </span>
+      <div className="flex min-h-[2.75rem] items-center justify-between gap-2 px-4 pt-4">
+        <span className="px-2.5 py-1 rounded-full text-[11px] font-bold tabular-nums bg-black/40 border border-white/20">{project.year}</span>
         {project.featured && (
-          <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-md">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-amber-950 shadow-md">
             <Star size={11} className="fill-current" />
             Featured
           </span>
         )}
-        {total > 1 &&
-          (total > MAX_DOTS ? (
-            <span className="absolute bottom-3 left-3 px-2 py-1 rounded-full text-[11px] font-semibold tabular-nums bg-black/50 text-white glass border border-white/20" aria-hidden>
-              {slide + 1} / {total}
-            </span>
-          ) : (
-            <span className="absolute bottom-3.5 left-3 flex items-center gap-1.5" aria-hidden>
-              {project.images.map((src, i) => (
-                <span key={src} className={`h-1.5 rounded-full transition-all duration-500 ${i === slide ? "w-5 bg-white" : "w-1.5 bg-white/55"}`} />
-              ))}
-            </span>
-          ))}
-        {screens > 0 && (
-          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-semibold bg-black/50 text-white glass border border-white/20">
-            <Images size={12} aria-hidden />
-            {screens} screens
+      </div>
+
+      <div className="relative mx-4 mt-3 aspect-[4/3] overflow-hidden rounded-2xl bg-black/30 ring-1 ring-white/20 shadow-2xl shadow-black/40 transition-transform duration-500 group-hover:scale-[1.03]">
+        <ProjectSlides images={screens} title={project.title} active={active} sizes="340px" eagerFirst containAll />
+        {total > 1 && (
+          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums bg-black/60 border border-white/20" aria-hidden>
+            <Images size={11} />
+            {active + 1} / {total}
           </span>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <span className={`inline-flex w-fit items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${meta.pill}`}>
+      <div className="px-4 pt-4 text-center">
+        <h4 className="font-display text-2xl font-bold leading-tight tracking-tight truncate">{project.title}</h4>
+        <Sparkle size={13} className="mx-auto my-1.5 fill-current text-white/80 transition-transform duration-500 group-hover:rotate-90" aria-hidden />
+        <p className="flex items-center justify-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white/85">
           <meta.icon size={13} />
           {project.discipline}
-        </span>
-        <h4 className="mt-2.5 font-display text-lg font-bold leading-snug text-gray-900 dark:text-white truncate">{project.title}</h4>
-        <p className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-gradient-brand line-clamp-1">{project.role}</p>
-        <p className="mt-2.5 flex-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400 line-clamp-3">{project.description}</p>
+        </p>
+      </div>
 
-        <div className="mt-3 flex flex-wrap gap-1.5 max-h-[26px] overflow-hidden">
+      {/* frosted info panel */}
+      <div className="m-2 mt-4 flex flex-1 flex-col rounded-3xl p-4 bg-white/10 border border-white/15">
+        <p className="text-xs font-semibold line-clamp-1">{project.role}</p>
+        <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-white/75 line-clamp-2">{project.description}</p>
+
+        <div className="mt-3 flex flex-wrap gap-1.5 max-h-[24px] overflow-hidden">
           {shownTags.map((tag) => (
-            <span key={tag} className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300">
+            <span key={tag} className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-white/10 border border-white/10 text-white/85">
               {tag}
             </span>
           ))}
-          {extraTags > 0 && (
-            <span className="px-2 py-0.5 rounded-md text-[11px] font-medium text-gray-400 dark:text-gray-500">+{extraTags}</span>
-          )}
+          {extraTags > 0 && <span className="px-1 py-0.5 text-[11px] font-medium text-white/60">+{extraTags}</span>}
         </div>
 
-        <div className="mt-4 flex items-center justify-between gap-3">
+        <div className="mt-3.5 flex items-center gap-2">
           {/* stretched button: the whole card is the click target */}
           <button
             type="button"
             tabIndex={tabIndex}
             onClick={onOpen}
             aria-label={`See the full ${project.title} project`}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-violet-600 dark:text-violet-400 after:absolute after:inset-0 after:content-[''] touch-manipulation"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 h-11 rounded-full text-sm font-bold bg-white text-gray-950 after:absolute after:inset-0 after:content-[''] touch-manipulation"
           >
             View project
-            <Expand size={14} className="transition-transform group-hover:scale-110" />
+            <Expand size={14} />
           </button>
           {hasRealLink(project) && (
-            <LiveLink project={project} tabIndex={tabIndex} className="relative z-10" size="w-9 h-9" iconSize={15} />
+            <LiveLink project={project} tabIndex={tabIndex} className="relative z-10 !border-white/25 !text-white !bg-white/10" size="w-11 h-11" iconSize={16} />
           )}
         </div>
       </div>

@@ -93,7 +93,7 @@ function LogoTile({
       style={vars}
       data-spotlight={state}
       className={`logo-tile group/tile flex items-center gap-3 h-14 md:h-16 pl-3 pr-5 md:pl-3.5 md:pr-6 rounded-2xl whitespace-nowrap select-none
-        bg-white dark:bg-white/[0.035] border border-black/10 dark:border-white/10 shadow-sm
+        card-glass
         transition-[opacity,filter,transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5
         ${state === "off" ? "opacity-25 grayscale" : ""} ${className}`}
     >

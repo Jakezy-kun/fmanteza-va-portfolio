@@ -53,6 +53,7 @@ export function ContactSection() {
   return (
     <section id="contact" className="relative py-20 md:py-28 px-4 bg-white dark:bg-gray-950 overflow-hidden">
       <div className="absolute inset-0 bg-mesh-bold opacity-60" aria-hidden />
+      <div className="absolute inset-0 bg-aurora" aria-hidden />
       <div className="relative max-w-6xl mx-auto">
         <SectionHeading
           eyebrow="Contact"
@@ -79,7 +80,7 @@ export function ContactSection() {
                 href={c.href}
                 target={c.href.startsWith("http") ? "_blank" : undefined}
                 rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="group flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-white/[0.04] border border-black/10 dark:border-white/10 shadow-md hover:shadow-xl active:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] touch-manipulation transition-all"
+                className="group card-glass glass card-spotlight relative flex items-center gap-4 p-4 rounded-2xl hover:shadow-xl active:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] touch-manipulation transition-all"
               >
                 <Magnetic strength={6}>
                 <span className={`w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br ${c.gradient} flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform`}>
@@ -98,7 +99,7 @@ export function ContactSection() {
               </a>
             ))}
 
-            <div className="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-white/[0.04] border border-black/10 dark:border-white/10">
+            <div className="card-glass glass flex items-center gap-4 p-4 rounded-2xl">
               <span className="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br from-rose-500 to-orange-500 flex items-center justify-center text-white shadow-lg">
                 <MapPin size={22} />
               </span>

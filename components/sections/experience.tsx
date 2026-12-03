@@ -53,6 +53,7 @@ export function ExperienceSection() {
   return (
     <section id="experience" className="relative py-20 md:py-28 px-4 bg-white dark:bg-gray-950 overflow-hidden">
       <div className="absolute inset-0 bg-mesh-bold opacity-50" aria-hidden />
+      <div className="absolute inset-0 bg-aurora" aria-hidden />
       <div className="relative max-w-4xl mx-auto">
         <SectionHeading
           eyebrow="Career"
@@ -83,7 +84,7 @@ export function ExperienceSection() {
                   </span>
                 </span>
 
-                <motion.div whileTap={{ scale: 0.98 }} className="group rounded-2xl p-6 md:p-7 bg-white dark:bg-white/[0.04] border border-black/10 dark:border-white/10 shadow-lg hover:shadow-2xl active:shadow-xl hover:-translate-y-1 active:translate-y-0 touch-manipulation transition-all overflow-hidden">
+                <motion.div whileTap={{ scale: 0.98 }} className="group card-glass glass card-spotlight relative rounded-3xl p-6 md:p-7 hover:shadow-2xl active:shadow-xl hover:-translate-y-1 active:translate-y-0 touch-manipulation transition-all overflow-hidden">
                   <span className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${exp.accent}`} aria-hidden />
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4">
                     <div>

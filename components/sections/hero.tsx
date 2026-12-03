@@ -1,21 +1,15 @@
 "use client"
 
 import { motion } from "framer-motion"
-import Image from "next/image"
 import { Mail, FolderGit2, ChevronDown, Sparkles, MapPin } from "lucide-react"
 import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons"
 import { Magnetic } from "@/components/ui/magnetic"
+import { ProfileCard } from "@/components/ui/profile-card"
 
 const stats = [
   { value: "6+", label: "Projects shipped" },
   { value: "8", label: "Tech domains" },
   { value: "2+", label: "Years building" },
-]
-
-const floatingChips = [
-  { label: "React • Next.js", className: "top-6 left-2 md:-left-10", delay: "0s" },
-  { label: "UI/UX • Figma", className: "bottom-16 right-2 md:-right-8", delay: "1.2s" },
-  { label: "Flutter • Firebase", className: "bottom-4 left-6 md:left-2", delay: "2.1s" },
 ]
 
 export function HeroSection() {
@@ -30,7 +24,6 @@ export function HeroSection() {
     >
       {/* Bold colorful backdrop */}
       <div className="absolute inset-0 bg-mesh-bold" aria-hidden />
-      <div className="absolute inset-0 bg-dot-grid opacity-60 [mask-image:radial-gradient(70%_60%_at_50%_40%,black,transparent)]" aria-hidden />
       <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-500/25 dark:bg-blue-600/25 blur-3xl animate-blob" aria-hidden />
       <div className="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-fuchsia-500/20 dark:bg-fuchsia-600/20 blur-3xl animate-blob" style={{ animationDelay: "2s" }} aria-hidden />
       <div className="absolute bottom-0 left-1/3 w-96 h-72 rounded-full bg-violet-500/20 dark:bg-violet-600/20 blur-3xl animate-blob" style={{ animationDelay: "4s" }} aria-hidden />
@@ -146,32 +139,7 @@ export function HeroSection() {
           transition={{ duration: 0.8, delay: 0.15 }}
           className="flex justify-center relative"
         >
-          <div className="relative">
-            <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-blue-600 via-violet-600 to-fuchsia-600 opacity-30 dark:opacity-40 blur-2xl" aria-hidden />
-            <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-[2rem] overflow-hidden border border-white/40 dark:border-white/15 shadow-2xl ring-glow-blue animate-float">
-              <Image
-                src="/profile-pic.jpg"
-                alt="Portrait of Ferdinand M. Manteza Jr."
-                fill
-                sizes="(max-width: 640px) 256px, (max-width: 768px) 288px, 320px"
-                className="object-cover"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-violet-900/30 via-transparent to-transparent" aria-hidden />
-            </div>
-
-            {floatingChips.map((chip) => (
-              <motion.span
-                key={chip.label}
-                style={{ animationDelay: chip.delay }}
-                whileTap={{ scale: 1.15, rotate: -3 }}
-                transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                className={`absolute ${chip.className} px-3 py-1.5 rounded-full text-xs font-semibold bg-white/85 dark:bg-gray-900/85 glass border border-black/10 dark:border-white/15 text-gray-800 dark:text-gray-100 shadow-lg animate-float whitespace-nowrap touch-manipulation cursor-pointer`}
-              >
-                {chip.label}
-              </motion.span>
-            ))}
-          </div>
+          <ProfileCard />
         </motion.div>
       </div>
 

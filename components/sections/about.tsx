@@ -85,7 +85,7 @@ const principles = [
 /* ---------- shared bits ---------- */
 
 const cardBase =
-  "group relative overflow-hidden rounded-3xl bg-white dark:bg-white/[0.035] border border-black/10 dark:border-white/10 shadow-lg hover:shadow-xl transition-all touch-manipulation"
+  "group card-glass glass card-spotlight relative overflow-hidden rounded-3xl hover:shadow-xl transition-all touch-manipulation"
 
 const reveal = (i = 0) => ({
   initial: { opacity: 0, y: 28 },
@@ -143,6 +143,7 @@ export function AboutSection() {
   return (
     <section id="about" className="relative py-20 md:py-28 px-4 bg-white dark:bg-gray-950 overflow-hidden">
       <div className="absolute inset-0 bg-mesh-bold opacity-60" aria-hidden />
+      <div className="absolute inset-0 bg-aurora" aria-hidden />
       <div className="relative max-w-6xl mx-auto">
         <SectionHeading
           eyebrow="About"
@@ -246,7 +247,7 @@ export function AboutSection() {
                 <motion.li
                   key={a.title + a.period}
                   whileTap={{ scale: 0.98 }}
-                  className="flex items-center gap-3.5 rounded-2xl p-2.5 pr-3.5 -mx-2.5 hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors"
+                  className="flex items-center gap-3.5 rounded-2xl p-2.5 pr-3.5 -mx-2.5 border border-black/5 dark:border-white/[0.07] bg-white/50 dark:bg-white/[0.03] hover:bg-white dark:hover:bg-white/[0.07] hover:translate-x-1 transition-all"
                 >
                   {/* fixed-width logo column: round seals and the wide GDG lockup line up */}
                   <span className="w-[76px] shrink-0 flex justify-center">
@@ -287,13 +288,14 @@ export function AboutSection() {
               className={`${cardBase} lg:col-span-4 p-6 md:p-7 hover:-translate-y-1`}
             >
               <span className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${p.accent}`} aria-hidden />
+              <p.icon className="absolute -bottom-6 -right-6 w-32 h-32 text-gray-900/[0.045] dark:text-white/[0.05] group-hover:-rotate-6 transition-transform duration-500" aria-hidden />
               <div className="flex items-center gap-3 mb-4">
                 <span className={`w-10 h-10 rounded-xl bg-gradient-to-br ${p.accent} flex items-center justify-center shadow-md group-hover:scale-110 group-hover:rotate-3 transition-transform`}>
                   <p.icon className="w-5 h-5 text-white" />
                 </span>
                 <h3 className="font-display text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">{p.label}</h3>
               </div>
-              <p className="font-display text-base md:text-[17px] font-medium leading-relaxed text-gray-800 dark:text-gray-100 text-balance">
+              <p className="relative font-display text-base md:text-[17px] font-medium leading-relaxed text-gray-800 dark:text-gray-100 text-balance">
                 {p.text}
               </p>
             </motion.article>

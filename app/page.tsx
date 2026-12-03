@@ -33,10 +33,10 @@ export default function Home() {
       <ContactSection />
 
       <footer className="relative overflow-hidden border-t border-black/10 dark:border-white/10 bg-gray-50 dark:bg-gray-950">
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-500 to-transparent" aria-hidden />
+        <div className="google-bar absolute inset-x-0 top-0 h-[3px]" aria-hidden />
         <div className="max-w-6xl mx-auto px-4 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
-            <span className="w-9 h-9 rounded-xl flex items-center justify-center font-sans font-bold text-sm text-white bg-gradient-to-br from-blue-600 via-violet-600 to-fuchsia-600 shadow-lg">
+            <span className="w-9 h-9 rounded-full flex items-center justify-center font-sans font-bold text-sm btn-primary">
               FM
             </span>
             <div className="text-left">
@@ -85,7 +85,7 @@ export default function Home() {
             <button
               onClick={scrollTop}
               aria-label="Back to top"
-              className="ml-2 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-600 shadow-lg shadow-violet-600/25 hover:shadow-violet-600/40 hover:-translate-y-px transition-all"
+              className="ml-2 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-semibold btn-primary"
             >
               <ArrowUp size={16} />
               Top

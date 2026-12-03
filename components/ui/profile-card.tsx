@@ -65,8 +65,8 @@ export function ProfileCard() {
         <div className={`${styles.layer} ${styles.fade}`} aria-hidden />
         <div className={`${styles.layer} ${styles.glare}`} aria-hidden />
 
-        <div className="absolute inset-x-4 bottom-4 z-[3] flex items-center gap-2.5 rounded-2xl border border-white/20 bg-[#080c20]/90 p-3 backdrop-blur-xl backdrop-saturate-150">
-          <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-white/30 bg-[#6a93e6]" aria-hidden>
+        <div className="absolute inset-x-4 bottom-4 z-[3] flex items-center gap-2.5 rounded-2xl border border-white/15 bg-[#202124]/92 p-3 backdrop-blur-xl backdrop-saturate-150">
+          <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-white/30 bg-[#8ab4f8]" aria-hidden>
             {/* head-and-shoulders crop of the same portrait */}
             <Image src={PORTRAIT} alt="" width={1000} height={1000} unoptimized loading="eager" className="absolute -left-[12px] top-0 w-[68px] max-w-none" />
           </span>
@@ -80,13 +80,13 @@ export function ProfileCard() {
               @Jakezy-kun
             </a>
             <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-200">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" aria-hidden />
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-green-300" aria-hidden />
               <span className="truncate">Available for work</span>
             </p>
           </div>
           <a
             href="#contact"
-            className="inline-flex min-h-[44px] shrink-0 items-center rounded-xl bg-white px-3.5 text-xs font-bold text-[#0a0f28] whitespace-nowrap hover:bg-[#dbe5ff] active:scale-95 touch-manipulation transition-all"
+            className="inline-flex min-h-[44px] shrink-0 items-center rounded-full bg-[#8ab4f8] px-3.5 text-xs font-bold text-[#202124] whitespace-nowrap hover:bg-[#aecbfa] active:scale-95 touch-manipulation transition-all"
           >
             Contact Me
           </a>

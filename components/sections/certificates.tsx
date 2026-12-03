@@ -114,7 +114,7 @@ export function CertificatesSection() {
           <div>
             <GroupHeader
               icon={Star}
-              gradient="from-amber-400 to-orange-500"
+              gradient="tone-yellow"
               title="Featured"
               count={visible.length}
               blurb={filtering ? "Matching certificates, newest first." : "Every certificate, newest first."}
@@ -131,7 +131,7 @@ export function CertificatesSection() {
                   type="button"
                   onClick={() => setCarouselPaused((p) => !p)}
                   aria-pressed={carouselPaused}
-                  className="marquee-toggle inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold text-gray-600 dark:text-gray-300 bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 hover:text-gray-900 dark:hover:text-white hover:border-violet-500/40 active:scale-95 touch-manipulation transition-all"
+                  className="marquee-toggle inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold text-gray-600 dark:text-gray-300 bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 hover:text-gray-900 dark:hover:text-white hover:border-blue-500/40 active:scale-95 touch-manipulation transition-all"
                 >
                   {carouselPaused ? <Play size={14} /> : <Pause size={14} />}
                   {carouselPaused ? "Resume carousel" : "Pause carousel"}
@@ -139,8 +139,8 @@ export function CertificatesSection() {
               )}
 
               <div className="flex items-center gap-3 text-sm">
-                <span className="w-8 h-8 shrink-0 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center">
-                  <Award size={15} className="text-white" />
+                <span className="w-8 h-8 shrink-0 rounded-lg tone-chip tone-yellow flex items-center justify-center">
+                  <Award size={15} />
                 </span>
                 <p className="text-gray-500 dark:text-gray-400">
                   <span className="font-semibold text-gray-900 dark:text-white">
@@ -185,8 +185,8 @@ function GroupHeader({
 }) {
   return (
     <div className="flex items-center gap-3 mb-5">
-      <span className={`w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br ${gradient} flex items-center justify-center shadow-md`}>
-        <Icon className="w-5 h-5 text-white" />
+      <span className={`w-10 h-10 shrink-0 rounded-xl tone-chip ${gradient} flex items-center justify-center`}>
+        <Icon className="w-5 h-5" />
       </span>
       <div className="min-w-0">
         <h3 className="font-display text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
@@ -208,20 +208,20 @@ function Tab({ label, count, selected, onClick }: { label: string; count: number
       onClick={onClick}
       aria-pressed={selected}
       className={`relative inline-flex items-center gap-1.5 min-h-[40px] px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap touch-manipulation transition-colors ${
-        selected ? "text-white" : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+        selected ? "text-blue-900 dark:text-blue-100" : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
       }`}
     >
       {selected && (
         <motion.span
           layoutId="cert-tab"
           transition={{ type: "spring", stiffness: 420, damping: 34 }}
-          className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-600 shadow-md shadow-violet-600/25"
+          className="absolute inset-0 rounded-full border chip-selected"
         />
       )}
       <span className="relative">{label}</span>
       <span
         className={`relative text-[10px] font-bold tabular-nums px-1.5 rounded-full ${
-          selected ? "bg-white/25 text-white" : "bg-black/5 dark:bg-white/10 text-gray-500 dark:text-gray-400"
+          selected ? "bg-blue-600/10 dark:bg-white/15" : "bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300"
         }`}
       >
         {count}
@@ -233,7 +233,7 @@ function Tab({ label, count, selected, onClick }: { label: string; count: number
 function Stat({ icon: Icon, value, label }: { icon: typeof Star; value: number; label: string }) {
   return (
     <li className="inline-flex items-center gap-2 px-4 py-2 rounded-full card-glass glass text-sm">
-      <Icon size={15} className="text-violet-500" aria-hidden />
+      <Icon size={15} className="text-blue-600 dark:text-blue-300" aria-hidden />
       <span className="font-display font-bold tabular-nums text-gray-900 dark:text-white">{value}</span>
       <span className="text-gray-500 dark:text-gray-400">{label}</span>
     </li>

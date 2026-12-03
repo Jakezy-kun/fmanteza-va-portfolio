@@ -13,7 +13,7 @@ interface ProjectCoverProps {
   title: string;
   year: string;
   featured: boolean;
-  /** Fallback gradient for the empty state (Tailwind from/via/to stops). */
+  /** Fallback colour for the empty state (a Tailwind background class). */
   accent?: string;
   /**
    * When true, `images[0]` is treated as the SVG title cover (fills the
@@ -24,7 +24,7 @@ interface ProjectCoverProps {
   titleSlide?: boolean;
 }
 
-const DEFAULT_ACCENT = "from-blue-600 via-violet-600 to-fuchsia-600";
+const DEFAULT_ACCENT = "bg-blue-700";
 
 /**
  * Project cover art — a fixed 16:9, fully responsive media area.
@@ -102,7 +102,7 @@ export function ProjectCover({
       }}
     >
       {total === 0 && (
-        <div className={`absolute inset-0 bg-gradient-to-br ${accent}`}>
+        <div className={`absolute inset-0 ${accent}`}>
           <div className="absolute inset-0 bg-dot-grid opacity-25" aria-hidden />
           <div className="absolute inset-0 flex items-center justify-center p-6">
             <span className="font-display text-xl font-bold text-center text-white/95 drop-shadow">
@@ -119,7 +119,7 @@ export function ProjectCover({
         {year}
       </span>
       {featured && (
-        <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-400 text-amber-950 shadow">
+        <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-300 text-gray-950 shadow">
           Featured
         </span>
       )}

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { useId } from "react";
 
-/** Animated gradient SVG beam divider — draws itself on scroll into view. */
+/** Animated four-colour SVG divider — draws itself on scroll into view. */
 export function SectionDivider({ flip = false }: { flip?: boolean }) {
   const gradId = useId().replace(/[^a-zA-Z0-9]/g, "");
   return (
@@ -15,11 +15,12 @@ export function SectionDivider({ flip = false }: { flip?: boolean }) {
       >
         <defs>
           <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#2563EB" stopOpacity="0" />
-            <stop offset="35%" stopColor="#2563EB" stopOpacity="0.9" />
-            <stop offset="55%" stopColor="#7C3AED" stopOpacity="0.9" />
-            <stop offset="75%" stopColor="#D946EF" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#D946EF" stopOpacity="0" />
+            <stop offset="0%" stopColor="#4285F4" stopOpacity="0" />
+            <stop offset="20%" stopColor="#4285F4" stopOpacity="0.8" />
+            <stop offset="42%" stopColor="#EA4335" stopOpacity="0.8" />
+            <stop offset="62%" stopColor="#FBBC04" stopOpacity="0.8" />
+            <stop offset="82%" stopColor="#34A853" stopOpacity="0.8" />
+            <stop offset="100%" stopColor="#34A853" stopOpacity="0" />
           </linearGradient>
         </defs>
         <motion.path
@@ -37,7 +38,7 @@ export function SectionDivider({ flip = false }: { flip?: boolean }) {
           cx="600"
           cy="40"
           r="4"
-          fill="#A78BFA"
+          fill="#4285F4"
           initial={{ scale: 0, opacity: 0 }}
           whileInView={{ scale: 1, opacity: 1 }}
           viewport={{ once: true }}

@@ -17,9 +17,13 @@ export function SectionHeading({ eyebrow, title, highlight, description }: Secti
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.6 }}
         transition={{ duration: 0.5 }}
-        className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-gradient-to-r from-blue-600/10 via-violet-600/10 to-fuchsia-600/10 dark:from-blue-500/15 dark:via-violet-500/15 dark:to-fuchsia-500/15 border border-blue-500/25 dark:border-white/10 text-blue-700 dark:text-blue-300"
+        className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-white dark:bg-white/5 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-200"
       >
-        <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-blue-500 via-violet-500 to-fuchsia-500" />
+        <span className="flex gap-1" aria-hidden>
+          {["#4285f4", "#ea4335", "#fbbc04", "#34a853"].map((colour) => (
+            <span key={colour} className="w-1.5 h-1.5 rounded-full" style={{ background: colour }} />
+          ))}
+        </span>
         {eyebrow}
       </motion.span>
       <motion.h2
@@ -31,7 +35,7 @@ export function SectionHeading({ eyebrow, title, highlight, description }: Secti
       >
         {title}{" "}
         {highlight && (
-          <span className="text-gradient-brand">{highlight}</span>
+          <span className="text-brand">{highlight}</span>
         )}
       </motion.h2>
       {description && (

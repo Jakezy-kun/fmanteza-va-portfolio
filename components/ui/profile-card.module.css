@@ -11,7 +11,7 @@
   --py: 40%;
   --rx: 0deg;
   --ry: 0deg;
-  --ink: #060a1c;
+  --ink: #202124;
   position: relative;
   width: 100%;
   max-width: 360px;
@@ -24,14 +24,13 @@
   inset: -6%;
   border-radius: 48px;
   filter: blur(44px);
-  opacity: 0.5;
-  background:
-    radial-gradient(circle at var(--px) var(--py), #5b8def 0%, transparent 55%),
-    linear-gradient(145deg, rgb(37 99 235 / 0.6), rgb(124 58 237 / 0.45));
+  opacity: 0.28;
+  /* the four Google colours as a soft halo */
+  background: conic-gradient(from 200deg at var(--px) var(--py), #4285f4, #ea4335, #fbbc04, #34a853, #4285f4);
   transition: opacity 0.4s;
 }
 .wrap[data-active="true"] .glow {
-  opacity: 0.8;
+  opacity: 0.45;
 }
 
 .card {
@@ -43,7 +42,7 @@
   border-radius: 30px;
   border: 1px solid rgb(255 255 255 / 0.16);
   background: var(--ink);
-  box-shadow: 0 24px 60px -24px rgb(10 5 30 / 0.85);
+  box-shadow: 0 16px 40px -20px rgb(32 33 36 / 0.7);
   transform: rotateX(var(--rx)) rotateY(var(--ry));
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -61,10 +60,10 @@
 .base {
   background: radial-gradient(
     ellipse 84% 54% at 50% 43%,
-    #9cc2ff 0%,
-    #6a93e6 30%,
-    #31499c 58%,
-    #131d4a 80%,
+    #aecbfa 0%,
+    #669df6 30%,
+    #185abc 58%,
+    #1b2f55 80%,
     var(--ink) 100%
   );
 }
@@ -72,33 +71,33 @@
 /* drifting iridescent sheen, behind the portrait so skin tones stay true */
 .holo {
   mix-blend-mode: color-dodge;
-  opacity: 0.2;
+  opacity: 0.12;
   background-image:
-    repeating-linear-gradient(115deg, transparent 0%, rgb(255 255 255 / 0.25) 6%, transparent 12%),
-    repeating-linear-gradient(0deg, #1d4ed8 0%, #6d28d9 8%, #a21caf 16%, #0891b2 24%, #1d4ed8 32%);
+    repeating-linear-gradient(115deg, transparent 0%, rgb(255 255 255 / 0.2) 6%, transparent 12%),
+    repeating-linear-gradient(0deg, #1a73e8 0%, #d93025 8%, #f9ab00 16%, #188038 24%, #1a73e8 32%);
   background-size: 220% 220%, 100% 280%;
   background-position: var(--px) var(--py), 0 var(--py);
   animation: drift 16s ease-in-out infinite alternate;
 }
 @keyframes drift {
   from {
-    filter: hue-rotate(-18deg) brightness(0.75) saturate(0.8);
+    filter: brightness(0.75);
   }
   to {
-    filter: hue-rotate(22deg) brightness(0.95) saturate(1.05);
+    filter: brightness(0.95);
   }
 }
 
 /* keeps the area behind the name dark, whatever the sheen is doing */
 .scrim {
-  background: linear-gradient(180deg, var(--ink) 0%, rgb(6 10 28 / 0.92) 21%, transparent 28%);
+  background: linear-gradient(180deg, var(--ink) 0%, rgb(32 33 36 / 0.92) 21%, transparent 28%);
 }
 
 .glare {
   z-index: 2;
   mix-blend-mode: overlay;
   opacity: 0.18;
-  background: radial-gradient(circle at var(--px) var(--py), rgb(214 228 255 / 0.9), transparent 55%);
+  background: radial-gradient(circle at var(--px) var(--py), rgb(232 240 254 / 0.9), transparent 55%);
   transition: opacity 0.4s;
 }
 .wrap[data-active="true"] .glare {
@@ -115,7 +114,7 @@
   font-size: 9.6cqw;
   line-height: 1.15;
   white-space: nowrap;
-  background: linear-gradient(180deg, #fff 35%, #cfdcff);
+  background: linear-gradient(180deg, #fff 35%, #d2e3fc);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -124,7 +123,7 @@
   margin-top: 0.15rem;
   font-size: 4.1cqw;
   font-weight: 600;
-  color: #dbe5ff;
+  color: #e8f0fe;
 }
 
 /* cut-out portrait rising from the bottom edge (the card clips the shoulders) */
@@ -137,14 +136,14 @@
   height: auto;
   max-width: none;
   /* cool rim light separates the blue gown from the navy edges */
-  filter: drop-shadow(0 0 14px rgb(156 194 255 / 0.55));
+  filter: drop-shadow(0 0 14px rgb(174 203 250 / 0.5));
   user-select: none;
 }
 
 /* grounds the portrait where it meets the bottom edge */
 .fade {
   z-index: 1;
-  background: linear-gradient(to top, rgb(6 10 28 / 0.75), transparent 18%);
+  background: linear-gradient(to top, rgb(32 33 36 / 0.75), transparent 18%);
 }
 
 @media (prefers-reduced-motion: reduce) {

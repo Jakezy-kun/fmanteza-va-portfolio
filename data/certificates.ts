@@ -32,8 +32,8 @@ export const CERTIFICATE_CATEGORIES: CategoryInfo[] = [
     short: "Courses",
     blurb: "Online courses and professional certifications.",
     icon: BadgeCheck,
-    gradient: "from-blue-500 to-cyan-400",
-    chip: "bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/25",
+    gradient: "tone-blue",
+    chip: "tone-chip tone-blue",
   },
   {
     id: "events",
@@ -41,8 +41,8 @@ export const CERTIFICATE_CATEGORIES: CategoryInfo[] = [
     short: "Events",
     blurb: "Tech talks, meetups, conferences and research symposiums.",
     icon: Mic,
-    gradient: "from-violet-500 to-fuchsia-500",
-    chip: "bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/25",
+    gradient: "tone-red",
+    chip: "tone-chip tone-red",
   },
   {
     id: "workshops",
@@ -50,8 +50,8 @@ export const CERTIFICATE_CATEGORIES: CategoryInfo[] = [
     short: "Workshops",
     blurb: "Hands-on trainings, workshops and info sessions.",
     icon: Presentation,
-    gradient: "from-emerald-500 to-teal-400",
-    chip: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25",
+    gradient: "tone-green",
+    chip: "tone-chip tone-green",
   },
   {
     id: "competitions",
@@ -59,8 +59,8 @@ export const CERTIFICATE_CATEGORIES: CategoryInfo[] = [
     short: "Awards",
     blurb: "Hackathons, contests and recognitions.",
     icon: Trophy,
-    gradient: "from-amber-500 to-orange-500",
-    chip: "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25",
+    gradient: "tone-yellow",
+    chip: "tone-chip tone-yellow",
   },
   {
     id: "leadership",
@@ -68,8 +68,8 @@ export const CERTIFICATE_CATEGORIES: CategoryInfo[] = [
     short: "Leadership",
     blurb: "Organization roles and volunteer work.",
     icon: HeartHandshake,
-    gradient: "from-rose-500 to-pink-500",
-    chip: "bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/25",
+    gradient: "tone-grey",
+    chip: "tone-chip tone-grey",
   },
 ]
 

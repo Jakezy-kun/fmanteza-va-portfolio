@@ -140,7 +140,7 @@ export function CertificateLightbox({ items, index, onIndex, onClose }: Certific
         >
           <div className="flex items-center justify-between gap-3 mb-3">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/10 border border-white/15">
-              <span className={`w-1.5 h-1.5 rounded-full bg-gradient-to-r ${cat.gradient}`} />
+              <span className={`w-1.5 h-1.5 rounded-full tone-bar ${cat.gradient}`} />
               {cat.short}
             </span>
             {many && (

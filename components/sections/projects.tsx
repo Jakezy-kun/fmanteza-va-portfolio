@@ -30,31 +30,13 @@ import { SearchField, ResultsBar, EmptyState } from "@/components/ui/browse-cont
 
 type Discipline = "Full Stack" | "Frontend" | "Mobile Dev" | "Game Dev" | "UI/UX Design" | "QA"
 
-const DISCIPLINE_META: Record<Discipline, { icon: AppIcon; pill: string }> = {
-  "Full Stack": {
-    icon: Layers,
-    pill: "bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/25",
-  },
-  Frontend: {
-    icon: MonitorSmartphone,
-    pill: "bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25",
-  },
-  "Mobile Dev": {
-    icon: Smartphone,
-    pill: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25",
-  },
-  "Game Dev": {
-    icon: Gamepad2,
-    pill: "bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/25",
-  },
-  "UI/UX Design": {
-    icon: PenTool,
-    pill: "bg-fuchsia-500/10 text-fuchsia-700 dark:text-fuchsia-300 border-fuchsia-500/25",
-  },
-  QA: {
-    icon: ShieldCheck,
-    pill: "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25",
-  },
+const DISCIPLINE_META: Record<Discipline, { icon: AppIcon; tone: string }> = {
+  "Full Stack": { icon: Layers, tone: "tone-blue" },
+  Frontend: { icon: MonitorSmartphone, tone: "tone-blue" },
+  "Mobile Dev": { icon: Smartphone, tone: "tone-green" },
+  "Game Dev": { icon: Gamepad2, tone: "tone-yellow" },
+  "UI/UX Design": { icon: PenTool, tone: "tone-red" },
+  QA: { icon: ShieldCheck, tone: "tone-yellow" },
 }
 
 const filters = ["All", "Full Stack", "Frontend", "Mobile Dev", "Game Dev", "UI/UX Design", "QA"] as const
@@ -81,7 +63,7 @@ interface Project {
   // 1. Drop .jpg/.png files into public/projects/ (e.g. public/projects/palitab/shot-1.jpg)
   // 2. List them here. 1 photo = static cover. 2+ photos = auto-playing
   //    carousel (crossfades every 3s, with dots + arrows + pause on hover).
-  //    Leave empty [] to show a branded gradient cover instead.
+  //    Leave empty [] to show a plain colour cover instead.
   images: string[]
   // featured: adds the amber "Featured" badge. Every project below shows up in
   // the looping Featured carousel regardless of this flag.
@@ -92,12 +74,10 @@ interface Project {
   url?: string
   // highlight marks a card with the featured badge AND an accent ring
   highlight?: boolean
-  // titleSlide: prepends a gradient title card as slide 1 and shows the
+  // titleSlide: prepends a title card as slide 1 and shows the
   // screenshots in full (uncropped) over a blurred backdrop. Turn on for
   // cards whose `images` are real screenshots (mixed aspect ratios).
-  // `accent` overrides the title-card gradient (Tailwind from/via/to stops).
   titleSlide?: boolean
-  accent?: string
 }
 
 // TO ADD A PROJECT: add one entry to this array (newest first reads best).
@@ -129,7 +109,6 @@ const projects: Project[] = [
     featured: true,
     url: "https://project-scrollq-learning-game-902.magicpatterns.app",
     titleSlide: true,
-    accent: "from-indigo-950 via-violet-900 to-rose-600",
   },
   {
     title: "Socorra",
@@ -148,7 +127,6 @@ const projects: Project[] = [
     url: "https://frontend-production-3738.up.railway.app/",
     highlight: true,
     titleSlide: true,
-    accent: "from-teal-600 via-cyan-600 to-blue-600",
   },
   {
     title: "PrimeraAI",
@@ -171,7 +149,6 @@ const projects: Project[] = [
     url: "https://primeraai-production.up.railway.app/",
     highlight: true,
     titleSlide: true,
-    accent: "from-indigo-600 via-violet-600 to-fuchsia-600",
   },
   {
     title: "PawPedia",
@@ -196,7 +173,6 @@ const projects: Project[] = [
     url: "https://c9bbb87b-4a82-4cde-b812-888ccfafbfce-render.magicpatterns.app/",
     highlight: true,
     titleSlide: true,
-    accent: "from-amber-500 via-orange-500 to-amber-600",
   },
   {
     title: "Lamdag LMS",
@@ -214,7 +190,6 @@ const projects: Project[] = [
     featured: false,
     url: "#",
     titleSlide: true,
-    accent: "from-emerald-600 via-teal-600 to-cyan-600",
   },
   {
     title: "RecallLab",
@@ -232,7 +207,6 @@ const projects: Project[] = [
     featured: false,
     url: "#",
     titleSlide: true,
-    accent: "from-teal-700 via-teal-600 to-teal-500",
   },
   {
     title: "LuminaMind",
@@ -252,7 +226,6 @@ const projects: Project[] = [
     featured: false,
     url: "#",
     titleSlide: true,
-    accent: "from-indigo-800 via-violet-700 to-pink-600",
   },
   {
     title: "Grind Set",
@@ -271,7 +244,6 @@ const projects: Project[] = [
     featured: false,
     url: "#",
     titleSlide: true,
-    accent: "from-orange-600 via-amber-500 to-rose-500",
   },
   {
     title: "Chronolist",
@@ -291,7 +263,6 @@ const projects: Project[] = [
     featured: false,
     url: "#",
     titleSlide: true,
-    accent: "from-sky-600 via-blue-600 to-indigo-600",
   },
   {
     title: "Pallitab",
@@ -312,7 +283,6 @@ const projects: Project[] = [
     featured: true,
     url: "#",
     titleSlide: true,
-    accent: "from-violet-600 via-fuchsia-600 to-rose-500",
   },
   {
     title: "EfficiAdmin / OSAD Hub",
@@ -331,7 +301,6 @@ const projects: Project[] = [
     featured: false,
     url: "#",
     titleSlide: true,
-    accent: "from-red-700 via-red-600 to-rose-500",
   },
   {
     title: "CLINI-GUIDE",
@@ -351,7 +320,6 @@ const projects: Project[] = [
     featured: false,
     url: "#",
     titleSlide: true,
-    accent: "from-blue-600 via-cyan-600 to-emerald-600",
   },
   {
     title: "ByteBack",
@@ -383,7 +351,6 @@ const projects: Project[] = [
     featured: false,
     url: "#",
     titleSlide: true,
-    accent: "from-emerald-600 via-green-600 to-teal-500",
   },
   {
     title: "Hotel Management",
@@ -461,14 +428,14 @@ export function ProjectsSection() {
                 transition={{ type: "spring", stiffness: 500, damping: 22 }}
                 className={`snap-start shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-all border min-h-[44px] touch-manipulation active:scale-95 ${
                   active === f
-                    ? "text-white bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-600 border-transparent shadow-lg shadow-violet-600/30"
-                    : "bg-white dark:bg-white/5 text-gray-600 dark:text-gray-300 border-black/10 dark:border-white/10 hover:border-violet-500/40 active:border-violet-500/60"
+                    ? "chip-selected"
+                    : "bg-white dark:bg-white/5 text-gray-600 dark:text-gray-300 border-black/10 dark:border-white/10 hover:border-blue-500/40 active:border-blue-500/60"
                 }`}
               >
                 {f}
                 <span
                   className={`text-[11px] font-bold tabular-nums px-1.5 rounded-full ${
-                    active === f ? "bg-white/25 text-white" : "bg-black/5 dark:bg-white/10 text-gray-500 dark:text-gray-400"
+                    active === f ? "bg-blue-600/10 dark:bg-white/15" : "bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300"
                   }`}
                 >
                   {projects.filter((p) => matchesFilter(p, f)).length}
@@ -493,7 +460,7 @@ export function ProjectsSection() {
 
         <p className="text-center mt-10 text-sm text-gray-500 dark:text-gray-400">
           Want the full story behind a build?{" "}
-          <a href="#contact" className="font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+          <a href="#contact" className="font-semibold text-blue-700 dark:text-blue-300 hover:underline">
             Let&apos;s talk →
           </a>
         </p>
@@ -626,7 +593,7 @@ function ProjectFullCard({ project }: { project: Project }) {
     <article
       className={`flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-gray-950 border shadow-2xl shadow-black/50 ${
         project.highlight
-          ? "border-violet-400/70 dark:border-violet-400/40 ring-2 ring-violet-500/40 dark:ring-violet-400/30"
+          ? "border-blue-500 dark:border-blue-300/60 ring-2 ring-blue-500/30"
           : "border-black/10 dark:border-white/10"
       }`}
     >
@@ -636,12 +603,11 @@ function ProjectFullCard({ project }: { project: Project }) {
         title={project.title}
         year={project.year}
         featured={project.featured}
-        accent={project.accent}
         titleSlide={project.titleSlide}
       />
 
       <div className="flex flex-col p-5 md:p-6">
-        <span className={`inline-flex w-fit items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${meta.pill}`}>
+        <span className={`inline-flex w-fit items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border tone-chip ${meta.tone}`}>
           <meta.icon size={13} />
           {project.discipline}
         </span>
@@ -651,7 +617,7 @@ function ProjectFullCard({ project }: { project: Project }) {
           </h3>
           {hasRealLink(project) && <LiveLink project={project} className="-mt-1" />}
         </div>
-        <p className="mt-1 text-xs font-bold uppercase tracking-wider text-gradient-brand">{project.role}</p>
+        <p className="mt-1 text-xs font-bold uppercase tracking-wider text-brand">{project.role}</p>
         <p className="mt-3 text-sm md:text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">{project.description}</p>
 
         <div className="mt-4 flex flex-wrap gap-1.5">
@@ -732,7 +698,7 @@ function FeaturedProjects({
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-pressed={paused}
-            className="marquee-toggle inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold text-gray-600 dark:text-gray-300 bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 hover:text-gray-900 dark:hover:text-white hover:border-violet-500/40 active:scale-95 touch-manipulation transition-all"
+            className="marquee-toggle inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-full text-xs font-semibold text-gray-600 dark:text-gray-300 bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 hover:text-gray-900 dark:hover:text-white hover:border-blue-500/40 active:scale-95 touch-manipulation transition-all"
           >
             {paused ? <Play size={14} /> : <Pause size={14} />}
             {paused ? "Resume carousel" : "Pause carousel"}
@@ -740,8 +706,8 @@ function FeaturedProjects({
         )}
 
         <div className="flex items-center gap-3 text-sm">
-          <span className="w-8 h-8 shrink-0 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center">
-            <Rocket size={15} className="text-white" />
+          <span className="w-8 h-8 shrink-0 rounded-lg tone-chip tone-yellow flex items-center justify-center">
+            <Rocket size={15} />
           </span>
           <p className="text-gray-500 dark:text-gray-400">
             <span className="font-semibold text-gray-900 dark:text-white">{items.length} {items.length === 1 ? "project" : "projects"}</span> · tap a card for the full story
@@ -753,8 +719,9 @@ function FeaturedProjects({
 }
 
 /**
- * Poster card for the looping Featured row: portrait, tinted with the project's
- * own accent, centred title. The whole card opens the full project viewer.
+ * Poster card for the looping Featured row: portrait, with a tinted header in
+ * the discipline's colour and a centred title. The whole card opens the full
+ * project viewer.
  */
 function ProjectTile({
   project,
@@ -776,55 +743,52 @@ function ProjectTile({
   const shownTags = project.tags.slice(0, 3)
   const extraTags = project.tags.length - shownTags.length
   const tabIndex = duplicate ? -1 : undefined
-  const accent = project.accent ?? "from-blue-600 via-violet-600 to-fuchsia-600"
 
   return (
-    <article className="group relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] bg-gray-950 text-white border border-white/10 shadow-lg hover:shadow-2xl hover:-translate-y-1.5 select-none transition-[transform,box-shadow] duration-300">
-      {/* full-bleed accent, darkened towards the text for contrast */}
-      <div className={`absolute inset-0 -z-10 bg-gradient-to-br ${accent}`} aria-hidden />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-gray-950/25 via-gray-950/55 to-gray-950/90" aria-hidden />
+    <article className={`${meta.tone} group relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 hover:shadow-xl hover:-translate-y-1.5 select-none transition-[transform,box-shadow] duration-300`}>
+      {/* tinted header */}
+      <div className="m-2 rounded-3xl pb-4 bg-(--tone-bg)">
+        <div className="flex min-h-[2.5rem] items-center justify-between gap-2 px-3 pt-3">
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-bold tabular-nums bg-white dark:bg-gray-950 text-gray-700 dark:text-gray-200">{project.year}</span>
+          {project.featured && (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-300 text-gray-950">
+              <Star size={11} className="fill-current" />
+              Featured
+            </span>
+          )}
+        </div>
 
-      <div className="flex min-h-[2.75rem] items-center justify-between gap-2 px-4 pt-4">
-        <span className="px-2.5 py-1 rounded-full text-[11px] font-bold tabular-nums bg-black/40 border border-white/20">{project.year}</span>
-        {project.featured && (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-amber-950 shadow-md">
-            <Star size={11} className="fill-current" />
-            Featured
-          </span>
-        )}
+        <div className="relative mx-3 mt-3 aspect-[4/3] overflow-hidden rounded-2xl bg-white dark:bg-gray-950 shadow-sm transition-transform duration-500 group-hover:scale-[1.02]">
+          <ProjectSlides images={screens} title={project.title} active={active} sizes="340px" eagerFirst containAll />
+          {total > 1 && (
+            <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums bg-black/65 text-white" aria-hidden>
+              <Images size={11} />
+              {active + 1} / {total}
+            </span>
+          )}
+        </div>
+
+        <div className="px-3 pt-4 text-center">
+          <h4 className="font-display text-2xl font-bold leading-tight tracking-tight truncate text-gray-900 dark:text-white">{project.title}</h4>
+          <Sparkle size={13} className="mx-auto my-1.5 text-(--tone) transition-transform duration-500 group-hover:rotate-90" aria-hidden />
+          <p className="flex items-center justify-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-(--tone-on)">
+            <meta.icon size={13} />
+            {project.discipline}
+          </p>
+        </div>
       </div>
 
-      <div className="relative mx-4 mt-3 aspect-[4/3] overflow-hidden rounded-2xl bg-black/30 ring-1 ring-white/20 shadow-2xl shadow-black/40 transition-transform duration-500 group-hover:scale-[1.03]">
-        <ProjectSlides images={screens} title={project.title} active={active} sizes="340px" eagerFirst containAll />
-        {total > 1 && (
-          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums bg-black/60 border border-white/20" aria-hidden>
-            <Images size={11} />
-            {active + 1} / {total}
-          </span>
-        )}
-      </div>
-
-      <div className="px-4 pt-4 text-center">
-        <h4 className="font-display text-2xl font-bold leading-tight tracking-tight truncate">{project.title}</h4>
-        <Sparkle size={13} className="mx-auto my-1.5 fill-current text-white/80 transition-transform duration-500 group-hover:rotate-90" aria-hidden />
-        <p className="flex items-center justify-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white/85">
-          <meta.icon size={13} />
-          {project.discipline}
-        </p>
-      </div>
-
-      {/* frosted info panel */}
-      <div className="m-2 mt-4 flex flex-1 flex-col rounded-3xl p-4 bg-white/10 border border-white/15">
-        <p className="text-xs font-semibold line-clamp-1">{project.role}</p>
-        <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-white/75 line-clamp-2">{project.description}</p>
+      <div className="flex flex-1 flex-col px-5 pt-2 pb-4">
+        <p className="text-xs font-semibold text-gray-900 dark:text-gray-100 line-clamp-1">{project.role}</p>
+        <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-gray-600 dark:text-gray-400 line-clamp-2">{project.description}</p>
 
         <div className="mt-3 flex flex-wrap gap-1.5 max-h-[24px] overflow-hidden">
           {shownTags.map((tag) => (
-            <span key={tag} className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-white/10 border border-white/10 text-white/85">
+            <span key={tag} className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 dark:bg-white/[0.07] text-gray-700 dark:text-gray-300">
               {tag}
             </span>
           ))}
-          {extraTags > 0 && <span className="px-1 py-0.5 text-[11px] font-medium text-white/60">+{extraTags}</span>}
+          {extraTags > 0 && <span className="px-1 py-0.5 text-[11px] font-medium text-gray-500 dark:text-gray-400">+{extraTags}</span>}
         </div>
 
         <div className="mt-3.5 flex items-center gap-2">
@@ -834,14 +798,12 @@ function ProjectTile({
             tabIndex={tabIndex}
             onClick={onOpen}
             aria-label={`See the full ${project.title} project`}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 h-11 rounded-full text-sm font-bold bg-white text-gray-950 after:absolute after:inset-0 after:content-[''] touch-manipulation"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 h-11 rounded-full text-sm font-bold btn-primary after:absolute after:inset-0 after:content-[''] touch-manipulation"
           >
             View project
             <Expand size={14} />
           </button>
-          {hasRealLink(project) && (
-            <LiveLink project={project} tabIndex={tabIndex} className="relative z-10 !border-white/25 !text-white !bg-white/10" size="w-11 h-11" iconSize={16} />
-          )}
+          {hasRealLink(project) && <LiveLink project={project} tabIndex={tabIndex} className="relative z-10" size="w-11 h-11" iconSize={16} />}
         </div>
       </div>
     </article>
@@ -878,7 +840,7 @@ function LiveLink({
       tabIndex={tabIndex}
       aria-label={`Open the live ${project.title} site in a new tab`}
       title="View live site"
-      className={`${hasRealLink(project) ? "link-breathe " : ""}shrink-0 inline-flex items-center justify-center ${size} rounded-full border border-black/10 dark:border-white/15 bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 hover:text-white hover:bg-gradient-to-r hover:from-blue-600 hover:via-violet-600 hover:to-fuchsia-600 hover:border-transparent active:scale-90 transition-all touch-manipulation ${className}`}
+      className={`${hasRealLink(project) ? "link-breathe " : ""}shrink-0 inline-flex items-center justify-center ${size} rounded-full border border-black/10 dark:border-white/15 bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 hover:text-white hover:bg-blue-600 dark:hover:bg-blue-300 dark:hover:text-gray-950 hover:border-transparent active:scale-90 transition-all touch-manipulation ${className}`}
     >
       <ExternalLink size={iconSize} />
     </a>

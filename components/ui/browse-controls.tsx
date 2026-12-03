@@ -25,7 +25,7 @@ export function SearchField({
       <Search
         size={16}
         aria-hidden
-        className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500"
+        className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400"
       />
       <input
         type="search"
@@ -33,7 +33,7 @@ export function SearchField({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={label}
-        className="w-full min-h-[44px] pl-10 pr-11 rounded-full text-sm bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:border-violet-500/60 transition-colors [&::-webkit-search-cancel-button]:appearance-none"
+        className="w-full min-h-[44px] pl-10 pr-11 rounded-full text-sm bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:border-blue-500 transition-colors [&::-webkit-search-cancel-button]:appearance-none"
       />
       {value && (
         <button
@@ -72,7 +72,7 @@ export function ResultsBar({
         <button
           type="button"
           onClick={onReset}
-          className="font-semibold text-violet-600 dark:text-violet-400 hover:underline min-h-[36px] px-1 touch-manipulation"
+          className="font-semibold text-blue-700 dark:text-blue-300 hover:underline min-h-[36px] px-1 touch-manipulation"
         >
           Clear filters
         </button>
@@ -92,7 +92,7 @@ export function EmptyState({ noun, onReset }: { noun: string; onReset: () => voi
       <button
         type="button"
         onClick={onReset}
-        className="mt-1 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-600 shadow-lg shadow-violet-600/25 touch-manipulation"
+        className="mt-1 px-5 py-2.5 rounded-full text-sm font-semibold btn-primary touch-manipulation"
       >
         Clear filters
       </button>

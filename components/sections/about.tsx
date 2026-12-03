@@ -66,19 +66,19 @@ const principles = [
     icon: Target,
     label: "Mission",
     text: "Build practical tech that improves learning and admin workflows.",
-    accent: "from-violet-500 to-fuchsia-500",
+    accent: "tone-red",
   },
   {
     icon: Telescope,
     label: "Vision",
     text: "Bridge technology and education through user-centered design.",
-    accent: "from-blue-500 to-cyan-400",
+    accent: "tone-blue",
   },
   {
     icon: Lightbulb,
     label: "Goals & Motivation",
     text: "Driven by organizational productivity and accountability tools — continually honing full-stack and product-design skills to deliver high-impact digital experiences.",
-    accent: "from-emerald-500 to-teal-400",
+    accent: "tone-green",
   },
 ]
 
@@ -126,12 +126,12 @@ function SealCoin({
 function CardHeader({ icon: Icon, title, accent, aside }: { icon: AppIcon; title: string; accent: string; aside?: string }) {
   return (
     <div className="flex items-center gap-3 mb-6">
-      <span className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${accent} flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform`}>
-        <Icon className="w-5 h-5 text-white" />
+      <span className={`w-11 h-11 rounded-2xl tone-chip ${accent} flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 transition-transform`}>
+        <Icon className="w-5 h-5" />
       </span>
       <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white">{title}</h3>
       {aside && (
-        <span className="ml-auto text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">{aside}</span>
+        <span className="ml-auto text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">{aside}</span>
       )}
     </div>
   )
@@ -157,7 +157,7 @@ export function AboutSection() {
           className="mb-10 flex flex-col md:flex-row items-center justify-center gap-3 text-center"
         >
           <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-200">
-            <MapPin size={15} className="text-rose-500" />
+            <MapPin size={15} className="text-red-600 dark:text-red-300" />
             Calinan, Davao City, Philippines
           </span>
           <span className="text-sm text-gray-500 dark:text-gray-400 max-w-xl">
@@ -167,10 +167,10 @@ export function AboutSection() {
 
         <div className="grid lg:grid-cols-12 gap-5 md:gap-6">
           {/* ---------- Education: timeline with school seals ---------- */}
-          <motion.article {...reveal(0)} className={`${cardBase} lg:col-span-6 p-6 md:p-8 hover:shadow-blue-500/20`}>
-            <span className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-blue-500 to-cyan-400" aria-hidden />
-            <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-blue-500/10 blur-3xl" aria-hidden />
-            <CardHeader icon={GraduationCap} title="Education" accent="from-blue-500 to-cyan-400" />
+          <motion.article {...reveal(0)} className={`${cardBase} lg:col-span-6 p-6 md:p-8 hover:shadow-lg`}>
+            <span className="absolute top-0 inset-x-0 h-1 tone-bar tone-blue" aria-hidden />
+            <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-blue-500/[0.06] blur-3xl" aria-hidden />
+            <CardHeader icon={GraduationCap} title="Education" accent="tone-blue" />
 
             <ol className="relative">
               {education.map((ed, i) => {
@@ -180,7 +180,7 @@ export function AboutSection() {
                     {/* rail, centred under the seal column */}
                     {!last && (
                       <span
-                        className="absolute left-9 top-[88px] bottom-3 w-px bg-gradient-to-b from-blue-500/60 via-blue-500/20 to-black/10 dark:to-white/10"
+                        className="absolute left-9 top-[88px] bottom-3 w-px bg-gray-300 dark:bg-gray-700"
                         aria-hidden
                       />
                     )}
@@ -206,7 +206,7 @@ export function AboutSection() {
                           className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums border ${
                             ed.current
                               ? "bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/25"
-                              : "bg-black/[0.04] dark:bg-white/[0.06] text-gray-600 dark:text-gray-400 border-black/10 dark:border-white/10"
+                              : "bg-black/[0.04] dark:bg-white/[0.06] text-gray-600 dark:text-gray-300 border-black/10 dark:border-white/10"
                           }`}
                         >
                           {ed.current && (
@@ -223,7 +223,7 @@ export function AboutSection() {
                         {ed.school}
                       </h4>
                       {ed.college && (
-                        <p className="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400 mt-0.5">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300 mt-0.5">
                           {ed.college}
                         </p>
                       )}
@@ -237,10 +237,10 @@ export function AboutSection() {
           </motion.article>
 
           {/* ---------- Key Achievements: rows with issuer logos ---------- */}
-          <motion.article {...reveal(1)} className={`${cardBase} lg:col-span-6 p-6 md:p-8 hover:shadow-amber-500/20`}>
-            <span className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-500 to-orange-500" aria-hidden />
-            <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl" aria-hidden />
-            <CardHeader icon={Award} title="Key Achievements" accent="from-amber-500 to-orange-500" />
+          <motion.article {...reveal(1)} className={`${cardBase} lg:col-span-6 p-6 md:p-8 hover:shadow-lg`}>
+            <span className="absolute top-0 inset-x-0 h-1 tone-bar tone-yellow" aria-hidden />
+            <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-amber-500/[0.06] blur-3xl" aria-hidden />
+            <CardHeader icon={Award} title="Key Achievements" accent="tone-yellow" />
 
             <ul className="space-y-2.5">
               {achievements.map((a) => (
@@ -266,13 +266,13 @@ export function AboutSection() {
                     <p className="sm:hidden mt-0.5 text-xs">
                       <span className="font-semibold tabular-nums text-gray-700 dark:text-gray-300">{a.period}</span>
                       <span className="mx-1.5 text-gray-400">·</span>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">{a.tag}</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">{a.tag}</span>
                     </p>
                   </div>
 
                   <div className="hidden sm:block shrink-0 text-right">
                     <p className="text-xs font-semibold tabular-nums text-gray-700 dark:text-gray-300">{a.period}</p>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">{a.tag}</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">{a.tag}</p>
                   </div>
                 </motion.li>
               ))}
@@ -287,11 +287,11 @@ export function AboutSection() {
               whileTap={{ scale: 0.98 }}
               className={`${cardBase} lg:col-span-4 p-6 md:p-7 hover:-translate-y-1`}
             >
-              <span className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${p.accent}`} aria-hidden />
+              <span className={`absolute top-0 inset-x-0 h-1 tone-bar ${p.accent}`} aria-hidden />
               <p.icon className="absolute -bottom-6 -right-6 w-32 h-32 text-gray-900/[0.045] dark:text-white/[0.05] group-hover:-rotate-6 transition-transform duration-500" aria-hidden />
               <div className="flex items-center gap-3 mb-4">
-                <span className={`w-10 h-10 rounded-xl bg-gradient-to-br ${p.accent} flex items-center justify-center shadow-md group-hover:scale-110 group-hover:rotate-3 transition-transform`}>
-                  <p.icon className="w-5 h-5 text-white" />
+                <span className={`w-10 h-10 rounded-xl tone-chip ${p.accent} flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 transition-transform`}>
+                  <p.icon className="w-5 h-5" />
                 </span>
                 <h3 className="font-display text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">{p.label}</h3>
               </div>

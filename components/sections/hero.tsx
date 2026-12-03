@@ -24,9 +24,9 @@ export function HeroSection() {
     >
       {/* Bold colorful backdrop */}
       <div className="absolute inset-0 bg-mesh-bold" aria-hidden />
-      <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-500/25 dark:bg-blue-600/25 blur-3xl animate-blob" aria-hidden />
-      <div className="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-fuchsia-500/20 dark:bg-fuchsia-600/20 blur-3xl animate-blob" style={{ animationDelay: "2s" }} aria-hidden />
-      <div className="absolute bottom-0 left-1/3 w-96 h-72 rounded-full bg-violet-500/20 dark:bg-violet-600/20 blur-3xl animate-blob" style={{ animationDelay: "4s" }} aria-hidden />
+      <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-500/10 dark:bg-blue-400/[0.08] blur-3xl animate-blob" aria-hidden />
+      <div className="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-red-500/[0.06] dark:bg-red-400/[0.05] blur-3xl animate-blob" style={{ animationDelay: "2s" }} aria-hidden />
+      <div className="absolute bottom-0 left-1/3 w-96 h-72 rounded-full bg-amber-500/[0.08] dark:bg-amber-300/[0.05] blur-3xl animate-blob" style={{ animationDelay: "4s" }} aria-hidden />
 
       <div className="relative max-w-6xl mx-auto grid md:grid-cols-[1.1fr_0.9fr] gap-12 items-center w-full">
         <motion.div
@@ -42,8 +42,8 @@ export function HeroSection() {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-white/70 dark:bg-white/10 glass border border-blue-500/25 dark:border-white/15 text-gray-700 dark:text-gray-200 shadow-sm mb-6"
           >
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
             </span>
             Available for work
             <span className="hidden sm:inline-flex items-center gap-1 text-gray-500 dark:text-gray-400">
@@ -51,13 +51,13 @@ export function HeroSection() {
             </span>
           </motion.div>
 
-          <p className="flex items-center justify-center md:justify-start gap-2 text-sm font-bold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400 mb-3">
+          <p className="flex items-center justify-center md:justify-start gap-2 text-sm font-bold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-300 mb-3">
             <Sparkles size={16} />
             Full Stack Developer
           </p>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.05] tracking-tight text-gray-900 dark:text-white mb-4 text-balance">
             Ferdinand M.{" "}
-            <span className="text-gradient-brand">Manteza Jr.</span>
+            <span className="text-brand">Manteza Jr.</span>
           </h1>
           <h2 className="text-xl md:text-2xl font-medium text-gray-700 dark:text-gray-300 mb-4">
             UX / Product Designer for Learning Technologies
@@ -72,7 +72,7 @@ export function HeroSection() {
               href="#contact"
               whileTap={{ scale: 0.94 }}
               transition={{ type: "spring", stiffness: 500, damping: 22 }}
-              className="group inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-600 bg-[length:180%_100%] hover:bg-right text-white font-semibold rounded-2xl shadow-xl shadow-violet-600/30 hover:shadow-violet-600/50 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] touch-manipulation transition-all"
+              className="group inline-flex items-center gap-2 px-7 py-3.5 btn-primary font-semibold rounded-full active:translate-y-0 active:scale-[0.97] touch-manipulation transition-all"
             >
               <Mail size={19} className="group-hover:rotate-6 group-active:rotate-6 transition-transform" />
               Hire Me
@@ -81,7 +81,7 @@ export function HeroSection() {
               onClick={scrollToAbout}
               whileTap={{ scale: 0.94 }}
               transition={{ type: "spring", stiffness: 500, damping: 22 }}
-              className="inline-flex items-center gap-2 px-7 py-3.5 font-semibold rounded-2xl bg-white/70 dark:bg-white/10 glass border border-black/10 dark:border-white/15 text-gray-900 dark:text-white hover:border-violet-500/50 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] touch-manipulation transition-all"
+              className="inline-flex items-center gap-2 px-7 py-3.5 font-semibold rounded-full bg-white/70 dark:bg-white/10 glass border border-black/10 dark:border-white/15 text-gray-900 dark:text-white hover:border-blue-500/60 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] touch-manipulation transition-all"
             >
               <FolderGit2 size={19} />
               View Projects
@@ -93,7 +93,7 @@ export function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
-                className="w-12 h-12 rounded-2xl flex items-center justify-center bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:scale-105 hover:shadow-xl transition-all"
+                className="w-12 h-12 rounded-full flex items-center justify-center bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:scale-105 hover:shadow-xl transition-all"
               >
                 <GithubIcon size={20} />
               </a>
@@ -104,7 +104,7 @@ export function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#0A66C2] text-white hover:scale-105 hover:shadow-xl hover:shadow-blue-600/30 transition-all"
+                className="w-12 h-12 rounded-full flex items-center justify-center bg-[#0A66C2] text-white hover:scale-105 hover:shadow-lg transition-all"
               >
                 <LinkedinIcon size={20} />
               </a>

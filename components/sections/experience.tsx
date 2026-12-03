@@ -10,7 +10,7 @@ const experiences = [
     company: "Primera AI (formerly LearnShift)",
     period: "2025 — 2026 · Current",
     current: true,
-    accent: "from-blue-500 via-violet-500 to-fuchsia-500",
+    accent: "tone-blue",
     tags: ["User Research", "Design Thinking", "Prototyping", "Validation"],
     responsibilities: [
       "Conducted user research, fieldwork, and customer validation to identify real user needs",
@@ -24,7 +24,7 @@ const experiences = [
     company: "Socorra",
     period: "2025 — 2026",
     current: false,
-    accent: "from-teal-500 via-cyan-500 to-blue-500",
+    accent: "tone-green",
     tags: ["UI/UX Design", "Full Stack", "AI/ML", "EdTech", "React", "Supabase"],
     responsibilities: [
       "Designed and built an AI-assisted checker for paper-based multiple-choice tests",
@@ -38,7 +38,7 @@ const experiences = [
     company: "Effici-admin / OSAD Digital Hub",
     period: "2024 — 2025",
     current: false,
-    accent: "from-emerald-500 via-teal-500 to-cyan-500",
+    accent: "tone-yellow",
     tags: ["QA Testing", "Web Systems", "EdTech", "Collaboration"],
     responsibilities: [
       "Performed quality assurance testing for a web-based system",
@@ -64,7 +64,7 @@ export function ExperienceSection() {
 
         <div className="relative">
           {/* Timeline spine */}
-          <span className="absolute left-[19px] md:left-[23px] top-2 bottom-8 w-[3px] rounded-full bg-gradient-to-b from-blue-500 via-violet-500 to-fuchsia-500 opacity-60" aria-hidden />
+          <span className="absolute left-[19px] md:left-[23px] top-2 bottom-8 w-[3px] rounded-full bg-gray-300 dark:bg-gray-700" aria-hidden />
 
           <div className="space-y-6 md:space-y-8">
             {experiences.map((exp, index) => (
@@ -78,20 +78,19 @@ export function ExperienceSection() {
               >
                 {/* Node */}
                 <span className="absolute left-2 md:left-3 top-6 flex items-center justify-center">
-                  <span className={`absolute w-10 h-10 rounded-full bg-gradient-to-br ${exp.accent} opacity-25 blur-md`} aria-hidden />
-                  <span className={`relative w-9 h-9 rounded-full bg-gradient-to-br ${exp.accent} flex items-center justify-center text-white shadow-lg ring-4 ring-white dark:ring-gray-950`}>
+                  <span className={`relative w-9 h-9 rounded-full tone-bar ${exp.accent} flex items-center justify-center text-white dark:text-gray-950 ring-4 ring-white dark:ring-gray-950`}>
                     <Briefcase size={16} />
                   </span>
                 </span>
 
                 <motion.div whileTap={{ scale: 0.98 }} className="group card-glass glass card-spotlight relative rounded-3xl p-6 md:p-7 hover:shadow-2xl active:shadow-xl hover:-translate-y-1 active:translate-y-0 touch-manipulation transition-all overflow-hidden">
-                  <span className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${exp.accent}`} aria-hidden />
+                  <span className={`absolute top-0 left-0 right-0 h-1 tone-bar ${exp.accent}`} aria-hidden />
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4">
                     <div>
                       <h3 className="font-display text-xl md:text-2xl font-bold text-gray-900 dark:text-white leading-tight">
                         {exp.title}
                       </h3>
-                      <p className="mt-1 font-semibold text-gradient-brand">{exp.company}</p>
+                      <p className="mt-1 font-semibold text-brand">{exp.company}</p>
                     </div>
                     <span className="inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10 text-gray-700 dark:text-gray-200">
                       <Calendar size={13} />
@@ -100,8 +99,8 @@ export function ExperienceSection() {
                   </div>
 
                   {exp.current && (
-                    <span className="inline-flex items-center gap-1.5 mb-4 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="inline-flex items-center gap-1.5 mb-4 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider tone-chip tone-green border">
+                      <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
                       Current role
                     </span>
                   )}
@@ -109,7 +108,7 @@ export function ExperienceSection() {
                   <ul className="space-y-2.5 mb-5">
                     {exp.responsibilities.map((resp) => (
                       <li key={resp} className="flex items-start gap-2.5 text-sm md:text-[15px] text-gray-600 dark:text-gray-300 leading-relaxed">
-                        <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-emerald-500" />
+                        <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-green-600 dark:text-green-300" />
                         {resp}
                       </li>
                     ))}
@@ -117,7 +116,7 @@ export function ExperienceSection() {
 
                   <div className="flex flex-wrap gap-2 pt-4 border-t border-black/5 dark:border-white/10">
                     {exp.tags.map((tag) => (
-                      <span key={tag} className="px-2.5 py-1 rounded-full text-xs font-medium bg-gradient-to-r from-blue-500/10 to-fuchsia-500/10 border border-violet-500/20 text-gray-700 dark:text-gray-300">
+                      <span key={tag} className="px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-white/[0.07] border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300">
                         {tag}
                       </span>
                     ))}

@@ -9,37 +9,37 @@ export type PlasmaPreset = "aurora" | "ember" | "abyss";
 
 export const PLASMA_PALETTES: Record<PlasmaPreset, { label: string; stops: RGB[]; swatch: string }> = {
   aurora: {
-    label: "Aurora",
+    label: "Blue",
     stops: [
-      [4, 6, 26],
-      [37, 99, 235],
-      [124, 58, 237],
-      [217, 70, 239],
-      [238, 240, 255],
+      [8, 22, 52],
+      [16, 56, 120],
+      [23, 78, 166],
+      [26, 115, 232],
+      [66, 133, 244],
     ],
-    swatch: "from-blue-600 via-violet-600 to-fuchsia-500",
+    swatch: "bg-blue-500",
   },
   ember: {
-    label: "Ember",
+    label: "Red",
     stops: [
-      [24, 6, 8],
-      [190, 40, 40],
-      [245, 120, 30],
-      [252, 200, 90],
-      [255, 246, 230],
+      [40, 5, 5],
+      [110, 12, 12],
+      [165, 14, 14],
+      [197, 34, 31],
+      [217, 48, 37],
     ],
-    swatch: "from-red-700 via-orange-500 to-amber-300",
+    swatch: "bg-red-500",
   },
   abyss: {
-    label: "Abyss",
+    label: "Green",
     stops: [
-      [2, 10, 24],
-      [14, 116, 144],
-      [34, 211, 238],
-      [150, 190, 255],
-      [240, 249, 255],
+      [4, 28, 14],
+      [8, 70, 32],
+      [13, 101, 45],
+      [19, 115, 51],
+      [24, 128, 56],
     ],
-    swatch: "from-cyan-600 via-sky-400 to-slate-100",
+    swatch: "bg-green-500",
   },
 };
 
@@ -163,8 +163,8 @@ export function PlasmaCanvas({ preset = "aurora", running = true, speed = 0.8, c
       const { t } = eng;
       ctx.globalCompositeOperation = "screen";
       const orbs = [
-        { x: 0.25 + Math.sin(t * 0.3) * 0.08, y: 0.35 + Math.cos(t * 0.23) * 0.08, r: 0.42, a: 0.16 },
-        { x: 0.75 + Math.cos(t * 0.26) * 0.08, y: 0.6 + Math.sin(t * 0.31) * 0.08, r: 0.5, a: 0.13 },
+        { x: 0.25 + Math.sin(t * 0.3) * 0.08, y: 0.35 + Math.cos(t * 0.23) * 0.08, r: 0.42, a: 0.1 },
+        { x: 0.75 + Math.cos(t * 0.26) * 0.08, y: 0.6 + Math.sin(t * 0.31) * 0.08, r: 0.5, a: 0.08 },
       ];
       orbs.forEach((o) => {
         const gx = o.x * W;

@@ -91,7 +91,7 @@ export function TiltCard({ children, className, maxTilt = 6 }: TiltCardProps) {
           ? { rotateX, rotateY, transformPerspective: 900 }
           : undefined
       }
-      className={`${className ?? ""} ${active ? "shadow-2xl shadow-violet-600/20" : ""} transition-shadow touch-manipulation`}
+      className={`${className ?? ""} ${active ? "shadow-2xl shadow-blue-600/20" : ""} transition-shadow touch-manipulation`}
     >
       {children}
     </motion.div>

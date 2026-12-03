@@ -87,7 +87,7 @@ export function Navbar() {
       {/* Scroll progress */}
       <motion.div
         style={{ scaleX: progress }}
-        className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-500"
+        className="absolute bottom-0 left-0 right-0 h-[3px] origin-left google-bar"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
@@ -98,7 +98,7 @@ export function Navbar() {
             aria-label="Go to home"
             className="flex items-center gap-2.5 group"
           >
-            <span className="w-9 h-9 rounded-xl flex items-center justify-center font-sans font-bold text-sm text-white bg-gradient-to-br from-blue-600 via-violet-600 to-fuchsia-600 shadow-lg shadow-violet-600/30 group-hover:shadow-violet-600/50 group-hover:scale-105 transition-all">
+            <span className="w-9 h-9 rounded-full flex items-center justify-center font-sans font-bold text-sm btn-primary">
               FM
             </span>
             <span className="hidden sm:block text-left leading-tight">
@@ -147,7 +147,7 @@ export function Navbar() {
               <ThemeToggle />
               <button
                 onClick={() => scrollToSection("#contact")}
-                className="px-4 py-2 text-sm font-semibold whitespace-nowrap text-white rounded-full bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-600 bg-[length:180%_100%] hover:bg-right shadow-lg shadow-violet-600/25 hover:shadow-violet-600/40 hover:-translate-y-px transition-all"
+                className="px-4 py-2 text-sm font-semibold whitespace-nowrap rounded-full btn-primary"
               >
                 Hire Me
               </button>
@@ -208,7 +208,7 @@ export function Navbar() {
                     onClick={() => scrollToSection(item.href)}
                     className={`block w-full text-left px-4 py-3 rounded-xl text-[15px] font-medium transition-colors touch-manipulation active:scale-[0.98] min-h-[48px] ${
                       active === item.href
-                        ? "bg-gradient-to-r from-blue-600/10 to-fuchsia-600/10 text-blue-700 dark:text-white border border-blue-600/20 dark:border-white/10"
+                        ? "chip-selected border"
                         : "text-gray-700 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/10 active:bg-black/10 dark:active:bg-white/15"
                     }`}
                   >
@@ -220,7 +220,7 @@ export function Navbar() {
                   <motion.button
                     onClick={() => scrollToSection("#contact")}
                     whileTap={{ scale: 0.95 }}
-                    className="flex-1 px-4 py-3.5 text-sm font-semibold text-white rounded-xl bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-600 shadow-lg active:shadow-md active:scale-[0.97] touch-manipulation transition-all min-h-[48px]"
+                    className="flex-1 px-4 py-3.5 text-sm font-semibold rounded-full btn-primary active:scale-[0.97] touch-manipulation min-h-[48px]"
                   >
                     Hire Me
                   </motion.button>

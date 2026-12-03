@@ -27,7 +27,7 @@ export function ThemeToggle() {
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="relative w-9 h-9 rounded-full flex items-center justify-center bg-gradient-to-br from-amber-100 to-orange-100 dark:from-white/10 dark:to-white/5 border border-orange-200 dark:border-white/10 text-orange-500 dark:text-amber-300 hover:shadow-lg hover:shadow-orange-500/20 dark:hover:shadow-amber-500/20 transition-shadow"
+      className="relative w-9 h-9 rounded-full flex items-center justify-center bg-white dark:bg-white/5 border border-gray-300 dark:border-gray-700 text-amber-700 dark:text-amber-300 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
     >
       {isDark ? <Sun size={17} /> : <Moon size={17} />}
     </motion.button>

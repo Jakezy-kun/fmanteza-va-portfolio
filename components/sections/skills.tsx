@@ -66,13 +66,13 @@ interface Category {
 }
 
 const categories: Category[] = [
-  { id: "frontend", chip: "Frontend", title: "Frontend Development", icon: CodeXml, tier: "Advanced", gradient: "from-blue-500 to-cyan-400" },
-  { id: "backend", chip: "Backend", title: "Backend Development", icon: Server, tier: "Proficient", gradient: "from-emerald-500 to-teal-400" },
-  { id: "databases", chip: "Databases", title: "Databases", icon: Database, tier: "Proficient", gradient: "from-violet-500 to-fuchsia-400" },
-  { id: "mobile", chip: "Mobile & Game", title: "Mobile & Game Dev", icon: Smartphone, tier: "Proficient", gradient: "from-orange-500 to-rose-500" },
-  { id: "cloud", chip: "Cloud", title: "Cloud & Deployment", icon: Cloud, tier: "Proficient", gradient: "from-indigo-500 to-blue-400" },
-  { id: "design", chip: "Design & Product", title: "Design & Product", icon: Palette, tier: "Advanced", gradient: "from-pink-500 to-fuchsia-500" },
-  { id: "tools", chip: "Dev Tools", title: "Dev Tools", icon: Wrench, tier: "Daily drivers", gradient: "from-gray-600 to-gray-800" },
+  { id: "frontend", chip: "Frontend", title: "Frontend Development", icon: CodeXml, tier: "Advanced", gradient: "tone-blue" },
+  { id: "backend", chip: "Backend", title: "Backend Development", icon: Server, tier: "Proficient", gradient: "tone-green" },
+  { id: "databases", chip: "Databases", title: "Databases", icon: Database, tier: "Proficient", gradient: "tone-yellow" },
+  { id: "mobile", chip: "Mobile & Game", title: "Mobile & Game Dev", icon: Smartphone, tier: "Proficient", gradient: "tone-red" },
+  { id: "cloud", chip: "Cloud", title: "Cloud & Deployment", icon: Cloud, tier: "Proficient", gradient: "tone-blue" },
+  { id: "design", chip: "Design & Product", title: "Design & Product", icon: Palette, tier: "Advanced", gradient: "tone-red" },
+  { id: "tools", chip: "Dev Tools", title: "Dev Tools", icon: Wrench, tier: "Daily drivers", gradient: "tone-grey" },
 ]
 
 const MONO = { light: "#111827", dark: "#F9FAFB" }
@@ -102,7 +102,7 @@ const tools: Record<CategoryId, MarqueeLogo[]> = {
   mobile: [
     { name: "Flutter", icon: FlutterLogo, light: "#02569B", dark: "#54C5F8" },
     { name: "Dart", icon: DartLogo, light: "#0175C2", dark: "#2CB7F6" },
-    { name: "Mobile Game Dev", icon: Gamepad2, light: "#EA580C", dark: "#FB923C" },
+    { name: "Mobile Game Dev", icon: Gamepad2, light: "#e37400", dark: "#fdd663" },
   ],
   cloud: [
     { name: "Firebase", icon: FirebaseLogo, light: "#F59E0B", dark: "#FFCA28" },
@@ -114,10 +114,10 @@ const tools: Record<CategoryId, MarqueeLogo[]> = {
   design: [
     { name: "Figma", icon: FigmaLogo, light: "#F24E1E" },
     { name: "Magic Patterns", icon: MagicPatternsIcon, light: "#8B78C4", dark: "#A390CB" },
-    { name: "UI/UX Design", icon: PenTool, light: "#DB2777", dark: "#F472B6" },
-    { name: "User Research", icon: ScanSearch, light: "#C026D3", dark: "#E879F9" },
-    { name: "Product Design", icon: Shapes, light: "#7C3AED", dark: "#A78BFA" },
-    { name: "QA Testing", icon: ShieldCheck, light: "#E11D48", dark: "#FB7185" },
+    { name: "UI/UX Design", icon: PenTool, light: "#d93025", dark: "#f28b82" },
+    { name: "User Research", icon: ScanSearch, light: "#1a73e8", dark: "#8ab4f8" },
+    { name: "Product Design", icon: Shapes, light: "#188038", dark: "#81c995" },
+    { name: "QA Testing", icon: ShieldCheck, light: "#e37400", dark: "#fdd663" },
   ],
   tools: [
     { name: "Git", icon: GitLogo, light: "#F05032" },
@@ -192,11 +192,11 @@ export function SkillsSection() {
               className="h-full max-w-3xl mx-auto flex items-center gap-4 rounded-2xl px-4 sm:px-5 card-glass glass"
             >
               <span
-                className={`w-11 h-11 shrink-0 rounded-xl flex items-center justify-center shadow-md bg-gradient-to-br ${
-                  current?.gradient ?? "from-blue-600 via-violet-600 to-fuchsia-600"
+                className={`w-11 h-11 shrink-0 rounded-xl flex items-center justify-center tone-chip ${
+                  current?.gradient ?? "tone-blue"
                 }`}
               >
-                {current ? <current.icon className="w-5 h-5 text-white" /> : <Sparkles className="w-5 h-5 text-white" />}
+                {current ? <current.icon className="w-5 h-5" /> : <Sparkles className="w-5 h-5" />}
               </span>
 
               <div className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5">
@@ -254,15 +254,15 @@ export function SkillsSection() {
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-pressed={paused}
-            className="marquee-toggle inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-gray-600 dark:text-gray-300 bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 hover:text-gray-900 dark:hover:text-white hover:border-violet-500/40 active:scale-95 touch-manipulation transition-all"
+            className="marquee-toggle inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-gray-600 dark:text-gray-300 bg-white/80 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 hover:text-gray-900 dark:hover:text-white hover:border-blue-500/40 active:scale-95 touch-manipulation transition-all"
           >
             {paused ? <Play size={14} /> : <Pause size={14} />}
             {paused ? "Resume carousel" : "Pause carousel"}
           </button>
 
           <div className="flex items-center gap-3 text-sm">
-            <span className="w-8 h-8 shrink-0 rounded-lg bg-gradient-to-br from-gray-700 to-gray-900 dark:from-white/20 dark:to-white/5 flex items-center justify-center">
-              <Globe size={15} className="text-white dark:text-gray-100" />
+            <span className="w-8 h-8 shrink-0 rounded-lg tone-chip tone-grey flex items-center justify-center">
+              <Globe size={15} />
             </span>
             <p className="text-gray-500 dark:text-gray-400">
               <span className="font-semibold text-gray-900 dark:text-white">Speaks</span>{" "}
@@ -282,14 +282,14 @@ function FilterChip({ label, selected, onClick }: { label: string; selected: boo
       onClick={onClick}
       aria-pressed={selected}
       className={`relative px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap touch-manipulation transition-colors ${
-        selected ? "text-white" : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+        selected ? "text-blue-900 dark:text-blue-100" : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
       }`}
     >
       {selected && (
         <motion.span
           layoutId="skills-chip"
           transition={{ type: "spring", stiffness: 420, damping: 34 }}
-          className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-600 shadow-md shadow-violet-600/25"
+          className="absolute inset-0 rounded-full border chip-selected"
         />
       )}
       <span className="relative">{label}</span>

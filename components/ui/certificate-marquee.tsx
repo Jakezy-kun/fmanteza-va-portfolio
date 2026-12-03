@@ -35,7 +35,7 @@ function CertTile({ cert, duplicate, onOpen }: { cert: Certificate; duplicate: b
       tabIndex={duplicate ? -1 : undefined}
       onClick={onOpen}
       aria-label={`View certificate: ${cert.title}`}
-      className="group card-glass relative flex h-full w-full flex-col text-left rounded-3xl overflow-hidden p-2 hover:shadow-xl hover:-translate-y-1 hover:border-violet-500/40 touch-manipulation select-none transition-[transform,box-shadow,border-color] duration-300"
+      className="group card-glass relative flex h-full w-full flex-col text-left rounded-3xl overflow-hidden p-2 hover:shadow-xl hover:-translate-y-1 hover:border-blue-500/40 touch-manipulation select-none transition-[transform,box-shadow,border-color] duration-300"
     >
       {/* ambient colour taken from the certificate itself */}
       <span
@@ -62,10 +62,10 @@ function CertTile({ cert, duplicate, onOpen }: { cert: Certificate; duplicate: b
         </span>
 
         <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/90 dark:bg-gray-950/80 text-gray-800 dark:text-gray-100 backdrop-blur shadow-sm">
-          <span className={`w-1.5 h-1.5 rounded-full bg-gradient-to-r ${info.gradient}`} />
+          <span className={`w-1.5 h-1.5 rounded-full tone-bar ${info.gradient}`} />
           {info.short}
         </span>
-        <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-md">
+        <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-300 text-gray-950 shadow-sm">
           <Star size={11} className="fill-current" />
           Featured
         </span>

@@ -6,13 +6,65 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --color-brand-50: #eff6ff;
-  --color-brand-100: #dbeafe;
-  --color-brand-400: #60a5fa;
-  --color-brand-500: #3b82f6;
-  --color-brand-600: #2563eb;
-  --color-violet-glow: #7c3aed;
-  --color-fuchsia-glow: #d946ef;
+  /* ---------- Google palette ----------
+     Tailwind's blue, red, amber (yellow), green and gray scales are replaced
+     with Google's tones, so every utility class draws from one palette.
+     Primary: blue-600 on light, blue-300 on dark. */
+  --color-blue-50: #e8f0fe;
+  --color-blue-100: #d2e3fc;
+  --color-blue-200: #aecbfa;
+  --color-blue-300: #8ab4f8;
+  --color-blue-400: #669df6;
+  --color-blue-500: #4285f4;
+  --color-blue-600: #1a73e8;
+  --color-blue-700: #1967d2;
+  --color-blue-800: #185abc;
+  --color-blue-900: #174ea6;
+  --color-blue-950: #103a7e;
+  --color-red-50: #fce8e6;
+  --color-red-100: #fad2cf;
+  --color-red-200: #f6aea9;
+  --color-red-300: #f28b82;
+  --color-red-400: #ee675c;
+  --color-red-500: #ea4335;
+  --color-red-600: #d93025;
+  --color-red-700: #c5221f;
+  --color-red-800: #b31412;
+  --color-red-900: #a50e0e;
+  --color-red-950: #6e0a0a;
+  --color-amber-50: #fef7e0;
+  --color-amber-100: #feefc3;
+  --color-amber-200: #fde293;
+  --color-amber-300: #fdd663;
+  --color-amber-400: #fcc934;
+  --color-amber-500: #fbbc04;
+  --color-amber-600: #f9ab00;
+  --color-amber-700: #b06000;
+  --color-amber-800: #8f5300;
+  --color-amber-900: #6f4000;
+  --color-amber-950: #4a2b00;
+  --color-green-50: #e6f4ea;
+  --color-green-100: #ceead6;
+  --color-green-200: #a8dab5;
+  --color-green-300: #81c995;
+  --color-green-400: #5bb974;
+  --color-green-500: #34a853;
+  --color-green-600: #1e8e3e;
+  --color-green-700: #188038;
+  --color-green-800: #137333;
+  --color-green-900: #0d652d;
+  --color-green-950: #08451e;
+  --color-gray-50: #f8f9fa;
+  --color-gray-100: #f1f3f4;
+  --color-gray-200: #e8eaed;
+  --color-gray-300: #dadce0;
+  --color-gray-400: #9aa0a6;
+  --color-gray-500: #5f6368;
+  --color-gray-600: #4d5156;
+  --color-gray-700: #3c4043;
+  --color-gray-800: #303134;
+  --color-gray-900: #292a2d;
+  --color-gray-950: #202124;
 
   --animate-blob: blob 12s ease-in-out infinite;
   --animate-float: float 7s ease-in-out infinite;
@@ -37,8 +89,8 @@
   :root {
     color-scheme: light;
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --border: 214.3 31.8% 91.4%;
+    --foreground: 225 6% 13%;
+    --border: 220 9% 87%;
     --card: 0 0% 100%;
     --card-foreground: 222.2 84% 4.9%;
     --primary: 222.2 47.4% 11.2%;
@@ -53,9 +105,9 @@
 
   html.dark {
     color-scheme: dark;
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
+    --background: 225 6% 13%;
+    --foreground: 220 9% 92%;
+    --border: 206 6% 25%;
     --card: 222.2 84% 4.9%;
     --card-foreground: 210 40% 98%;
     --primary: 210 40% 98%;
@@ -98,13 +150,20 @@
     }
   }
   ::selection {
-    background: linear-gradient(90deg, #2563eb, #7c3aed, #d946ef);
+    background: #d2e3fc;
+    color: #202124;
+  }
+  .dark ::selection {
+    background: #41557a;
     color: #fff;
   }
   :focus-visible {
-    outline: 2px solid #3b82f6;
+    outline: 2px solid #1a73e8;
     outline-offset: 3px;
     border-radius: 6px;
+  }
+  .dark :focus-visible {
+    outline-color: #8ab4f8;
   }
   ::-webkit-scrollbar {
     width: 10px;
@@ -113,8 +172,12 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #2563eb, #7c3aed);
+    background: #bdc1c6;
     border-radius: 8px;
+  }
+  .dark::-webkit-scrollbar-thumb,
+  .dark ::-webkit-scrollbar-thumb {
+    background: #5f6368;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -136,18 +199,70 @@
    off cards that move inside a marquee, where blur is expensive). */
 @layer components {
   .card-glass {
-    background: linear-gradient(145deg, rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.58));
-    border: 1px solid rgb(15 23 42 / 0.09);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.9),
-      0 12px 40px -20px rgb(30 41 59 / 0.35);
+    background: rgb(255 255 255 / 0.86);
+    border: 1px solid #dadce0;
+    box-shadow: 0 1px 2px rgb(60 64 67 / 0.08);
   }
   .dark .card-glass {
-    background: linear-gradient(145deg, rgb(255 255 255 / 0.085), rgb(255 255 255 / 0.025));
-    border-color: rgb(255 255 255 / 0.11);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.09),
-      0 20px 50px -26px rgb(0 0 0 / 0.85);
+    background: rgb(48 49 52 / 0.66);
+    border-color: #3c4043;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  }
+
+  /* Material filled button: the one primary action colour. */
+  .btn-primary {
+    background: #1a73e8;
+    color: #fff;
+    transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover {
+    background: #1967d2;
+    box-shadow: 0 1px 2px rgb(60 64 67 / 0.3), 0 1px 3px 1px rgb(60 64 67 / 0.15);
+  }
+  .dark .btn-primary {
+    background: #8ab4f8;
+    color: #202124;
+  }
+  .dark .btn-primary:hover {
+    background: #aecbfa;
+  }
+
+  /* Selected filter chip (tonal). */
+  .chip-selected {
+    background: #e8f0fe;
+    color: #174ea6;
+    border-color: #d2e3fc;
+  }
+  .dark .chip-selected {
+    background: rgb(138 180 248 / 0.2);
+    color: #d2e3fc;
+    border-color: rgb(138 180 248 / 0.3);
+  }
+
+  /* Category tones. Put a .tone-<colour> on an element (or an ancestor), then
+     use .tone-chip (tinted container) or .tone-bar (solid accent). */
+  .tone-blue { --tone: #1a73e8; --tone-bg: #e8f0fe; --tone-on: #174ea6; }
+  .tone-red { --tone: #d93025; --tone-bg: #fce8e6; --tone-on: #a50e0e; }
+  .tone-yellow { --tone: #f9ab00; --tone-bg: #fef7e0; --tone-on: #8f5300; }
+  .tone-green { --tone: #188038; --tone-bg: #e6f4ea; --tone-on: #0d652d; }
+  .tone-grey { --tone: #5f6368; --tone-bg: #f1f3f4; --tone-on: #3c4043; }
+  .dark .tone-blue { --tone: #8ab4f8; --tone-bg: rgb(138 180 248 / 0.16); --tone-on: #aecbfa; }
+  .dark .tone-red { --tone: #f28b82; --tone-bg: rgb(242 139 130 / 0.16); --tone-on: #f6aea9; }
+  .dark .tone-yellow { --tone: #fdd663; --tone-bg: rgb(253 214 99 / 0.15); --tone-on: #fde293; }
+  .dark .tone-green { --tone: #81c995; --tone-bg: rgb(129 201 149 / 0.16); --tone-on: #a8dab5; }
+  .dark .tone-grey { --tone: #9aa0a6; --tone-bg: rgb(154 160 166 / 0.18); --tone-on: #dadce0; }
+  .tone-chip {
+    background: var(--tone-bg);
+    color: var(--tone-on);
+    border-color: color-mix(in srgb, var(--tone) 26%, transparent);
+  }
+  .tone-bar {
+    background: var(--tone);
+  }
+
+  /* The four-colour signature. Use sparingly. */
+  .google-bar {
+    background: linear-gradient(90deg, #4285f4 0 25%, #ea4335 25% 50%, #fbbc04 50% 75%, #34a853 75% 100%);
   }
 
   /* Soft light that follows the cursor (position set by SpotlightTracker). */
@@ -161,7 +276,7 @@
     transition: opacity 0.3s;
     background: radial-gradient(
       20rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
-      rgb(124 58 237 / 0.13),
+      rgb(66 133 244 / 0.1),
       transparent 65%
     );
   }
@@ -174,9 +289,9 @@
   /* Colour behind the cards, so the glass has something to frost. */
   .bg-aurora {
     background:
-      radial-gradient(30rem 22rem at 8% 42%, rgba(37, 99, 235, 0.16), transparent 70%),
-      radial-gradient(32rem 24rem at 92% 58%, rgba(217, 70, 239, 0.14), transparent 70%),
-      radial-gradient(34rem 20rem at 48% 74%, rgba(124, 58, 237, 0.13), transparent 70%);
+      radial-gradient(30rem 22rem at 8% 42%, rgb(66 133 244 / 0.07), transparent 70%),
+      radial-gradient(32rem 24rem at 92% 58%, rgb(234 67 53 / 0.045), transparent 70%),
+      radial-gradient(34rem 20rem at 48% 78%, rgb(52 168 83 / 0.045), transparent 70%);
   }
 }
 
@@ -206,9 +321,9 @@
   }
   .bg-mesh-bold {
     background:
-      radial-gradient(38rem 22rem at 12% 8%, rgba(37, 99, 235, 0.22), transparent 60%),
-      radial-gradient(34rem 22rem at 88% 12%, rgba(217, 70, 239, 0.18), transparent 60%),
-      radial-gradient(40rem 26rem at 50% 100%, rgba(124, 58, 237, 0.16), transparent 62%);
+      radial-gradient(38rem 22rem at 12% 8%, rgb(66 133 244 / 0.09), transparent 60%),
+      radial-gradient(34rem 22rem at 88% 12%, rgb(234 67 53 / 0.055), transparent 60%),
+      radial-gradient(40rem 26rem at 50% 100%, rgb(251 188 4 / 0.06), transparent 62%);
   }
   .bg-dot-grid {
     background-image: radial-gradient(rgba(100, 116, 139, 0.28) 1px, transparent 1px);
@@ -223,20 +338,11 @@
     -webkit-backdrop-filter: blur(16px) saturate(150%);
     backdrop-filter: blur(16px) saturate(150%);
   }
-  .text-gradient-brand {
-    background: linear-gradient(92deg, #1d4ed8 0%, #7c3aed 50%, #a21caf 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .text-brand {
+    color: #1a73e8;
   }
-  .dark .text-gradient-brand {
-    background: linear-gradient(92deg, #60a5fa 0%, #a78bfa 45%, #f0abfc 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .ring-glow-blue {
-    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.35), 0 8px 40px -8px rgba(37, 99, 235, 0.55);
+  .dark .text-brand {
+    color: #8ab4f8;
   }
 
   /* ---------- Infinite logo marquee (Skills) ---------- */
@@ -320,15 +426,15 @@
 @keyframes link-breathe {
   0% {
     transform: scale(1);
-    box-shadow: 0 0 0 0 rgb(139 92 246 / 0.55);
+    box-shadow: 0 0 0 0 rgb(66 133 244 / 0.55);
   }
   55% {
     transform: scale(1.1);
-    box-shadow: 0 0 0 12px rgb(139 92 246 / 0);
+    box-shadow: 0 0 0 12px rgb(66 133 244 / 0);
   }
   100% {
     transform: scale(1);
-    box-shadow: 0 0 0 12px rgb(139 92 246 / 0);
+    box-shadow: 0 0 0 12px rgb(66 133 244 / 0);
   }
 }
 

@@ -59,7 +59,7 @@ export function CertificatesSection() {
           eyebrow="Certificates"
           title="Always learning,"
           highlight="always showing up"
-          description="Google UX design and AI prompting courses, plus talks, workshops and community work — from Davao tech meetups to research talks in Manila."
+          description="Google UX design, cybersecurity and AI courses, plus talks, workshops and community work — from Davao tech meetups to research talks in Manila."
         />
 
         {/* at-a-glance numbers */}

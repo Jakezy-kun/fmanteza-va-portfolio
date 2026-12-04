@@ -93,6 +93,21 @@ export interface Certificate {
 
 export const CERTIFICATES: Certificate[] = [
   {
+    slug: "uic-efficiadmin-appreciation",
+    title: "EfficiAdmin — Automated Administrative Workflow System",
+    issuer: "UIC College of Computer Studies",
+    category: "competitions",
+    date: "2026-02-04",
+    kind: "Certificate of Appreciation",
+    role: "Contributor",
+    note: "Recognition for contributing to the development of EfficiAdmin for the College of Computer Studies.",
+    image: {
+      w: 1536,
+      h: 1024,
+      blur: "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAwAgCdASoQAAsAA4BaJZACdH8AGCb4gkvwYAD+9STZi4pBovPG7/Lc2yvLImZxxZKP6SYYVp28T5DemVb/xq7NqZhmbwAA",
+    },
+  },
+  {
     slug: "google-ai-job-search",
     title: "Accelerate Your Job Search with AI",
     issuer: "Google",

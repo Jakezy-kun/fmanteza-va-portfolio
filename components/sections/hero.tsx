@@ -54,11 +54,11 @@ export function HeroSection() {
             <span className="text-brand">Manteza Jr.</span>
           </h1>
           <h2 className="text-xl md:text-2xl font-medium text-gray-700 dark:text-gray-300 mb-4">
-            UX / Product Designer for Learning Technologies
+            Designer, Developer &amp; Researcher
           </h2>
           <p className="text-base md:text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-xl mx-auto md:mx-0">
-            I build web & mobile products that bridge technology and education —
-            from research and prototypes to production-ready apps.
+            I design, build and test web, mobile and game products, from user research and
+            market validation to full-stack delivery, with a focus on learning technology.
           </p>
 
           <div className="flex flex-wrap gap-3 justify-center md:justify-start mb-8">

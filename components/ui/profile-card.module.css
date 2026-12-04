@@ -1,10 +1,7 @@
 /* Holographic profile card. Pointer position arrives as --px/--py (0-100%)
    and the tilt as --rx/--ry, all set by profile-card.tsx.
 
-   Contrast rules the colours follow:
-   - text only ever sits on near-black navy (top scrim, bottom bar), above the
-     moving sheen and glare, so no animation frame can wash it out;
-   - a light halo sits behind the head, so dark hair does not melt into the card. */
+   A light halo sits behind the head, so dark hair does not melt into the card. */
 
 .wrap {
   --px: 50%;
@@ -39,8 +36,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  aspect-ratio: 18 / 25;
-  container-type: inline-size;
+  aspect-ratio: 4 / 5;
   border-radius: 30px;
   border: 1px solid rgb(255 255 255 / 0.16);
   background: var(--ink);
@@ -61,7 +57,7 @@
 /* studio-portrait halo, centred on the head */
 .base {
   background: radial-gradient(
-    ellipse 84% 54% at 50% 43%,
+    ellipse 84% 56% at 50% 42%,
     #aecbfa 0%,
     #669df6 30%,
     #185abc 58%,
@@ -90,11 +86,6 @@
   }
 }
 
-/* keeps the area behind the name dark, whatever the sheen is doing */
-.scrim {
-  background: linear-gradient(180deg, var(--ink) 0%, rgb(32 33 36 / 0.92) 21%, transparent 28%);
-}
-
 .glare {
   z-index: 2;
   mix-blend-mode: overlay;
@@ -106,46 +97,18 @@
   opacity: 0.4;
 }
 
-.heading {
-  position: absolute;
-  inset: 7% 4% auto;
-  z-index: 3;
-  text-align: center;
-}
-.name {
-  font-size: 9.6cqw;
-  line-height: 1.15;
-  white-space: nowrap;
-  background: linear-gradient(180deg, #fff 35%, #d2e3fc);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.role {
-  margin-top: 0.15rem;
-  font-size: 4.1cqw;
-  font-weight: 600;
-  color: #e8f0fe;
-}
-
 /* cut-out portrait rising from the bottom edge (the card clips the shoulders) */
 .portrait {
   position: absolute;
   bottom: -1px;
-  left: -4%;
+  left: -8%;
   z-index: 1;
-  width: 108%;
+  width: 116%;
   height: auto;
   max-width: none;
   /* cool rim light separates the blue gown from the navy edges */
   filter: drop-shadow(0 0 14px rgb(174 203 250 / 0.5));
   user-select: none;
-}
-
-/* grounds the portrait where it meets the bottom edge */
-.fade {
-  z-index: 1;
-  background: linear-gradient(to top, rgb(32 33 36 / 0.75), transparent 18%);
 }
 
 @media (prefers-reduced-motion: reduce) {

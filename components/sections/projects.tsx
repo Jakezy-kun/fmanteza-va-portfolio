@@ -133,7 +133,7 @@ const projects: Project[] = [
     discipline: "Full Stack",
     role: "UI/UX Designer and Full Stack Developer",
     description:
-      "An AI-powered learning platform with lesson-scoped retrieval-augmented generation (RAG). It manages classes, lessons, quizzes, and student mastery, and includes parent-student links and AI monitoring. I contributed to the design audit, the documentation, and the business model.",
+      "An AI-powered learning platform with lesson-scoped retrieval-augmented generation (RAG). It manages classes, lessons, quizzes, and student mastery, and includes parent-student links and AI monitoring. As full stack developer and UI/UX designer, I built it with Laravel, Gemini and Supabase, and also contributed to the design audit, the documentation and the business model.",
     tags: ["Web", "Full Stack", "AI", "RAG", "Education", "Laravel", "Gemini", "Supabase"],
     images: [
       "/projects/primera-ai.svg",
@@ -155,7 +155,7 @@ const projects: Project[] = [
     discipline: "Mobile Dev",
     role: "UI/UX Designer and Mobile & Full Stack Developer",
     description:
-      "A mobile dog-breeds directory where users browse breeds by group, search and filter by name or country, and save favourites. It is backed by a custom PHP/MySQL REST API with full CRUD and bearer-token auth, and live dog photos come from the Dog CEO API. Accounts, profiles, and synced favourites run on Supabase with email sign-in and a guest mode that stores favourites on the device — and it works without any API keys by falling back to bundled sample breeds.",
+      "A mobile dog-breeds directory where users browse breeds by group, search and filter by name or country, and save favourites. It is backed by a custom PHP/MySQL REST API with full CRUD and bearer-token auth, and live dog photos come from the Dog CEO API. Accounts, profiles, and synced favourites run on Supabase with email sign-in and a guest mode that stores favourites on the device, and it works without any API keys by falling back to bundled sample breeds.",
     tags: ["Mobile", "Full Stack", "Flutter", "REST API", "Supabase", "PHP", "MySQL"],
     images: [
       "/projects/pawpedia.svg",
@@ -402,7 +402,7 @@ export function ProjectsSection() {
           eyebrow="Portfolio"
           title="Featured"
           highlight="projects"
-          description="Everything I've built, on a loop — search or filter, then tap any card for the full project."
+          description="Everything I've built, on a loop. Search or filter, then tap any card for the full project."
         />
 
         {/* Search + discipline filters narrow the Featured row below */}

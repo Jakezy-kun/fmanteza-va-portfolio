@@ -155,7 +155,7 @@ export function SkillsSection() {
           eyebrow="Skills & Services"
           title="Full-stack toolkit,"
           highlight="design-led"
-          description="From database to deployment — with user research baked into every build."
+          description="From database to deployment, with user research baked into every build."
         />
 
         {/* Discipline filter: spotlights its tools inside the carousel */}
@@ -206,7 +206,7 @@ export function SkillsSection() {
                   <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 line-clamp-2 sm:line-clamp-1">
                     {current
                       ? `${current.tier} · ${tools[current.id].length} tools`
-                      : `${totalTools} tools across ${categories.length} disciplines — pick one to spotlight it`}
+                      : `${totalTools} tools across ${categories.length} disciplines. Pick one to spotlight it`}
                   </p>
                 </div>
 

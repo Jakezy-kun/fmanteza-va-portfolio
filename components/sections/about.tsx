@@ -31,16 +31,17 @@ const education = [
   {
     school: "University of the Immaculate Conception",
     college: "College of Computer Studies",
-    program: "BS in Information Technology",
-    major: "Major in Learning Technologies",
-    period: "2023 — 2026",
+    program: "Bachelor of Science in Information Technology",
+    major: "Specialized in Learning Technologies",
+    period: "2023 – 2026",
     current: true,
     logos: [LOGOS.uic, LOGOS.ccs],
   },
   {
     school: "Holy Cross College of Calinan",
-    program: "Science, Technology, Engineering and Mathematics (STEM) Strand",
-    period: "2010 — 2022",
+    levels: ["Kindergarten", "Elementary", "Junior High", "Senior High"],
+    program: "Senior High: Science, Technology, Engineering and Mathematics (STEM) Strand",
+    period: "2010 – 2022",
     current: false,
     logos: [LOGOS.holyCross],
   },
@@ -57,15 +58,15 @@ type Achievement = {
 const achievements: Achievement[] = [
   { title: "3rd Honor", detail: "3rd Year · 1st Semester", period: "2024–2025", tag: "Academic", logo: LOGOS.uic },
   { title: "2nd Honor", detail: "3rd Year · 2nd Semester", period: "2025–2026", tag: "Academic", logo: LOGOS.uic },
-  { title: "Core Member — Front-End Developer", detail: "Google Developer Groups On Campus UIC", period: "2023–2024", tag: "Community", logo: LOGOS.gdgUic },
-  { title: "Esports Technical Team", detail: "Philippine Society of Information Technology Students of Region XI", period: "2023–2025", tag: "Organization", logo: LOGOS.psits },
+  { title: "Core Member, Front-End Developer", detail: "Google Developer Groups On Campus UIC", period: "2023–2024", tag: "Community", logo: LOGOS.gdgUic },
+  { title: "Esports Technical Director", detail: "Philippine Society of Information Technology Students of Region XI", period: "2023–2025", tag: "Organization", logo: LOGOS.psits },
 ]
 
 const principles = [
   {
     icon: Target,
     label: "Mission",
-    text: "Build practical tech that improves learning and admin workflows.",
+    text: "Build with AI-assisted technologies to create practical tools that benefit humankind and improve learning and administrative workflows.",
     accent: "tone-red",
   },
   {
@@ -77,7 +78,7 @@ const principles = [
   {
     icon: Lightbulb,
     label: "Goals & Motivation",
-    text: "Driven by organizational productivity and accountability tools — continually honing full-stack and product-design skills to deliver high-impact digital experiences.",
+    text: "Driven by organizational productivity and accountability tools, I keep honing my full-stack and product design skills to deliver high-impact digital experiences.",
     accent: "tone-green",
   },
 ]
@@ -147,7 +148,7 @@ export function AboutSection() {
           eyebrow="About"
           title="Designing learning"
           highlight="that works"
-          description="IT student specializing in Learning Technologies — web, mobile, databases, and AI-assisted education tools."
+          description="IT student specializing in Learning Technologies, working across web, mobile, databases, and AI-assisted education tools."
         />
 
         <motion.div
@@ -159,7 +160,7 @@ export function AboutSection() {
             Calinan, Davao City, Philippines
           </span>
           <span className="text-sm text-gray-500 dark:text-gray-400 max-w-xl">
-            Practical systems for students, teachers, and admins — from QA to full-stack delivery.
+            Practical systems for students, teachers, and admins, from QA to full-stack delivery.
           </span>
         </motion.div>
 
@@ -224,6 +225,15 @@ export function AboutSection() {
                         <p className="text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300 mt-0.5">
                           {ed.college}
                         </p>
+                      )}
+                      {ed.levels && (
+                        <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Levels completed">
+                          {ed.levels.map((level) => (
+                            <li key={level} className="rounded-md border border-gray-200 bg-gray-100 px-2 py-0.5 font-mono text-[11px] text-gray-700 dark:border-gray-700 dark:bg-white/[0.07] dark:text-gray-300">
+                              {level}
+                            </li>
+                          ))}
+                        </ul>
                       )}
                       <p className="mt-2 text-sm text-gray-700 dark:text-gray-300">{ed.program}</p>
                       {ed.major && <p className="text-sm text-gray-500 dark:text-gray-400">{ed.major}</p>}

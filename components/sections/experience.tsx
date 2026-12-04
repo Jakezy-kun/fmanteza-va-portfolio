@@ -6,23 +6,24 @@ import { SectionHeading } from "@/components/ui/section-heading"
 
 const experiences = [
   {
-    title: "Market Lead (CMO) & UX/Product Designer",
+    title: "Market Lead (CMO), UX/Product Designer & Full Stack Developer",
     company: "Primera AI (formerly LearnShift)",
-    period: "2025 — 2026 · Current",
+    period: "2025 – 2026 · Current",
     current: true,
     accent: "tone-blue",
-    tags: ["User Research", "Design Thinking", "Prototyping", "Validation"],
+    tags: ["Full Stack", "Laravel", "Gemini", "Supabase", "RAG", "User Research", "Design Thinking", "Prototyping"],
     responsibilities: [
-      "Conducted user research, fieldwork, and customer validation to identify real user needs",
-      "Gathered and analyzed UI/UX feedback to improve product usability and design",
-      "Led the design thinking process, focusing on user-centered solutions and product desirability",
-      "Built user empathy through research and testing, iterating prototypes to address real-world problems"
+      "Full stack developer of an AI-powered learning platform built with Laravel, Gemini and Supabase",
+      "Worked across classes, lessons, quizzes and student mastery, with lesson-scoped retrieval-augmented generation (RAG)",
+      "Conducted user research, fieldwork and customer validation to identify real user needs",
+      "Led the design thinking process, using UI/UX feedback to improve usability and product desirability",
+      "Tested and iterated prototypes to address real-world problems"
     ]
   },
   {
     title: "UI/UX Designer and Full Stack Developer",
     company: "Socorra",
-    period: "2025 — 2026",
+    period: "2025 – 2026",
     current: false,
     accent: "tone-green",
     tags: ["UI/UX Design", "Full Stack", "AI/ML", "EdTech", "React", "Supabase"],
@@ -36,7 +37,7 @@ const experiences = [
   {
     title: "Quality Assurance (QA)",
     company: "Effici-admin / OSAD Digital Hub",
-    period: "2024 — 2025",
+    period: "2024 – 2025",
     current: false,
     accent: "tone-yellow",
     tags: ["QA Testing", "Web Systems", "EdTech", "Collaboration"],
@@ -57,7 +58,7 @@ export function ExperienceSection() {
           eyebrow="Career"
           title="Work"
           highlight="experience"
-          description="Product thinking meets shipping discipline — research, QA, and iteration."
+          description="Product thinking meets shipping discipline: research, QA, and iteration."
         />
 
         <div className="relative">

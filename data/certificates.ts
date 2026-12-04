@@ -94,7 +94,7 @@ export interface Certificate {
 export const CERTIFICATES: Certificate[] = [
   {
     slug: "uic-efficiadmin-appreciation",
-    title: "EfficiAdmin — Automated Administrative Workflow System",
+    title: "EfficiAdmin: Automated Administrative Workflow System",
     issuer: "UIC College of Computer Studies",
     category: "competitions",
     date: "2026-02-04",

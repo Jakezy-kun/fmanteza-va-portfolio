@@ -12,7 +12,6 @@ import {
   MonitorSmartphone,
   ExternalLink,
   Expand,
-  Images,
   Pause,
   Play,
   Rocket,
@@ -20,9 +19,9 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  Sparkle,
   type AppIcon,
 } from "@/components/ui/icons"
+import Image from "next/image"
 import { SectionHeading } from "@/components/ui/section-heading"
 import { ProjectCover, ProjectSlides } from "@/components/ui/project-cover"
 import { CardMarquee } from "@/components/ui/card-marquee"
@@ -722,9 +721,9 @@ function FeaturedProjects({
 }
 
 /**
- * Poster card for the looping Featured row: portrait, with a tinted header in
- * the discipline's colour and a centred title. The whole card opens the full
- * project viewer.
+ * Glass card for the looping Featured row: the screenshot sits in a small app
+ * window above a frosted info panel, over a soft wash of its own colours.
+ * The whole card opens the full project viewer.
  */
 function ProjectTile({
   project,
@@ -739,7 +738,7 @@ function ProjectTile({
   onOpen: () => void
 }) {
   const meta = DISCIPLINE_META[project.discipline]
-  // the poster already names the project, so skip the title-card slide and show real screens
+  // the card already names the project, so skip the title-card slide and show real screens
   const screens = project.titleSlide && project.images.length > 1 ? project.images.slice(1) : project.images
   const total = screens.length
   const active = total ? slide % total : 0
@@ -748,50 +747,63 @@ function ProjectTile({
   const tabIndex = duplicate ? -1 : undefined
 
   return (
-    <article className={`${meta.tone} group relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 hover:shadow-xl hover:-translate-y-1.5 select-none transition-[transform,box-shadow] duration-300`}>
-      {/* tinted header */}
-      <div className="m-2 rounded-3xl pb-4 bg-(--tone-bg)">
-        <div className="flex min-h-[2.5rem] items-center justify-between gap-2 px-3 pt-3">
-          <span className="px-2.5 py-1 rounded-full text-[11px] font-bold tabular-nums bg-white dark:bg-gray-950 text-gray-700 dark:text-gray-200">{project.year}</span>
-          {project.featured && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-300 text-gray-950">
-              <Star size={11} className="fill-current" />
-              Featured
-            </span>
-          )}
-        </div>
+    <article className={`${meta.tone} glass-card group flex h-full flex-col p-2 select-none hover:-translate-y-1.5 transition-[transform,box-shadow] duration-300`}>
+      {/* The colour behind the glass: a tiny copy of the first screen, stretched
+          until soft. Looks like backdrop blur without its cost on a moving row. */}
+      <div className="absolute inset-0 -z-10" aria-hidden>
+        {total > 0 && <Image src={screens[0]} alt="" fill sizes="32px" draggable={false} className="scale-125 object-cover blur-xl opacity-45 dark:opacity-20" />}
+        <div className="absolute inset-0 bg-gradient-to-b from-(--tone-bg) via-transparent to-(--tone-bg)" />
+      </div>
 
-        <div className="relative mx-3 mt-3 aspect-[4/3] overflow-hidden rounded-2xl bg-white dark:bg-gray-950 shadow-sm transition-transform duration-500 group-hover:scale-[1.02]">
-          <ProjectSlides images={screens} title={project.title} active={active} sizes="340px" eagerFirst containAll />
+      <div className="glass-window">
+        <div className="flex h-8 items-center gap-1.5 px-3" aria-hidden>
+          <span className="h-2 w-2 rounded-full bg-[#ea4335]" />
+          <span className="h-2 w-2 rounded-full bg-[#fbbc04]" />
+          <span className="h-2 w-2 rounded-full bg-[#34a853]" />
+          <span className="ml-1.5 min-w-0 flex-1 truncate font-mono text-[11px] text-gray-600 dark:text-gray-300">
+            ~/{projectId(project).replace("project-", "")}
+          </span>
           {total > 1 && (
-            <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums bg-black/65 text-white" aria-hidden>
-              <Images size={11} />
-              {active + 1} / {total}
+            <span className="font-mono text-[11px] text-gray-600 dark:text-gray-300">
+              {active + 1}/{total}
             </span>
           )}
         </div>
-
-        <div className="px-3 pt-4 text-center">
-          <h4 className="font-display text-2xl font-bold leading-tight tracking-tight truncate text-gray-900 dark:text-white">{project.title}</h4>
-          <Sparkle size={13} className="mx-auto my-1.5 text-(--tone) transition-transform duration-500 group-hover:rotate-90" aria-hidden />
-          <p className="flex items-center justify-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-(--tone-on)">
-            <meta.icon size={13} />
-            {project.discipline}
-          </p>
+        <div className="relative aspect-[4/3] overflow-hidden bg-gray-100 dark:bg-gray-950">
+          <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.04]">
+            <ProjectSlides images={screens} title={project.title} active={active} sizes="340px" eagerFirst containAll />
+          </div>
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col px-5 pt-2 pb-4">
-        <p className="text-xs font-semibold text-gray-900 dark:text-gray-100 line-clamp-1">{project.role}</p>
-        <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-gray-600 dark:text-gray-400 line-clamp-2">{project.description}</p>
+      <div className="glass-panel mt-2 flex flex-1 flex-col p-4">
+        <div className="flex items-center justify-between gap-2">
+          <span className="tone-chip inline-flex min-w-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold">
+            <meta.icon size={13} />
+            <span className="truncate">{project.discipline}</span>
+          </span>
+          <span className="flex shrink-0 items-center gap-1.5">
+            {project.featured && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-300 px-2 py-1 text-[11px] font-bold text-gray-950">
+                <Star size={11} className="fill-current" />
+                Featured
+              </span>
+            )}
+            <span className="font-mono text-[11px] text-gray-700 dark:text-gray-300">{project.year}</span>
+          </span>
+        </div>
 
-        <div className="mt-3 flex flex-wrap gap-1.5 max-h-[24px] overflow-hidden">
+        <h4 className="mt-3 truncate font-display text-xl font-bold leading-tight tracking-tight text-gray-900 dark:text-white">{project.title}</h4>
+        <p className="mt-0.5 text-xs font-semibold text-(--tone-on) line-clamp-1">{project.role}</p>
+        <p className="mt-2 flex-1 text-[13px] leading-relaxed text-gray-700 dark:text-gray-300 line-clamp-2">{project.description}</p>
+
+        <div className="mt-3 flex max-h-[24px] flex-wrap gap-1.5 overflow-hidden">
           {shownTags.map((tag) => (
-            <span key={tag} className="font-mono px-2 py-0.5 rounded-md text-[11px] bg-gray-100 dark:bg-white/[0.07] text-gray-700 dark:text-gray-300">
+            <span key={tag} className="rounded-md border border-gray-900/10 bg-white/70 px-2 py-0.5 font-mono text-[11px] text-gray-700 dark:border-white/10 dark:bg-white/[0.07] dark:text-gray-200">
               {tag}
             </span>
           ))}
-          {extraTags > 0 && <span className="px-1 py-0.5 text-[11px] font-medium text-gray-500 dark:text-gray-400">+{extraTags}</span>}
+          {extraTags > 0 && <span className="px-1 py-0.5 font-mono text-[11px] text-gray-700 dark:text-gray-300">+{extraTags}</span>}
         </div>
 
         <div className="mt-3.5 flex items-center gap-2">
@@ -801,12 +813,12 @@ function ProjectTile({
             tabIndex={tabIndex}
             onClick={onOpen}
             aria-label={`See the full ${project.title} project`}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 h-11 rounded-full text-sm font-bold btn-primary after:absolute after:inset-0 after:content-[''] touch-manipulation"
+            className="btn-primary flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full text-sm font-bold after:absolute after:inset-0 after:content-[''] touch-manipulation"
           >
             View project
             <Expand size={14} />
           </button>
-          {hasRealLink(project) && <LiveLink project={project} tabIndex={tabIndex} className="relative z-10" size="w-11 h-11" iconSize={16} />}
+          {hasRealLink(project) && <LiveLink project={project} tabIndex={tabIndex} className="relative z-30" size="w-11 h-11" iconSize={16} />}
         </div>
       </div>
     </article>

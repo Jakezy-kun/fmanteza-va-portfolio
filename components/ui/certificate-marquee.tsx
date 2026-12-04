@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { CalendarDays, Star, ZoomIn } from "@/components/ui/icons"
+import { ArrowUpRight, BadgeCheck, CalendarDays } from "@/components/ui/icons"
 import { CERTIFICATE_CATEGORIES, certificateSrc, formatCertDate, type Certificate } from "@/data/certificates"
 import { CardMarquee } from "@/components/ui/card-marquee"
 
@@ -26,6 +26,7 @@ export function CertificateMarquee({ items, onOpen, paused = false }: Certificat
   )
 }
 
+/** Glass card: the certificate over a soft wash of its own colours, details on a frosted panel. */
 function CertTile({ cert, duplicate, onOpen }: { cert: Certificate; duplicate: boolean; onOpen: () => void }) {
   const info = CERTIFICATE_CATEGORIES.find((c) => c.id === cert.category)!
 
@@ -35,15 +36,15 @@ function CertTile({ cert, duplicate, onOpen }: { cert: Certificate; duplicate: b
       tabIndex={duplicate ? -1 : undefined}
       onClick={onOpen}
       aria-label={`View certificate: ${cert.title}`}
-      className="group card-glass relative flex h-full w-full flex-col text-left rounded-3xl overflow-hidden p-2 hover:shadow-xl hover:-translate-y-1 hover:border-blue-500/40 touch-manipulation select-none transition-[transform,box-shadow,border-color] duration-300"
+      className={`${info.gradient} glass-card group flex h-full w-full flex-col p-2 text-left select-none hover:-translate-y-1.5 touch-manipulation transition-[transform,box-shadow] duration-300`}
     >
-      {/* ambient colour taken from the certificate itself */}
-      <span
-        className="absolute inset-x-0 bottom-0 h-1/2 bg-cover bg-center blur-2xl opacity-25 dark:opacity-30"
-        style={{ backgroundImage: `url(${cert.image.blur})` }}
-        aria-hidden
-      />
-      <div className="relative aspect-[1.414] overflow-hidden rounded-2xl bg-gray-100 dark:bg-gray-800">
+      {/* the colour behind the glass comes from the certificate's tiny blur preview */}
+      <span className="absolute inset-0 -z-10" aria-hidden>
+        <span className="absolute inset-0 scale-125 bg-cover bg-center blur-2xl opacity-40 dark:opacity-10" style={{ backgroundImage: `url(${cert.image.blur})` }} />
+        <span className="absolute inset-0 bg-gradient-to-b from-transparent to-(--tone-bg)" />
+      </span>
+
+      <span className="relative block aspect-[1.414] overflow-hidden rounded-2xl border border-gray-900/10 bg-white shadow-sm dark:border-white/10">
         <Image
           src={certificateSrc(cert, true)}
           alt=""
@@ -55,35 +56,42 @@ function CertTile({ cert, duplicate, onOpen }: { cert: Certificate; duplicate: b
           blurDataURL={cert.image.blur}
           className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-gray-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity" />
-        <span className="absolute bottom-3 left-1/2 -translate-x-1/2 translate-y-2 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 [@media(hover:none)]:opacity-100 [@media(hover:none)]:translate-y-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-900 shadow-lg transition-all">
-          <ZoomIn size={14} />
-          View certificate
-        </span>
-
-        <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/90 dark:bg-gray-950/80 text-gray-800 dark:text-gray-100 backdrop-blur shadow-sm">
-          <span className={`w-1.5 h-1.5 rounded-full tone-bar ${info.gradient}`} />
+        <span className="tone-chip absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold shadow-sm [background:white] dark:[background:#292a2d]">
+          <span className="tone-bar h-1.5 w-1.5 rounded-full" />
           {info.short}
         </span>
-        <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-300 text-gray-950 shadow-sm">
-          <Star size={11} className="fill-current" />
-          Featured
-        </span>
-      </div>
+      </span>
 
-      <div className="relative flex flex-1 flex-col p-3 pt-3.5">
-        <p className="text-xs font-semibold text-gray-600 dark:text-gray-300 truncate">{cert.issuer}</p>
-        <h4 className="mt-1 font-display font-bold text-[15px] leading-snug text-gray-900 dark:text-white line-clamp-2 min-h-[2.5rem]">
-          {cert.title}
-        </h4>
-        <div className="mt-auto pt-3 flex items-center justify-between gap-2 text-xs">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-gray-600 dark:text-gray-400">
-            <CalendarDays size={13} aria-hidden />
-            {formatCertDate(cert.date)}
+      <span className="glass-panel mt-2 flex flex-1 flex-col p-4">
+        <span className="flex items-center gap-2">
+          <span className="tone-chip flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold" aria-hidden>
+            {cert.issuer.charAt(0)}
           </span>
-          <span className={`px-2 py-0.5 rounded-full border font-semibold truncate ${info.chip}`}>{cert.role}</span>
-        </div>
-      </div>
+          <span className="min-w-0 flex-1 truncate text-xs font-semibold text-gray-700 dark:text-gray-200">{cert.issuer}</span>
+          {cert.credentialUrl && (
+            <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-green-800 dark:text-green-300">
+              <BadgeCheck size={14} />
+              Verifiable
+            </span>
+          )}
+        </span>
+        <span className="mt-2.5 block min-h-[2.5rem] font-display text-[15px] font-bold leading-snug text-gray-900 line-clamp-2 dark:text-white">
+          {cert.title}
+        </span>
+        <span className="mt-auto flex items-end justify-between gap-2 pt-3">
+          <span className="flex min-w-0 flex-col items-start gap-1.5">
+            <span className={`${info.chip} max-w-full truncate rounded-full border px-2 py-0.5 text-[11px] font-semibold`}>{cert.role}</span>
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-gray-700 dark:text-gray-300">
+              <CalendarDays size={13} aria-hidden />
+              {formatCertDate(cert.date)}
+            </span>
+          </span>
+          {/* the same "open" affordance on every device, so nothing depends on hover */}
+          <span className="btn-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-full group-hover:scale-110" aria-hidden>
+            <ArrowUpRight size={17} />
+          </span>
+        </span>
+      </span>
     </button>
   )
 }

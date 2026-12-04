@@ -97,6 +97,40 @@
   opacity: 0.4;
 }
 
+/* glare: one slanted band of light crosses the card when a mouse or finger
+   arrives, and again every few seconds. Overlay blending keeps hair and shadows
+   dark. */
+.sheen {
+  z-index: 3;
+  mix-blend-mode: overlay;
+}
+.sheen::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 0.18) 30%,
+    rgb(255 255 255 / 0.62) 50%,
+    rgb(255 255 255 / 0.18) 70%,
+    transparent
+  );
+  /* parked off the left edge */
+  transform: translateX(-160%) skewX(-20deg);
+}
+.wrap[data-sweep="true"] .sheen::after {
+  animation: sweep 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes sweep {
+  to {
+    transform: translateX(280%) skewX(-20deg);
+  }
+}
+
 /* cut-out portrait rising from the bottom edge (the card clips the shoulders) */
 .portrait {
   position: absolute;
@@ -117,5 +151,8 @@
   }
   .holo {
     animation: none;
+  }
+  .sheen {
+    display: none;
   }
 }

@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef } from "react"
+import { useEffect, useRef } from "react"
 import Image from "next/image"
 import styles from "./profile-card.module.css"
 
@@ -10,9 +10,15 @@ const PORTRAIT = "/profile-illustration-cutout.webp"
 /** How far the card leans toward the cursor, in degrees. */
 const MAX_TILT = 8
 
+/** The glare replays on its own this often (start to start), in ms. */
+const GLARE_EVERY = 3000
+/** Length of one pass; matches the sweep animation in the CSS. */
+const GLARE_PASS = 900
+
 /** Portrait card: a holographic tilt card that shows only the picture. */
 export function ProfileCard() {
   const ref = useRef<HTMLDivElement>(null)
+  const nextSweep = useRef<number | undefined>(undefined)
 
   // Written straight to CSS variables so pointer movement never re-renders React.
   const onPointerMove = (e: React.PointerEvent) => {
@@ -29,6 +35,24 @@ export function ProfileCard() {
     el.dataset.active = "true"
   }
 
+  // starts the glare sweep; a pass already running finishes before another can start
+  const sweep = () => {
+    if (ref.current) ref.current.dataset.sweep = "true"
+  }
+
+  // first automatic pass; each finished pass then books the next one
+  useEffect(() => {
+    nextSweep.current = window.setTimeout(sweep, GLARE_EVERY)
+    return () => window.clearTimeout(nextSweep.current)
+  }, [])
+
+  // counting from the last pass means a hover is never followed by an instant repeat
+  const onSweepEnd = () => {
+    delete ref.current?.dataset.sweep
+    window.clearTimeout(nextSweep.current)
+    nextSweep.current = window.setTimeout(sweep, GLARE_EVERY - GLARE_PASS)
+  }
+
   const reset = () => {
     const el = ref.current
     if (!el) return
@@ -40,6 +64,7 @@ export function ProfileCard() {
     <div
       ref={ref}
       className={styles.wrap}
+      onPointerEnter={sweep}
       onPointerDown={onPointerMove}
       onPointerMove={onPointerMove}
       onPointerLeave={reset}
@@ -66,6 +91,11 @@ export function ProfileCard() {
         />
 
         <div className={`${styles.layer} ${styles.glare}`} aria-hidden />
+        <div
+          className={`${styles.layer} ${styles.sheen}`}
+          onAnimationEnd={onSweepEnd}
+          aria-hidden
+        />
       </div>
     </div>
   )

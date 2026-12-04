@@ -5,6 +5,7 @@ import { Mail, FolderGit2, ChevronDown, MapPin } from "@/components/ui/icons"
 import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons"
 import { Magnetic } from "@/components/ui/magnetic"
 import { ProfileCard } from "@/components/ui/profile-card"
+import { RoleRotator } from "@/components/ui/role-rotator"
 
 const stats = [
   { value: "6+", label: "Projects shipped" },
@@ -47,13 +48,7 @@ export function HeroSection() {
             </span>
           </motion.div>
 
-          <p className="flex flex-wrap items-center justify-center md:justify-start gap-x-2 font-mono text-sm mb-3">
-            <span className="text-green-700 dark:text-green-300" aria-hidden>$</span>
-            <span className="text-gray-600 dark:text-gray-400" aria-hidden>whoami</span>
-            <span className="text-gray-500 dark:text-gray-400" aria-hidden>→</span>
-            <span className="font-semibold text-blue-700 dark:text-blue-300">Full Stack Developer</span>
-            <span className="type-cursor" aria-hidden />
-          </p>
+          <RoleRotator />
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.05] tracking-tight text-gray-900 dark:text-white mb-4 text-balance">
             Ferdinand M.{" "}
             <span className="text-brand">Manteza Jr.</span>

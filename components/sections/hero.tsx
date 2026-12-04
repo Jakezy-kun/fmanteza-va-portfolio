@@ -53,6 +53,9 @@ export function HeroSection() {
           </motion.div>
 
           <RoleRotator paused={paused} onTogglePause={() => setPaused((p) => !p)} />
+          <p className="mb-2 font-mono text-base md:text-lg font-medium text-gray-700 dark:text-gray-300">
+            <span className="text-blue-700 dark:text-blue-300">Hello, World!</span> I&apos;m
+          </p>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.05] tracking-tight text-gray-900 dark:text-white mb-4 text-balance">
             Ferdinand M.{" "}
             <span className="text-brand">Manteza Jr.</span>

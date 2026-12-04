@@ -8,11 +8,11 @@ const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-displ
 const codeFont = Google_Sans_Code({ subsets: ["latin"], variable: "--font-code", adjustFontFallback: false });
 
 export const metadata: Metadata = {
-  title: "Ferdinand M. Manteza Jr. | Full Stack Developer",
-  description: "Portfolio of Ferdinand M. Manteza Jr. - Full Stack Developer & UX/Product Designer specializing in Learning Technologies",
+  title: "Ferdinand M. Manteza Jr. | Designer & Developer",
+  description: "Portfolio of Ferdinand M. Manteza Jr. - Designer & Developer specializing in Learning Technologies",
   keywords: ["Full Stack Developer", "UX Designer", "Web Development", "Mobile Development", "UI/UX"],
   openGraph: {
-    title: "Ferdinand M. Manteza Jr. | Full Stack Developer",
+    title: "Ferdinand M. Manteza Jr. | Designer & Developer",
     description: "Building innovative solutions that bridge technology and education.",
     type: "website",
   },

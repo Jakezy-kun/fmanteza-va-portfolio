@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import { Menu, X, Clock } from "@/components/ui/icons"
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
+import { BrandLogo } from "@/components/ui/brand-logo"
 
 const navItems = [
   { name: "Home", href: "#home" },
@@ -98,15 +99,13 @@ export function Navbar() {
             aria-label="Go to home"
             className="flex items-center gap-2.5 group"
           >
-            <span className="w-9 h-9 rounded-full flex items-center justify-center font-sans font-bold text-sm btn-primary">
-              FM
-            </span>
+            <BrandLogo eager className="transition-transform group-hover:scale-105 group-active:scale-95" />
             <span className="hidden sm:block text-left leading-tight">
               <span className="block text-sm font-bold whitespace-nowrap text-gray-900 dark:text-white font-display">
-                Ferdinand Manteza
+                Ferdinand Manteza Jr.
               </span>
               <span className="block font-mono text-[11px] text-gray-500 dark:text-gray-400">
-                Full Stack Developer
+                Designer &amp; Developer
               </span>
             </span>
           </motion.button>

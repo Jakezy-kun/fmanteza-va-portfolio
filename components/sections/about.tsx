@@ -157,7 +157,7 @@ export function AboutSection() {
         >
           <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-200">
             <MapPin size={15} className="text-red-600 dark:text-red-300" />
-            Calinan, Davao City, Philippines
+            Davao City, Philippines
           </span>
           <span className="text-sm text-gray-500 dark:text-gray-400 max-w-xl">
             Practical systems for students, teachers, and admins, from QA to full-stack delivery.

@@ -104,7 +104,7 @@ export function ContactSection() {
               <div className="min-w-0 flex-1">
                 <p className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">Location</p>
                 <p className="font-semibold text-gray-900 dark:text-white text-sm sm:text-base">
-                  Calinan, Davao City, Philippines
+                  Davao City, Philippines
                 </p>
               </div>
               <button

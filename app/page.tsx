@@ -9,6 +9,7 @@ import { CertificatesSection } from "@/components/sections/certificates"
 import { ProjectsSection } from "@/components/sections/projects"
 import { ContactSection } from "@/components/sections/contact"
 import { BackToTop } from "@/components/ui/back-to-top"
+import { BrandLogo } from "@/components/ui/brand-logo"
 import { SectionDivider } from "@/components/ui/section-divider"
 import { Magnetic } from "@/components/ui/magnetic"
 import { AmbientBackground } from "@/components/ui/ambient-background"
@@ -38,9 +39,7 @@ export default function Home() {
         <div className="google-bar absolute inset-x-0 top-0 h-[3px]" aria-hidden />
         <div className="max-w-6xl mx-auto px-4 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
-            <span className="w-9 h-9 rounded-full flex items-center justify-center font-sans font-bold text-sm btn-primary">
-              FM
-            </span>
+            <BrandLogo />
             <div className="text-left">
               <p className="text-sm font-bold text-gray-900 dark:text-white font-display">
                 Ferdinand M. Manteza Jr.

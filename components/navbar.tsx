@@ -105,7 +105,7 @@ export function Navbar() {
               <span className="block text-sm font-bold whitespace-nowrap text-gray-900 dark:text-white font-display">
                 Ferdinand Manteza
               </span>
-              <span className="block text-[11px] text-gray-500 dark:text-gray-400">
+              <span className="block font-mono text-[11px] text-gray-500 dark:text-gray-400">
                 Full Stack Developer
               </span>
             </span>

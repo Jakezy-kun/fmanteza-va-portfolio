@@ -149,8 +149,7 @@ export function SkillsSection() {
   const current = categories.find((c) => c.id === active) ?? null
 
   return (
-    <section id="skills" className="relative py-20 md:py-28 px-4 bg-gray-50 dark:bg-gray-900 overflow-hidden">
-      <div className="absolute inset-0 bg-aurora" aria-hidden />
+    <section id="skills" className="relative py-20 md:py-28 px-4 bg-gray-50/60 dark:bg-gray-900/50 overflow-hidden">
       <div className="relative max-w-6xl mx-auto">
         <SectionHeading
           eyebrow="Skills & Services"
@@ -167,7 +166,7 @@ export function SkillsSection() {
           transition={{ duration: 0.5 }}
           className="-mx-4 px-4 overflow-x-auto scrollbar-none"
         >
-          <div role="group" aria-label="Spotlight a discipline" className="flex w-max mx-auto gap-2 p-1.5 rounded-full card-glass glass">
+          <div role="group" aria-label="Spotlight a discipline" className="flex w-max mx-auto gap-2 p-1.5 rounded-full card-glass">
             <FilterChip label="All" selected={active === null} onClick={() => setActive(null)} />
             {categories.map((c) => (
               <FilterChip
@@ -189,7 +188,7 @@ export function SkillsSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.22 }}
-              className="h-full max-w-3xl mx-auto flex items-center gap-4 rounded-2xl px-4 sm:px-5 card-glass glass"
+              className="h-full max-w-3xl mx-auto flex items-center gap-4 rounded-2xl px-4 sm:px-5 card-glass"
             >
               <span
                 className={`w-11 h-11 shrink-0 rounded-xl flex items-center justify-center tone-chip ${

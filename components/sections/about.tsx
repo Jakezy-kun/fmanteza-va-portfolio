@@ -85,7 +85,7 @@ const principles = [
 /* ---------- shared bits ---------- */
 
 const cardBase =
-  "group card-glass glass card-spotlight relative overflow-hidden rounded-3xl hover:shadow-xl transition-all touch-manipulation"
+  "group card-glass card-spotlight relative overflow-hidden rounded-3xl hover:shadow-xl transition-all touch-manipulation"
 
 const reveal = (i = 0) => ({
   initial: { opacity: 0, y: 28 },
@@ -141,9 +141,7 @@ function CardHeader({ icon: Icon, title, accent, aside }: { icon: AppIcon; title
 
 export function AboutSection() {
   return (
-    <section id="about" className="relative py-20 md:py-28 px-4 bg-white dark:bg-gray-950 overflow-hidden">
-      <div className="absolute inset-0 bg-mesh-bold opacity-60" aria-hidden />
-      <div className="absolute inset-0 bg-aurora" aria-hidden />
+    <section id="about" className="relative py-20 md:py-28 px-4 overflow-hidden">
       <div className="relative max-w-6xl mx-auto">
         <SectionHeading
           eyebrow="About"
@@ -203,7 +201,7 @@ export function AboutSection() {
                     <div className="min-w-0 flex-1 pt-1">
                       <div className="flex flex-wrap items-center gap-2 mb-1">
                         <span
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums border ${
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold border ${
                             ed.current
                               ? "bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/25"
                               : "bg-black/[0.04] dark:bg-white/[0.06] text-gray-600 dark:text-gray-300 border-black/10 dark:border-white/10"

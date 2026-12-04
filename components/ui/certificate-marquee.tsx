@@ -55,8 +55,8 @@ function CertTile({ cert, duplicate, onOpen }: { cert: Certificate; duplicate: b
           blurDataURL={cert.image.blur}
           className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-gray-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-        <span className="absolute bottom-3 left-1/2 -translate-x-1/2 translate-y-2 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-900 shadow-lg transition-all">
+        <div className="absolute inset-0 bg-gradient-to-t from-gray-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity" />
+        <span className="absolute bottom-3 left-1/2 -translate-x-1/2 translate-y-2 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 [@media(hover:none)]:opacity-100 [@media(hover:none)]:translate-y-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-900 shadow-lg transition-all">
           <ZoomIn size={14} />
           View certificate
         </span>
@@ -77,7 +77,7 @@ function CertTile({ cert, duplicate, onOpen }: { cert: Certificate; duplicate: b
           {cert.title}
         </h4>
         <div className="mt-auto pt-3 flex items-center justify-between gap-2 text-xs">
-          <span className="inline-flex items-center gap-1.5 text-gray-500 dark:text-gray-400 tabular-nums">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-gray-600 dark:text-gray-400">
             <CalendarDays size={13} aria-hidden />
             {formatCertDate(cert.date)}
           </span>

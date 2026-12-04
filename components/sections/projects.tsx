@@ -397,7 +397,7 @@ export function ProjectsSection() {
   }
 
   return (
-    <section id="projects" className="relative py-20 md:py-28 px-4 bg-gray-50 dark:bg-gray-900 overflow-hidden">
+    <section id="projects" className="relative py-20 md:py-28 px-4 bg-gray-50/60 dark:bg-gray-900/50 overflow-hidden">
       <div className="relative max-w-6xl mx-auto">
         <SectionHeading
           eyebrow="Portfolio"
@@ -624,7 +624,7 @@ function ProjectFullCard({ project }: { project: Project }) {
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="px-2 py-1 rounded-md text-[11px] font-medium bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300"
+              className="font-mono px-2 py-1 rounded-md text-[11px] bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300"
             >
               {tag}
             </span>
@@ -671,6 +671,9 @@ function FeaturedProjects({
       <div
         className="-mx-4 sm:mx-0 -mt-2"
         onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+        onPointerDown={() => setHovered(true)}
+        onPointerUp={(e) => e.pointerType !== "mouse" && setHovered(false)}
+        onPointerCancel={() => setHovered(false)}
         onPointerLeave={() => setHovered(false)}
       >
         <CardMarquee
@@ -784,7 +787,7 @@ function ProjectTile({
 
         <div className="mt-3 flex flex-wrap gap-1.5 max-h-[24px] overflow-hidden">
           {shownTags.map((tag) => (
-            <span key={tag} className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 dark:bg-white/[0.07] text-gray-700 dark:text-gray-300">
+            <span key={tag} className="font-mono px-2 py-0.5 rounded-md text-[11px] bg-gray-100 dark:bg-white/[0.07] text-gray-700 dark:text-gray-300">
               {tag}
             </span>
           ))}

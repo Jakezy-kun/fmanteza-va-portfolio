@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Mail, FolderGit2, ChevronDown, Sparkles, MapPin } from "@/components/ui/icons"
+import { Mail, FolderGit2, ChevronDown, MapPin } from "@/components/ui/icons"
 import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons"
 import { Magnetic } from "@/components/ui/magnetic"
 import { ProfileCard } from "@/components/ui/profile-card"
@@ -20,13 +20,9 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center px-4 pt-24 pb-20 overflow-hidden bg-white dark:bg-gray-950"
+      className="relative min-h-screen flex items-center justify-center px-4 pt-24 pb-20 overflow-hidden"
     >
       {/* Bold colorful backdrop */}
-      <div className="absolute inset-0 bg-mesh-bold" aria-hidden />
-      <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-500/10 dark:bg-blue-400/[0.08] blur-3xl animate-blob" aria-hidden />
-      <div className="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-red-500/[0.06] dark:bg-red-400/[0.05] blur-3xl animate-blob" style={{ animationDelay: "2s" }} aria-hidden />
-      <div className="absolute bottom-0 left-1/3 w-96 h-72 rounded-full bg-amber-500/[0.08] dark:bg-amber-300/[0.05] blur-3xl animate-blob" style={{ animationDelay: "4s" }} aria-hidden />
 
       <div className="relative max-w-6xl mx-auto grid md:grid-cols-[1.1fr_0.9fr] gap-12 items-center w-full">
         <motion.div
@@ -46,14 +42,17 @@ export function HeroSection() {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
             </span>
             Available for work
-            <span className="hidden sm:inline-flex items-center gap-1 text-gray-500 dark:text-gray-400">
+            <span className="hidden sm:inline-flex items-center gap-1 text-gray-600 dark:text-gray-300">
               <MapPin size={12} /> Davao City, PH
             </span>
           </motion.div>
 
-          <p className="flex items-center justify-center md:justify-start gap-2 text-sm font-bold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-300 mb-3">
-            <Sparkles size={16} />
-            Full Stack Developer
+          <p className="flex flex-wrap items-center justify-center md:justify-start gap-x-2 font-mono text-sm mb-3">
+            <span className="text-green-700 dark:text-green-300" aria-hidden>$</span>
+            <span className="text-gray-600 dark:text-gray-400" aria-hidden>whoami</span>
+            <span className="text-gray-500 dark:text-gray-400" aria-hidden>→</span>
+            <span className="font-semibold text-blue-700 dark:text-blue-300">Full Stack Developer</span>
+            <span className="type-cursor" aria-hidden />
           </p>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.05] tracking-tight text-gray-900 dark:text-white mb-4 text-balance">
             Ferdinand M.{" "}
@@ -125,7 +124,7 @@ export function HeroSection() {
                 <dd className="font-display text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
                   {s.value}
                 </dd>
-                <dd className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                <dd className="font-mono text-[11px] uppercase text-gray-600 dark:text-gray-400">
                   {s.label}
                 </dd>
               </motion.div>

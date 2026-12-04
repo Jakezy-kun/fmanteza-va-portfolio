@@ -16,6 +16,8 @@
   width: 100%;
   max-width: 360px;
   perspective: 900px;
+  /* sideways drags tilt the card; vertical swipes still scroll the page */
+  touch-action: pan-y;
 }
 
 /* soft light behind the card that follows the cursor */

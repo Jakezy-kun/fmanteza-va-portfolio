@@ -17,7 +17,8 @@ export function ProfileCard() {
   // Written straight to CSS variables so pointer movement never re-renders React.
   const onPointerMove = (e: React.PointerEvent) => {
     const el = ref.current
-    if (!el || e.pointerType !== "mouse") return
+    // mouse hover, or a finger pressing and dragging across the card
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const rect = el.getBoundingClientRect()
     const x = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width))
     const y = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height))
@@ -36,7 +37,15 @@ export function ProfileCard() {
   }
 
   return (
-    <div ref={ref} className={styles.wrap} onPointerMove={onPointerMove} onPointerLeave={reset}>
+    <div
+      ref={ref}
+      className={styles.wrap}
+      onPointerDown={onPointerMove}
+      onPointerMove={onPointerMove}
+      onPointerLeave={reset}
+      onPointerUp={(e) => e.pointerType !== "mouse" && reset()}
+      onPointerCancel={reset}
+    >
       <div className={styles.glow} aria-hidden />
 
       <article aria-label="Profile card" className={`${styles.card} text-left text-white`}>

@@ -11,6 +11,7 @@ import { ContactSection } from "@/components/sections/contact"
 import { BackToTop } from "@/components/ui/back-to-top"
 import { SectionDivider } from "@/components/ui/section-divider"
 import { Magnetic } from "@/components/ui/magnetic"
+import { AmbientBackground } from "@/components/ui/ambient-background"
 import { SpotlightTracker } from "@/components/ui/spotlight-tracker"
 import { Mail, ArrowUp } from "@/components/ui/icons"
 import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons"
@@ -19,7 +20,8 @@ export default function Home() {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" })
 
   return (
-    <main className="min-h-screen bg-white dark:bg-gray-950 transition-colors">
+    <main className="relative isolate min-h-screen bg-white dark:bg-gray-950 transition-colors">
+      <AmbientBackground />
       <Navbar />
 
       <HeroSection />
@@ -32,7 +34,7 @@ export default function Home() {
       <SectionDivider flip />
       <ContactSection />
 
-      <footer className="relative overflow-hidden border-t border-black/10 dark:border-white/10 bg-gray-50 dark:bg-gray-950">
+      <footer className="relative overflow-hidden border-t border-black/10 dark:border-white/10 bg-gray-50/70 dark:bg-gray-950/70">
         <div className="google-bar absolute inset-x-0 top-0 h-[3px]" aria-hidden />
         <div className="max-w-6xl mx-auto px-4 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
@@ -43,8 +45,8 @@ export default function Home() {
               <p className="text-sm font-bold text-gray-900 dark:text-white font-display">
                 Ferdinand M. Manteza Jr.
               </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400">
-                © 2026 · Built with Next.js & Tailwind
+              <p className="font-mono text-xs text-gray-500 dark:text-gray-400">
+                © 2026 · {"// built with Next.js & Tailwind"}
               </p>
             </div>
           </div>

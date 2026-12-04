@@ -129,14 +129,14 @@ export function ProjectCover({
           <button
             onClick={() => go(-1)}
             aria-label={`Previous slide for ${title}`}
-            className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center bg-black/50 text-white border border-white/25 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-black/70 active:scale-90 active:bg-black/80 transition-all touch-manipulation"
+            className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center bg-black/50 text-white border border-white/25 [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-black/70 active:scale-90 active:bg-black/80 transition-all touch-manipulation"
           >
             <ChevronLeft size={18} />
           </button>
           <button
             onClick={() => go(1)}
             aria-label={`Next slide for ${title}`}
-            className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center bg-black/50 text-white border border-white/25 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-black/70 active:scale-90 active:bg-black/80 transition-all touch-manipulation"
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center bg-black/50 text-white border border-white/25 [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-black/70 active:scale-90 active:bg-black/80 transition-all touch-manipulation"
           >
             <ChevronRight size={18} />
           </button>

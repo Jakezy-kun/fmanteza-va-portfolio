@@ -51,9 +51,7 @@ const experiences = [
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="relative py-20 md:py-28 px-4 bg-white dark:bg-gray-950 overflow-hidden">
-      <div className="absolute inset-0 bg-mesh-bold opacity-50" aria-hidden />
-      <div className="absolute inset-0 bg-aurora" aria-hidden />
+    <section id="experience" className="relative py-20 md:py-28 px-4 overflow-hidden">
       <div className="relative max-w-4xl mx-auto">
         <SectionHeading
           eyebrow="Career"
@@ -83,16 +81,16 @@ export function ExperienceSection() {
                   </span>
                 </span>
 
-                <motion.div whileTap={{ scale: 0.98 }} className="group card-glass glass card-spotlight relative rounded-3xl p-6 md:p-7 hover:shadow-2xl active:shadow-xl hover:-translate-y-1 active:translate-y-0 touch-manipulation transition-all overflow-hidden">
+                <motion.div whileTap={{ scale: 0.98 }} className="group card-glass card-spotlight relative rounded-3xl p-6 md:p-7 hover:shadow-2xl active:shadow-xl hover:-translate-y-1 active:translate-y-0 touch-manipulation transition-all overflow-hidden">
                   <span className={`absolute top-0 left-0 right-0 h-1 tone-bar ${exp.accent}`} aria-hidden />
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4">
                     <div>
                       <h3 className="font-display text-xl md:text-2xl font-bold text-gray-900 dark:text-white leading-tight">
                         {exp.title}
                       </h3>
-                      <p className="mt-1 font-semibold text-brand">{exp.company}</p>
+                      <p className="mt-1 font-semibold text-blue-700 dark:text-blue-300">{exp.company}</p>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10 text-gray-700 dark:text-gray-200">
+                    <span className="font-mono inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10 text-gray-700 dark:text-gray-200">
                       <Calendar size={13} />
                       {exp.period}
                     </span>
@@ -116,7 +114,7 @@ export function ExperienceSection() {
 
                   <div className="flex flex-wrap gap-2 pt-4 border-t border-black/5 dark:border-white/10">
                     {exp.tags.map((tag) => (
-                      <span key={tag} className="px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-white/[0.07] border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300">
+                      <span key={tag} className="font-mono px-2.5 py-1 rounded-md text-xs bg-gray-100 dark:bg-white/[0.07] border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300">
                         {tag}
                       </span>
                     ))}

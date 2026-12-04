@@ -23,9 +23,8 @@ const tones = ["tone-blue", "tone-red", "tone-yellow", "tone-green"]
 const ROLE_MS = 2600
 
 /** Terminal line whose answer cycles through the roles: `$ whoami → <role>`. */
-export function RoleRotator() {
+export function RoleRotator({ paused, onTogglePause }: { paused: boolean; onTogglePause: () => void }) {
   const [index, setIndex] = useState(0)
-  const [paused, setPaused] = useState(false)
   const [hovered, setHovered] = useState(false)
   // reduced motion: roles still change, but only by fading
   const reduced = useReducedMotion()
@@ -85,8 +84,8 @@ export function RoleRotator() {
 
         <button
           type="button"
-          onClick={() => setPaused((p) => !p)}
-          aria-label={paused ? "Play role animation" : "Pause role animation"}
+          onClick={onTogglePause}
+          aria-label={paused ? "Play role and glare animations" : "Pause role and glare animations"}
           title={paused ? "Play" : "Pause"}
           className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-gray-600 transition-colors after:absolute after:-inset-1.5 after:content-[''] hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white touch-manipulation"
         >

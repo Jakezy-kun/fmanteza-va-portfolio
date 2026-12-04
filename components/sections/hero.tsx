@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import { motion } from "framer-motion"
 import { Mail, FolderGit2, ChevronDown, MapPin } from "@/components/ui/icons"
 import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons"
@@ -14,6 +15,9 @@ const stats = [
 ]
 
 export function HeroSection() {
+  // one switch for the hero's self-running motion: role rotator and card glare
+  const [paused, setPaused] = useState(false)
+
   const scrollToAbout = () => {
     document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })
   }
@@ -48,7 +52,7 @@ export function HeroSection() {
             </span>
           </motion.div>
 
-          <RoleRotator />
+          <RoleRotator paused={paused} onTogglePause={() => setPaused((p) => !p)} />
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.05] tracking-tight text-gray-900 dark:text-white mb-4 text-balance">
             Ferdinand M.{" "}
             <span className="text-brand">Manteza Jr.</span>
@@ -133,7 +137,7 @@ export function HeroSection() {
           transition={{ duration: 0.8, delay: 0.15 }}
           className="flex justify-center relative"
         >
-          <ProfileCard />
+          <ProfileCard paused={paused} />
         </motion.div>
       </div>
 

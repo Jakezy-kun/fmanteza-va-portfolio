@@ -15,8 +15,9 @@ const GLARE_EVERY = 3000
 /** Length of one pass; matches the sweep animation in the CSS. */
 const GLARE_PASS = 900
 
-/** Portrait card: a holographic tilt card that shows only the picture. */
-export function ProfileCard() {
+/** Portrait card: a holographic tilt card that shows only the picture.
+    `paused` stops the automatic glare; hovering or tapping still plays it. */
+export function ProfileCard({ paused = false }: { paused?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const nextSweep = useRef<number | undefined>(undefined)
 
@@ -42,15 +43,16 @@ export function ProfileCard() {
 
   // first automatic pass; each finished pass then books the next one
   useEffect(() => {
+    if (paused) return
     nextSweep.current = window.setTimeout(sweep, GLARE_EVERY)
     return () => window.clearTimeout(nextSweep.current)
-  }, [])
+  }, [paused])
 
   // counting from the last pass means a hover is never followed by an instant repeat
   const onSweepEnd = () => {
     delete ref.current?.dataset.sweep
     window.clearTimeout(nextSweep.current)
-    nextSweep.current = window.setTimeout(sweep, GLARE_EVERY - GLARE_PASS)
+    if (!paused) nextSweep.current = window.setTimeout(sweep, GLARE_EVERY - GLARE_PASS)
   }
 
   const reset = () => {

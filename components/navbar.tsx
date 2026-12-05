@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef, useCallback } from "react"
 import { Menu, X, Clock } from "@/components/ui/icons"
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
@@ -52,11 +52,27 @@ export function Navbar() {
     return () => clearInterval(interval)
   }, [])
 
+  // While a clicked jump is scrolling, the indicator stays on the target
+  // instead of stepping through every section passed on the way.
+  const jumping = useRef(false)
+  const inView = useRef("#home")
+  const settleTimer = useRef<number | undefined>(undefined)
+
+  // the jump is over once no scroll event has arrived for `quietMs`
+  const endJumpAfter = useCallback((quietMs: number) => {
+    window.clearTimeout(settleTimer.current)
+    settleTimer.current = window.setTimeout(() => {
+      jumping.current = false
+    }, quietMs)
+  }, [])
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(`#${entry.target.id}`)
+          if (!entry.isIntersecting) return
+          inView.current = `#${entry.target.id}`
+          if (!jumping.current) setActive(inView.current)
         })
       },
       { rootMargin: "-40% 0px -55% 0px" }
@@ -65,12 +81,35 @@ export function Navbar() {
       const el = document.querySelector(item.href)
       if (el) observer.observe(el)
     })
-    return () => observer.disconnect()
-  }, [])
+
+    const handleScroll = () => {
+      if (jumping.current) endJumpAfter(300)
+    }
+    // the visitor taking over mid-jump hands the indicator back to the observer
+    const interrupt = () => {
+      if (!jumping.current) return
+      jumping.current = false
+      window.clearTimeout(settleTimer.current)
+      setActive(inView.current)
+    }
+    const inputs = ["wheel", "touchstart", "pointerdown", "keydown"]
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    inputs.forEach((type) => window.addEventListener(type, interrupt, { passive: true }))
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("scroll", handleScroll)
+      inputs.forEach((type) => window.removeEventListener(type, interrupt))
+      window.clearTimeout(settleTimer.current)
+    }
+  }, [endJumpAfter])
 
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href)
     if (element) {
+      jumping.current = true
+      // longer than between scroll events: smooth scrolling can be slow to start
+      endJumpAfter(2000)
       element.scrollIntoView({ behavior: "smooth" })
       setActive(href)
       setIsOpen(false)

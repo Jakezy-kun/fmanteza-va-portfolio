@@ -146,9 +146,9 @@ export function AboutSection() {
       <div className="relative max-w-6xl mx-auto">
         <SectionHeading
           eyebrow="About"
-          title="Designing learning"
-          highlight="that works"
-          description="IT student specializing in Learning Technologies, working across web, mobile, databases, and AI-assisted education tools."
+          title="Designing products"
+          highlight="that work"
+          description="IT student who designs, builds, tests and researches digital products, from web and mobile apps to games and AI-assisted tools."
         />
 
         <motion.div
@@ -160,7 +160,7 @@ export function AboutSection() {
             Davao City, Philippines
           </span>
           <span className="text-sm text-gray-500 dark:text-gray-400 max-w-xl">
-            Practical systems for students, teachers, and admins, from QA to full-stack delivery.
+            Practical, user-centered solutions, from research and QA to full-stack delivery.
           </span>
         </motion.div>
 

@@ -61,7 +61,10 @@ export function HeroSection() {
             <span className="text-brand">Manteza Jr.</span>
           </h1>
           <h2 className="text-xl md:text-2xl font-medium text-gray-700 dark:text-gray-300 mb-4">
-            Designer, Developer &amp; Researcher
+            <span className="font-semibold text-blue-700 dark:text-blue-300">Designer</span>,{" "}
+            <span className="font-semibold text-red-700 dark:text-red-300">Developer</span>{" "}
+            <span className="font-semibold text-amber-600 dark:text-amber-300">&amp;</span>{" "}
+            <span className="font-semibold text-green-800 dark:text-green-300">Researcher</span>
           </h2>
           <p className="text-base md:text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-xl mx-auto md:mx-0">
             I design, build and test web, mobile and game products, from user research and

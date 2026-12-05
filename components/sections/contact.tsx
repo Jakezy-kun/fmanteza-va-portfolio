@@ -72,30 +72,51 @@ export function ContactSection() {
               Contact Information
             </h3>
 
-            {channels.map((c) => (
-              <a
-                key={c.label}
-                href={c.href}
-                target={c.href.startsWith("http") ? "_blank" : undefined}
-                rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="group card-glass card-spotlight relative flex items-center gap-4 p-4 rounded-2xl hover:shadow-xl active:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] touch-manipulation transition-all"
-              >
-                <Magnetic strength={6}>
-                <span className={`w-12 h-12 shrink-0 rounded-2xl tone-chip ${c.gradient} flex items-center justify-center group-hover:scale-110 transition-transform`}>
-                  <c.icon size={22} />
-                </span>
-                </Magnetic>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                    {c.label}
-                  </span>
-                  <span className="block font-semibold text-gray-900 dark:text-white truncate text-sm sm:text-base">
-                    {c.value}
-                  </span>
-                </span>
-                <ArrowUpRight size={18} className="shrink-0 text-gray-400 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-              </a>
-            ))}
+            {channels.map((c) => {
+              const isEmail = c.href.startsWith("mailto:")
+              return (
+                // the copy button sits over the card, not inside its link
+                <div key={c.label} className="group/row relative">
+                  <a
+                    href={c.href}
+                    target={c.href.startsWith("http") ? "_blank" : undefined}
+                    rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="group card-glass card-spotlight relative flex items-center gap-4 p-4 rounded-2xl group-hover/row:shadow-xl active:shadow-lg group-hover/row:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] touch-manipulation transition-all"
+                  >
+                    <Magnetic strength={6}>
+                      <span className={`w-12 h-12 shrink-0 rounded-2xl tone-chip ${c.gradient} flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                        <c.icon size={22} />
+                      </span>
+                    </Magnetic>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                        {c.label}
+                      </span>
+                      <span className="block font-semibold text-gray-900 dark:text-white truncate text-sm sm:text-base">
+                        {c.value}
+                      </span>
+                    </span>
+                    {/* room for the copy button */}
+                    {isEmail && <span aria-hidden className="shrink-0 w-11 sm:w-[6.5rem]" />}
+                    <ArrowUpRight
+                      size={18}
+                      className={`shrink-0 text-gray-400 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all ${isEmail ? "hidden sm:block" : ""}`}
+                    />
+                  </a>
+                  {isEmail && (
+                    <button
+                      type="button"
+                      onClick={copyEmail}
+                      aria-label={copied ? "Email copied" : "Copy email address"}
+                      className="absolute right-4 sm:right-[3.125rem] top-1/2 -translate-y-1/2 group-hover/row:-mt-0.5 w-11 h-11 sm:w-[6.5rem] sm:h-9 inline-flex items-center justify-center gap-1.5 rounded-full text-xs font-semibold bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 hover:bg-black/10 dark:hover:bg-white/20 touch-manipulation transition-all"
+                    >
+                      {copied ? <Check size={14} className="text-green-500" /> : <Copy size={14} />}
+                      <span className="hidden sm:inline">{copied ? "Copied!" : "Copy"}</span>
+                    </button>
+                  )}
+                </div>
+              )
+            })}
 
             <div className="card-glass flex items-center gap-4 p-4 rounded-2xl">
               <span className="w-12 h-12 shrink-0 rounded-2xl tone-chip tone-green flex items-center justify-center">
@@ -107,14 +128,6 @@ export function ContactSection() {
                   Davao City, Philippines
                 </p>
               </div>
-              <button
-                onClick={copyEmail}
-                aria-label={copied ? "Email copied" : "Copy email address"}
-                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 hover:bg-black/10 dark:hover:bg-white/20 transition-colors"
-              >
-                {copied ? <Check size={14} className="text-green-500" /> : <Copy size={14} />}
-                {copied ? "Copied!" : "Copy email"}
-              </button>
             </div>
           </motion.div>
 
